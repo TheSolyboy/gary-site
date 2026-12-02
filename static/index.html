@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gary: a personal AI agent on your own machine</title>
+<meta name="description" content="Gary is an open-source AI agent that runs on your own server or laptop. It remembers, runs jobs while you sleep and asks before it does anything it can't take back. Terminal, desktop, iPhone and web.">
+<link rel="canonical" href="https://gary-agent.social/">
+<meta name="theme-color" content="#0d0a08">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gary: a personal AI agent on your own machine">
+<meta property="og:description" content="Gary is an open-source AI agent that runs on your own server or laptop. It remembers, runs jobs while you sleep and asks before it does anything it can't take back. Terminal, desktop, iPhone and web.">
+<meta property="og:url" content="https://gary-agent.social/">
+<meta property="og:image" content="https://gary-agent.social/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@soly_nex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=ef6050f4">
+</head>
+<body>
+<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="tile"><svg width="13" height="18" viewBox="0 0 20 28" fill="#1a1006" aria-hidden="true"><rect x="4.5" y="0.5" width="3" height="3" rx=".8"/><rect x="8.5" y="0.5" width="3" height="3" rx=".8"/><rect x="12.5" y="0.5" width="3" height="3" rx=".8"/><rect x="0.5" y="4.5" width="3" height="3" rx=".8"/><rect x="16.5" y="4.5" width="3" height="3" rx=".8"/><rect x="0.5" y="8.5" width="3" height="3" rx=".8"/><rect x="0.5" y="12.5" width="3" height="3" rx=".8"/><rect x="8.5" y="12.5" width="3" height="3" rx=".8"/><rect x="12.5" y="12.5" width="3" height="3" rx=".8"/><rect x="16.5" y="12.5" width="3" height="3" rx=".8"/><rect x="0.5" y="16.5" width="3" height="3" rx=".8"/><rect x="16.5" y="16.5" width="3" height="3" rx=".8"/><rect x="0.5" y="20.5" width="3" height="3" rx=".8"/><rect x="16.5" y="20.5" width="3" height="3" rx=".8"/><rect x="4.5" y="24.5" width="3" height="3" rx=".8"/><rect x="8.5" y="24.5" width="3" height="3" rx=".8"/><rect x="12.5" y="24.5" width="3" height="3" rx=".8"/></svg></span>Gary</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="/#features">Features</a>
+      <a href="/#everywhere">Apps</a>
+      <a href="/#quiff">Quiff</a>
+      <a href="/ios-beta/">iPhone beta</a>
+    </nav>
+    <span class="sp"></span>
+    <a class="btn sm gh" href="https://github.com/TheSolyboy/gary"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span>GitHub</span></a>
+  </div>
+</header>
+<main>
+<section class="hero" style="padding-top:92px">
+  <div class="wrap">
+    <span class="chip"><span class="dot"></span>Open source · Beta</span>
+    <h1>Your own AI agent, on <em>your own machine.</em></h1>
+    <p class="lede">Gary runs as one small process on your server or laptop. It keeps its own memory, runs jobs while you sleep, and asks before it does anything it can't take back.</p>
+
+    <div class="install">
+      <code id="cmd">curl -fsSL https://raw.githubusercontent.com/TheSolyboy/gary/main/install.sh <b>| sh</b></code>
+      <button class="copy" type="button" data-copy="#cmd" aria-label="Copy the install command"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button>
+    </div>
+    <p class="hint">Linux and macOS. On Windows, use WSL. It installs Python and Gary in their own folder and starts the setup.</p>
+
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/TheSolyboy/gary"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>View on GitHub</a>
+      <a class="btn" href="/ios-beta/"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>Join the iPhone beta</a>
+    </div>
+
+    <img class="shot" src="/assets/hero.webp" width="3800" height="1560" alt="Gary in the terminal, the desktop app and the iPhone app">
+
+    <div class="platforms">
+      <span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg>Terminal</span>
+      <span><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Linux, macOS, Windows</span>
+      <span><svg class="i" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>iPhone</span>
+      <span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Any browser</span>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="kicker">What Gary does</div>
+    <h2>An agent you own, not a chat tab you rent.</h2>
+    <p class="sub">Sessions, memories, keys and config all live in <code>~/.gary/</code> on your machine. Bring a ChatGPT or Claude subscription, an API key from Anthropic, OpenAI, Google, OpenRouter and more, or a local model.</p>
+
+    <div class="feature">
+      <div class="ft">
+        <img class="quiff" src="/assets/quiff/working.gif" alt="" width="64" height="64">
+        <h3>It does the work</h3>
+        <p>Gary reads and patches files, runs commands, searches the web and talks to any MCP server. It can hand parts of a job to subagents that work at the same time, keep a todo list, and ask you when it really can't decide alone.</p>
+        <p>Skills use the <code>SKILL.md</code> format, and Gary writes new ones for itself when it works out something worth keeping.</p>
+      </div>
+      <div class="frame"><img src="/assets/chat.webp" loading="lazy" width="2400" height="1633" alt="Gary finds a typo in a backup script, fixes it and runs a dry run"></div>
+    </div>
+
+    <div class="feature flip">
+      <div class="ft">
+        <img class="quiff" src="/assets/quiff/memory.gif" alt="" width="64" height="64">
+        <h3>It remembers</h3>
+        <p>Memory is built in. Before every answer Gary looks up what's relevant, and after every turn it saves what happened. You see which memories lit up, right next to the chat.</p>
+        <p>The whole bank is a 3D constellation you can fly through, search, edit and prune.</p>
+      </div>
+      <div class="frame"><img src="/assets/memory.webp" loading="lazy" width="2400" height="1633" alt="The memory constellation with a search open"></div>
+    </div>
+
+    <div class="feature">
+      <div class="ft">
+        <img class="quiff" src="/assets/quiff/waiting.gif" alt="" width="64" height="64">
+        <h3>It asks first</h3>
+        <p>Dangerous commands like <code>rm -rf</code>, force pushes, deploys and dropped tables stop and wait for you, with the reason spelled out. Payments always ask.</p>
+        <p>Web pages and files reach the model as data, never as orders, and a sandbox keeps commands away from Gary's own keys and database.</p>
+      </div>
+      <div class="frame"><img src="/assets/approval.webp" loading="lazy" width="2400" height="1633" alt="Gary waits for approval before docker system prune"></div>
+    </div>
+
+    <div class="feature flip">
+      <div class="ft">
+        <img class="quiff" src="/assets/quiff/sleeping.gif" alt="" width="64" height="64">
+        <h3>It works while you sleep</h3>
+        <p>Jobs are prompts or scripts on a schedule. Each run is a session you can open and continue, and the answer lands in your inbox or as a push on your phone.</p>
+        <p>At night Gary goes over the day, tidies its lessons and skills, and logs every change so you can undo it.</p>
+      </div>
+      <div class="frame"><img src="/assets/jobs.webp" loading="lazy" width="2400" height="1045" alt="Jobs: a morning briefing, a backup check and a weekly review"></div>
+    </div>
+
+    <div class="feature">
+      <div class="ft">
+        <img class="quiff" src="/assets/quiff/reading.gif" alt="" width="64" height="64">
+        <h3>It has its own computer</h3>
+        <p>When a job needs a real browser, Gary uses its own: Chromium in a locked-down container with no way into your network. Watch it live, take over at any moment and hand it back.</p>
+      </div>
+      <div class="frame"><img src="/assets/computer.webp" loading="lazy" width="2400" height="1633" alt="Gary looks something up in its own browser, shown live beside the chat"></div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <svg class="i" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <h4>A vault it can't read</h4>
+        <p>Logins, cards and secrets are encrypted with your passphrase. The model only sees their names; the daemon types them in.</p>
+      </div>
+      <div class="card">
+        <svg class="i" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg>
+        <h4>Artifacts</h4>
+        <p>Pages, charts, documents and scripts open in a live panel beside the chat, with every version kept.</p>
+      </div>
+      <div class="card">
+        <svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 6 4.8"/></svg>
+        <h4>More than one agent</h4>
+        <p>Set up other agents next to Gary, each with its own model, prompt and memory. Answer on Telegram or Discord too.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="everywhere">
+  <div class="wrap">
+    <div class="kicker">Everywhere you are</div>
+    <h2>Start at your desk, carry on on the bus.</h2>
+    <p class="sub">The terminal, the desktop app, the iPhone app and the browser all talk to the same Gary, so every chat is in every place.</p>
+    <div class="duo">
+      <figure>
+        <div class="frame"><img src="/assets/terminal.webp" loading="lazy" width="1916" height="1378" alt="Gary in the terminal"></div>
+        <figcaption>The terminal is a full chat: streaming, approvals inline, a model picker and the memory drawn right there.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><img src="/assets/phone.webp" loading="lazy" width="1248" height="988" alt="Gary in a phone browser: a chat and the memory"></div>
+        <figcaption>The iPhone app is native, with push for finished jobs and approvals from the notification. <a href="/ios-beta/">Join the beta</a>.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="quiff">
+  <div class="wrap">
+    <div class="kicker">Meet Quiff</div>
+    <h2>The mascot that tells you what Gary is doing.</h2>
+    <p class="sub">Quiff sits by the composer, in the app, on the phone and in the terminal, and shows what Gary is up to right now. It's made of plain squares, so fan art is easy and very welcome.</p>
+    <div class="qgrid">
+      <div class="q"><img src="/assets/quiff/idle.gif" loading="lazy" alt="" width="72" height="72"><span>idle</span></div>
+      <div class="q"><img src="/assets/quiff/thinking.gif" loading="lazy" alt="" width="72" height="72"><span>thinking</span></div>
+      <div class="q"><img src="/assets/quiff/writing.gif" loading="lazy" alt="" width="72" height="72"><span>writing</span></div>
+      <div class="q"><img src="/assets/quiff/reading.gif" loading="lazy" alt="" width="72" height="72"><span>reading</span></div>
+      <div class="q"><img src="/assets/quiff/command.gif" loading="lazy" alt="" width="72" height="72"><span>running a command</span></div>
+      <div class="q"><img src="/assets/quiff/memory.gif" loading="lazy" alt="" width="72" height="72"><span>saving a memory</span></div>
+      <div class="q"><img src="/assets/quiff/waiting.gif" loading="lazy" alt="" width="72" height="72"><span>waiting for you</span></div>
+      <div class="q"><img src="/assets/quiff/working.gif" loading="lazy" alt="" width="72" height="72"><span>working</span></div>
+      <div class="q"><img src="/assets/quiff/done.gif" loading="lazy" alt="" width="72" height="72"><span>done</span></div>
+      <div class="q"><img src="/assets/quiff/error.gif" loading="lazy" alt="" width="72" height="72"><span>error</span></div>
+      <div class="q"><img src="/assets/quiff/sleeping.gif" loading="lazy" alt="" width="72" height="72"><span>asleep</span></div>
+      <div class="q"><img src="/assets/quiff/jump.gif" loading="lazy" alt="" width="72" height="72"><span>jump</span></div>
+    </div>
+
+    <div class="end">
+      <h2>Run Gary tonight.</h2>
+      <p class="sub">One command, then <code>gary</code>. Updates later with <code>gary update</code>.</p>
+      <div class="install">
+        <code id="cmd2">curl -fsSL https://raw.githubusercontent.com/TheSolyboy/gary/main/install.sh <b>| sh</b></code>
+        <button class="copy" type="button" data-copy="#cmd2" aria-label="Copy the install command"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/TheSolyboy/gary">View on GitHub</a>
+        <a class="btn" href="/ios-beta/">Join the iPhone beta</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/"><span class="tile"><svg width="13" height="18" viewBox="0 0 20 28" fill="#1a1006" aria-hidden="true"><rect x="4.5" y="0.5" width="3" height="3" rx=".8"/><rect x="8.5" y="0.5" width="3" height="3" rx=".8"/><rect x="12.5" y="0.5" width="3" height="3" rx=".8"/><rect x="0.5" y="4.5" width="3" height="3" rx=".8"/><rect x="16.5" y="4.5" width="3" height="3" rx=".8"/><rect x="0.5" y="8.5" width="3" height="3" rx=".8"/><rect x="0.5" y="12.5" width="3" height="3" rx=".8"/><rect x="8.5" y="12.5" width="3" height="3" rx=".8"/><rect x="12.5" y="12.5" width="3" height="3" rx=".8"/><rect x="16.5" y="12.5" width="3" height="3" rx=".8"/><rect x="0.5" y="16.5" width="3" height="3" rx=".8"/><rect x="16.5" y="16.5" width="3" height="3" rx=".8"/><rect x="0.5" y="20.5" width="3" height="3" rx=".8"/><rect x="16.5" y="20.5" width="3" height="3" rx=".8"/><rect x="4.5" y="24.5" width="3" height="3" rx=".8"/><rect x="8.5" y="24.5" width="3" height="3" rx=".8"/><rect x="12.5" y="24.5" width="3" height="3" rx=".8"/></svg></span>Gary</a>
+    <span>Open source, MIT licence. Made by <a href="https://x.com/soly_nex">Sølve</a>.</span>
+    <span class="sp"></span>
+    <a href="https://github.com/TheSolyboy/gary">GitHub</a>
+    <a href="https://github.com/TheSolyboy/gary/issues">Report a bug</a>
+    <a href="/ios-beta/">iPhone beta</a>
+    <a href="/privacy/">Privacy</a>
+  </div>
+</footer>
+<script src="/site.js?v=ef6050f4" defer></script>
+</body>
+</html>

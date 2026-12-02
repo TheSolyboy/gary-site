@@ -1,0 +1,39 @@
+<!-- Gary for iPhone: join the beta | Get an invite to the Gary iPhone app on TestFlight. Native SwiftUI, push for finished jobs and approvals from the notification. | /ios-beta/ -->
+<section class="hero" style="padding-bottom:0">
+  <div class="narrow">
+    <span class="chip"><span class="dot"></span>TestFlight beta</span>
+    <h1 style="font-size:clamp(38px,6vw,56px)">Gary on your <em>iPhone.</em></h1>
+    <p class="lede">The native app for your own Gary: every chat from your desk, push when a job is done, and approvals right from the notification. Leave your email and you'll get a TestFlight invite.</p>
+
+    <div class="panel" id="panel">
+      <form id="beta" novalidate>
+        <div class="field">
+          <label for="email">Email <small>(the one you use for your Apple ID is easiest)</small></label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" required maxlength="254">
+        </div>
+        <div class="field">
+          <label for="note">Anything we should know? <small>(optional)</small></label>
+          <textarea id="note" name="note" maxlength="500" placeholder="Which iPhone, what you want to use Gary for, or what you'd like it to do"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="website">Leave this empty</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="btn primary" type="submit" id="send">Request an invite</button>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+        <p class="fine">Your email is used for the TestFlight invite and nothing else. <a href="/privacy/">Privacy</a></p>
+      </form>
+      <div class="done-box" id="done" hidden>
+        <img src="/assets/quiff/done.gif" alt="" width="88" height="88">
+        <h3>You're on the list.</h3>
+        <p id="doneText">We'll send a TestFlight invite to <strong id="doneEmail"></strong> as soon as there's room in the beta.</p>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li><b>1</b><span><strong>You get an email from TestFlight.</strong> Install TestFlight from the App Store and open the invite.</span></li>
+      <li><b>2</b><span><strong>Install Gary.</strong> The app is free while it's in beta.</span></li>
+      <li><b>3</b><span><strong>Point it at your Gary.</strong> The app talks to the Gary you run yourself. No Gary yet? <a href="/" style="color:var(--o2)">It's one command</a>.</span></li>
+    </ol>
+  </div>
+</section>
