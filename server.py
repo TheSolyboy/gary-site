@@ -1,4 +1,4 @@
-"""gary-agent.social: Gary's landing page and the iPhone beta sign-up.
+"""gary-agent.space: Gary's landing page and the iPhone beta sign-up.
 
 Static files from ./static, plus one endpoint:
 

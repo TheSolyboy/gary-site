@@ -1,4 +1,4 @@
-# gary-agent.social
+# gary-agent.space
 
 Landing page and iPhone beta sign-up for Gary.
 

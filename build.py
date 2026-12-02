@@ -8,7 +8,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).parent
-SITE = "https://gary-agent.social"
+SITE = "https://gary-agent.space"
 REPO = "https://github.com/TheSolyboy/gary"
 
 LOGO = (
@@ -50,7 +50,7 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v={v}">
+<link rel="stylesheet" href="/site.css?v={v}">{extra_css}
 </head>
 <body>
 <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -83,23 +83,30 @@ FOOT = """</main>
     <a href="/privacy/">Privacy</a>
   </div>
 </footer>
-<script src="/site.js?v={v}" defer></script>
+<script src="/site.js?v={v}" defer></script>{extra_js}
 </body>
 </html>
 """
 
 
 def main():
-    css = (ROOT / "static/site.css").read_bytes() + (ROOT / "static/site.js").read_bytes()
+    css = b"".join((ROOT / "static" / f).read_bytes() for f in ("site.css", "site.js", "demo.css", "demo.js"))
     v = hashlib.sha1(css).hexdigest()[:8]
     for src in sorted((ROOT / "pages").glob("**/*.html")):
+        if src.name.startswith("_"):
+            continue
         text = src.read_text()
         m = re.match(r"<!--\s*(.*?)\s*\|\s*(.*?)\s*\|\s*(.*?)\s*-->\n", text)
         if not m:
             raise SystemExit(f"{src}: missing header comment")
         title, desc, path = m.groups()
         body = text[m.end():]
-        ctx = dict(title=title, desc=desc, path=path, site=SITE, repo=REPO, logo=LOGO, github=GITHUB, v=v)
+        for inc in re.findall(r"<!-- include (\S+) -->", body):
+            body = body.replace(f"<!-- include {inc} -->", (ROOT / "pages" / inc).read_text())
+        demo = 'id="demo"' in body
+        ctx = dict(title=title, desc=desc, path=path, site=SITE, repo=REPO, logo=LOGO, github=GITHUB, v=v,
+                   extra_css=f'\n<link rel="stylesheet" href="/demo.css?v={v}">' if demo else "",
+                   extra_js=f'\n<script src="/demo.js?v={v}" defer></script>' if demo else "")
         out = HEAD.format(**ctx) + body.replace("{repo}", REPO) + FOOT.format(**ctx)
         if src.name == "404.html":
             dest = ROOT / "static/404.html"
