@@ -63,7 +63,7 @@
     let ch = 0; CH.forEach((s, i) => { if (p >= s) ch = i; });
     if (ch !== lastCh) {
       document.querySelectorAll("#cap article").forEach((a) => cls(a, "on", +a.dataset.ch === ch));
-      document.querySelectorAll("#cap .step i").forEach((s, i) => cls(s, "on", i <= ch));
+      document.querySelectorAll("#cap .step button").forEach((s, i) => cls(s, "on", i <= ch));
       lastCh = ch;
     }
     // turn 1: the question
@@ -169,16 +169,34 @@
     }
   }
 
-  function progress() {
+  // Scrolling picks the chapter; the chapter then plays by itself. A little scroll starts the
+  // next one. Scrolling back replays the chapter you land in.
+  const END = [...CH.slice(1), 1];
+  const SECS = [6.5, 5.5, 4, 3, 4];
+  function chapter() {
     const r = sec.getBoundingClientRect();
-    return clamp(-r.top / (r.height - innerHeight));
+    if (r.top > innerHeight * .35) return -1; // not there yet
+    const prog = clamp(-r.top / (r.height - innerHeight));
+    return Math.min(CH.length - 1, Math.floor(prog * CH.length * .999 + .0001));
   }
-  let visible = false, raf = 0, t0 = performance.now();
+  document.querySelectorAll("#cap .step button").forEach((b, i) => b.addEventListener("click", () => {
+    const top = sec.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: top + (i + .5) / CH.length * (sec.offsetHeight - innerHeight), behavior: "smooth" });
+  }));
+  let visible = false, raf = 0, last = performance.now(), t0 = last, curCh = -1;
   function frame(t) {
+    const dt = Math.min(.1, (t - last) / 1000); last = t;
     if (!reduced) angle = (t - t0) / 9000;
-    P = progress(); apply(P); draw();
+    const k = chapter();
+    if (k !== curCh) {
+      if (k < 0) P = 0;
+      else if (P < CH[k] || P > END[k] || k < curCh) P = CH[k];
+      curCh = k;
+    }
+    if (k >= 0) P = reduced ? END[k] - .001 : Math.min(END[k] - .0005, P + (END[k] - CH[k]) / SECS[k] * dt);
+    apply(P); draw();
     raf = visible ? requestAnimationFrame(frame) : 0;
   }
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(frame); }, { rootMargin: "100px" }).observe(sec);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }, { rootMargin: "100px" }).observe(sec);
   apply(0);
 })();

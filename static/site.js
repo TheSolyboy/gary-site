@@ -51,3 +51,11 @@ if (form) {
     }
   });
 }
+
+// the nav turns solid once the key art is behind you
+const nav = document.querySelector(".nav");
+if (nav) {
+  const solid = () => nav.classList.toggle("solid", scrollY > 40 || !document.querySelector(".key"));
+  addEventListener("scroll", solid, { passive: true });
+  solid();
+}

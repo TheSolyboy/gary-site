@@ -47,13 +47,12 @@ HEAD = """<!doctype html>
 <meta name="twitter:site" content="@soly_nex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+{preload}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css?v={v}">{extra_css}
 </head>
 <body>
-<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="grain" aria-hidden="true"></div>
 <header class="nav">
   <div class="wrap">
@@ -61,7 +60,7 @@ HEAD = """<!doctype html>
     <nav class="nav-links" aria-label="Sections">
       <a href="/#features">Features</a>
       <a href="/#everywhere">Apps</a>
-      <a href="/#quiff">Quiff</a>
+      <a href="/#small">Meet Gary</a>
       <a href="/ios-beta/">iPhone beta</a>
     </nav>
     <span class="sp"></span>
@@ -104,7 +103,8 @@ def main():
         for inc in re.findall(r"<!-- include (\S+) -->", body):
             body = body.replace(f"<!-- include {inc} -->", (ROOT / "pages" / inc).read_text())
         demo = 'id="demo"' in body
-        ctx = dict(title=title, desc=desc, path=path, site=SITE, repo=REPO, logo=LOGO, github=GITHUB, v=v,
+        preload = '<link rel="preload" as="image" href="/assets/gary-hero.webp" fetchpriority="high">\n' if 'class="key"' in body else ""
+        ctx = dict(title=title, desc=desc, path=path, site=SITE, repo=REPO, logo=LOGO, github=GITHUB, v=v, preload=preload,
                    extra_css=f'\n<link rel="stylesheet" href="/demo.css?v={v}">' if demo else "",
                    extra_js=f'\n<script src="/demo.js?v={v}" defer></script>' if demo else "")
         out = HEAD.format(**ctx) + body.replace("{repo}", REPO) + FOOT.format(**ctx)

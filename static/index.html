@@ -16,14 +16,14 @@
 <meta name="twitter:site" content="@soly_nex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="image" href="/assets/gary-hero.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=5ff859c9">
-<link rel="stylesheet" href="/demo.css?v=5ff859c9">
+<link rel="stylesheet" href="/site.css?v=6d73bd6c">
+<link rel="stylesheet" href="/demo.css?v=6d73bd6c">
 </head>
 <body>
-<div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="grain" aria-hidden="true"></div>
 <header class="nav">
   <div class="wrap">
@@ -31,7 +31,7 @@
     <nav class="nav-links" aria-label="Sections">
       <a href="/#features">Features</a>
       <a href="/#everywhere">Apps</a>
-      <a href="/#quiff">Quiff</a>
+      <a href="/#small">Meet Gary</a>
       <a href="/ios-beta/">iPhone beta</a>
     </nav>
     <span class="sp"></span>
@@ -39,49 +39,55 @@
   </div>
 </header>
 <main>
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>Your own AI agent, on your own machine.</h1>
-      <p class="lede">Gary runs as one small process on your server or laptop. It remembers, works while you sleep, and asks before it does anything it can't take back. Open source, and still in beta.</p>
-      <div class="install">
-        <code id="cmd">curl -fsSL https://raw.githubusercontent.com/TheSolyboy/gary/main/install.sh <b>| sh</b></code>
-        <button class="copy" type="button" data-copy="#cmd" aria-label="Copy the install command"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button>
-      </div>
-      <p class="hint">Linux and macOS (Windows through WSL). Then type <code>gary</code>.</p>
-      <div class="cta">
-        <a class="btn primary" href="https://github.com/TheSolyboy/gary">View on GitHub</a>
-        <a class="btn" href="/ios-beta/">Get the iPhone beta</a>
-      </div>
+<section class="key">
+  <picture>
+    <source media="(max-width: 700px)" srcset="/assets/gary-hero-m.webp">
+    <img class="art" src="/assets/gary-hero.webp" width="1915" height="821" alt="Gary, a giant orange creature, holds a laptop, a phone, a server, a safe, a monitor, a camera and a coffee in his tentacles" fetchpriority="high">
+  </picture>
+  <div class="key-copy wrap">
+    <h1>One agent. <em>Every arm busy.</em></h1>
+    <p class="lede">An open-source AI agent that runs on your own machine. It remembers, works while you sleep and asks before it does anything it can't take back.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/TheSolyboy/gary">View on GitHub</a>
+      <a class="btn" href="/ios-beta/">Get the iPhone beta</a>
     </div>
-    <img class="hero-quiff" src="/assets/quiff/working.gif" width="240" height="144" alt="Quiff, Gary's mascot, juggling laptops">
-  </div>
-  <div class="wrap">
-    <img class="shot" src="/assets/hero.webp" width="3800" height="1560" alt="Gary in the terminal, the desktop app and the iPhone app">
   </div>
 </section>
 
-<section class="intro" id="features">
+<div class="getit">
   <div class="wrap">
-    <h2>One afternoon with Gary.</h2>
-    <p class="sub">Scroll through a real kind of session: a question it answers from memory, then a job it does in its own browser. Everything you see here is how the app actually behaves.</p>
+    <div class="install">
+      <code id="cmd">curl -fsSL https://raw.githubusercontent.com/TheSolyboy/gary/main/install.sh <b>| sh</b></code>
+      <button class="copy" type="button" data-copy="#cmd" aria-label="Copy the install command"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button>
+    </div>
+    <p class="hint">Linux and macOS, Windows through WSL. Then type <code class="k">gary</code>. Still in beta.</p>
   </div>
-</section>
+</div>
+
+<div class="strip">
+  <div class="wrap">
+    <div class="cell"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg><span><b>Terminal</b>Linux and macOS</span></div>
+    <div class="cell"><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span><b>Desktop app</b>Linux, macOS, Windows</span></div>
+    <div class="cell"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><span><b>iPhone</b>Native, with push</span></div>
+    <div class="cell"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><b>Any browser</b>The same app, served by Gary</span></div>
+  </div>
+</div>
 
 <section class="demo" id="demo" aria-label="A Gary session, played as you scroll">
   <div class="demo-pin">
     <div class="cap" id="cap">
+      <div class="lead">One afternoon with Gary</div>
       <article data-ch="0" class="on">
         <h3>It remembers.</h3>
         <p>Before every answer Gary looks up what it knows. You watch the memories light up and travel to the answer, like they do in the app.</p>
       </article>
       <article data-ch="1">
         <h3>It has its own computer.</h3>
-        <p>When a job needs a real browser, Gary uses its own: Chromium in a locked-down container, with no way into your machine. You see every click, and you can take over.</p>
+        <p>When a job needs a real browser, Gary uses its own, locked away from your machine. You see every click and can take over.</p>
       </article>
       <article data-ch="2">
         <h3>It never sees your passwords.</h3>
-        <p>When a login comes up, Gary looks away. The Vault types the username, password and code itself, and only on the site they belong to. Then Gary carries on.</p>
+        <p>When a login comes up, Gary looks away. The Vault types the username, password and code itself, only on the site they belong to.</p>
       </article>
       <article data-ch="3">
         <h3>It asks first.</h3>
@@ -91,7 +97,7 @@
         <h3>And next time, it knows.</h3>
         <p>After the turn, Gary saves what happened. The new memory joins the rest, ready for the next question.</p>
       </article>
-      <div class="step" aria-hidden="true" style="position:absolute;bottom:0"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      <div class="step" style="position:absolute;bottom:0"><button class="on" aria-label="Memory"></button><button aria-label="Its own computer"></button><button aria-label="The Vault"></button><button aria-label="Approvals"></button><button aria-label="Saving"></button></div>
     </div>
 
     <div class="app" id="app" aria-hidden="true">
@@ -187,85 +193,95 @@
 </section>
 
 
-<section class="after">
+<section class="chap" id="jobs">
   <div class="wrap">
-    <div class="feature">
-      <div class="ft">
-        <img class="quiff" src="/assets/quiff/sleeping.gif" alt="" width="120" height="72">
-        <h3>It works while you sleep</h3>
-        <p>Jobs are prompts or scripts on a schedule: a morning briefing, a backup check, a weekly review. Each run is a session you can open and continue, and the answer lands in your inbox or as a push on your phone.</p>
-        <p>At night Gary goes over the day and tidies its lessons and skills. Every change is logged with a before and after, so you can undo it.</p>
-      </div>
-      <div class="frame"><img src="/assets/jobs.webp" loading="lazy" width="2400" height="1045" alt="Jobs: a morning briefing, a backup check and a weekly review"></div>
+    <div class="txt">
+      <h2>It works while <em>you sleep.</em></h2>
+      <p>Jobs are prompts or scripts on a schedule: a morning briefing, a backup check, a weekly review. Each run is a session you can open and continue, and the answer lands in your inbox or as a push on your phone.</p>
+      <p>At night Gary goes over the day and tidies its lessons and skills. Every change is logged with a before and after, so you can undo it.</p>
     </div>
+    <div class="shot bleed-r"><img src="/assets/jobs.webp" loading="lazy" width="2400" height="1045" alt="Jobs: a morning briefing, a backup check and a weekly review"></div>
+  </div>
+</section>
 
-    <div class="cards">
-      <div class="card">
-        <svg class="i" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg>
-        <h4>Artifacts</h4>
-        <p>Pages, charts, documents and scripts open in a live panel beside the chat, with every version kept.</p>
-      </div>
-      <div class="card">
-        <svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 6 4.8"/></svg>
-        <h4>More than one agent</h4>
-        <p>Set up other agents next to Gary, each with its own model, prompt and memory. Gary can answer on Telegram or Discord too.</p>
-      </div>
-      <div class="card">
-        <svg class="i" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg>
-        <h4>Any model</h4>
-        <p>Use a ChatGPT or Claude subscription, an API key from Anthropic, OpenAI, Google, OpenRouter and more, or a local model.</p>
-      </div>
+<section class="chap flip">
+  <div class="wrap">
+    <div class="txt">
+      <h2>It makes <em>things.</em></h2>
+      <p>Ask for a page, a chart, a document or a script and it opens as a live preview beside the chat, with every version kept. HTML runs in a locked-down sandbox.</p>
+    </div>
+    <div class="shot bleed-l"><img src="/assets/artifact.webp" loading="lazy" width="2400" height="1633" alt="An HTML artifact with a month of running in the panel beside the chat"></div>
+  </div>
+</section>
+
+<div class="trio">
+  <div>
+    <svg class="i" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg>
+    <h4>Any model</h4>
+    <p>A ChatGPT or Claude subscription, an API key from Anthropic, OpenAI, Google, OpenRouter and more, or a model on your own machine.</p>
+  </div>
+  <div>
+    <svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 6 4.8"/></svg>
+    <h4>More than one Gary</h4>
+    <p>Set up other agents next to Gary, each with its own model, prompt, memory and colour. Talk to them on Telegram or Discord too.</p>
+  </div>
+  <div>
+    <svg class="i" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 10h16"/></svg>
+    <h4>Yours, on disk</h4>
+    <p>Sessions, memories, keys and config live in <code class="k">~/.gary/</code> on your machine. Nothing goes to a cloud you don't pick.</p>
+  </div>
+</div>
+
+<section class="every" id="everywhere">
+  <div class="wrap">
+    <div class="head">
+      <h2>Start at your desk.<br><em>Carry on on the bus.</em></h2>
+      <p class="sub">The terminal, the desktop app, the iPhone app and the browser all talk to the same Gary, so every chat is in every place.</p>
+    </div>
+    <div class="surfaces">
+      <figure>
+        <div class="shot"><img src="/assets/home.webp" loading="lazy" width="2400" height="1295" alt="Gary's Home in the desktop app"></div>
+        <figcaption><b>Desktop and web.</b> One app for Linux, macOS and Windows that updates itself, and the same app in any browser.</figcaption>
+      </figure>
+      <figure>
+        <div class="shot"><img src="/assets/terminal.webp" loading="lazy" width="1916" height="1378" alt="Gary in the terminal"></div>
+        <figcaption><b>Terminal.</b> A full chat with approvals inline and the memory drawn right there. <b>iPhone:</b> native, with push and approvals from the notification. <a href="/ios-beta/">Get the beta</a>.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<section id="everywhere">
+<section class="small" id="small">
   <div class="wrap">
-    <h2>Start at your desk, carry on on the bus.</h2>
-    <p class="sub">The terminal, the desktop app, the iPhone app and the browser all talk to the same Gary, so every chat is in every place. Sessions, memories and keys stay in <code>~/.gary/</code> on your machine.</p>
-    <div class="duo">
-      <figure>
-        <div class="frame"><img src="/assets/terminal.webp" loading="lazy" width="1916" height="1378" alt="Gary in the terminal"></div>
-        <figcaption>The terminal is a full chat: streaming, approvals inline, a model picker and the memory drawn right there.</figcaption>
-      </figure>
-      <figure>
-        <div class="frame"><img src="/assets/phone.webp" loading="lazy" width="1248" height="988" alt="Gary in a phone browser: a chat and the memory"></div>
-        <figcaption>The iPhone app is native, with push for finished jobs and approvals from the notification. <a href="/ios-beta/">Get the beta</a>.</figcaption>
-      </figure>
+    <div>
+      <h2>In the app, Gary is <em>smaller.</em></h2>
+      <p class="sub">On your screen he sits next to the composer and shows what he's doing right now, in the app, on the phone and in the terminal. Made of plain squares, so fan art is easy and very welcome.</p>
+    </div>
+    <div class="ggrid">
+      <div class="g"><img src="/assets/quiff/idle.gif" loading="lazy" alt="" width="120" height="72"><span>idle</span></div>
+      <div class="g"><img src="/assets/quiff/thinking.gif" loading="lazy" alt="" width="120" height="72"><span>thinking</span></div>
+      <div class="g"><img src="/assets/quiff/writing.gif" loading="lazy" alt="" width="120" height="72"><span>writing</span></div>
+      <div class="g"><img src="/assets/quiff/reading.gif" loading="lazy" alt="" width="120" height="72"><span>reading</span></div>
+      <div class="g"><img src="/assets/quiff/command.gif" loading="lazy" alt="" width="120" height="72"><span>running a command</span></div>
+      <div class="g"><img src="/assets/quiff/memory.gif" loading="lazy" alt="" width="120" height="72"><span>saving a memory</span></div>
+      <div class="g"><img src="/assets/quiff/waiting.gif" loading="lazy" alt="" width="120" height="72"><span>waiting for you</span></div>
+      <div class="g"><img src="/assets/quiff/sleeping.gif" loading="lazy" alt="" width="120" height="72"><span>asleep</span></div>
     </div>
   </div>
 </section>
 
-<section id="quiff">
+<section class="close">
+  <img class="art" src="/assets/gary-hero-1200.webp" loading="lazy" width="1200" height="514" alt="">
   <div class="wrap">
-    <h2>Meet Quiff.</h2>
-    <p class="sub">Quiff sits by the composer, in the app, on the phone and in the terminal, and shows what Gary is doing right now. It's made of plain squares, so fan art is easy and very welcome.</p>
-    <div class="qgrid">
-      <div class="q"><img src="/assets/quiff/idle.gif" loading="lazy" alt="" width="120" height="72"><span>idle</span></div>
-      <div class="q"><img src="/assets/quiff/thinking.gif" loading="lazy" alt="" width="120" height="72"><span>thinking</span></div>
-      <div class="q"><img src="/assets/quiff/writing.gif" loading="lazy" alt="" width="120" height="72"><span>writing</span></div>
-      <div class="q"><img src="/assets/quiff/reading.gif" loading="lazy" alt="" width="120" height="72"><span>reading</span></div>
-      <div class="q"><img src="/assets/quiff/command.gif" loading="lazy" alt="" width="120" height="72"><span>running a command</span></div>
-      <div class="q"><img src="/assets/quiff/memory.gif" loading="lazy" alt="" width="120" height="72"><span>saving a memory</span></div>
-      <div class="q"><img src="/assets/quiff/waiting.gif" loading="lazy" alt="" width="120" height="72"><span>waiting for you</span></div>
-      <div class="q"><img src="/assets/quiff/working.gif" loading="lazy" alt="" width="120" height="72"><span>working</span></div>
-      <div class="q"><img src="/assets/quiff/done.gif" loading="lazy" alt="" width="120" height="72"><span>done</span></div>
-      <div class="q"><img src="/assets/quiff/error.gif" loading="lazy" alt="" width="120" height="72"><span>error</span></div>
-      <div class="q"><img src="/assets/quiff/sleeping.gif" loading="lazy" alt="" width="120" height="72"><span>asleep</span></div>
-      <div class="q"><img src="/assets/quiff/jump.gif" loading="lazy" alt="" width="120" height="72"><span>jump</span></div>
+    <h2>Give it <em>the arms.</em> Keep your evenings.</h2>
+    <p class="sub">One command, then <code class="k">gary</code>. Later, <code class="k">gary update</code> keeps it current.</p>
+    <div class="install">
+      <code id="cmd2">curl -fsSL https://raw.githubusercontent.com/TheSolyboy/gary/main/install.sh <b>| sh</b></code>
+      <button class="copy" type="button" data-copy="#cmd2" aria-label="Copy the install command"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button>
     </div>
-
-    <div class="end">
-      <h2>Run Gary tonight.</h2>
-      <p class="sub">One command, then <code>gary</code>. Later, <code>gary update</code> keeps it current.</p>
-      <div class="install">
-        <code id="cmd2">curl -fsSL https://raw.githubusercontent.com/TheSolyboy/gary/main/install.sh <b>| sh</b></code>
-        <button class="copy" type="button" data-copy="#cmd2" aria-label="Copy the install command"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button>
-      </div>
-      <div class="cta">
-        <a class="btn primary" href="https://github.com/TheSolyboy/gary">View on GitHub</a>
-        <a class="btn" href="/ios-beta/">Get the iPhone beta</a>
-      </div>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/TheSolyboy/gary">View on GitHub</a>
+      <a class="btn" href="/ios-beta/">Get the iPhone beta</a>
     </div>
   </div>
 </section>
@@ -281,7 +297,7 @@
     <a href="/privacy/">Privacy</a>
   </div>
 </footer>
-<script src="/site.js?v=5ff859c9" defer></script>
-<script src="/demo.js?v=5ff859c9" defer></script>
+<script src="/site.js?v=6d73bd6c" defer></script>
+<script src="/demo.js?v=6d73bd6c" defer></script>
 </body>
 </html>
