@@ -52,10 +52,10 @@ if (form) {
   });
 }
 
-// the nav turns solid once the key art is behind you
+// the nav gets a line under it once you've left the top
 const nav = document.querySelector(".nav");
 if (nav) {
-  const solid = () => nav.classList.toggle("solid", scrollY > 40 || !document.querySelector(".key"));
+  const solid = () => nav.classList.toggle("solid", scrollY > 24);
   addEventListener("scroll", solid, { passive: true });
   solid();
 }

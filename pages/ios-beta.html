@@ -1,10 +1,16 @@
 <!-- Gary for iPhone: join the beta | Get an invite to the Gary iPhone app on TestFlight. Native SwiftUI, push for finished jobs and approvals from the notification. | /ios-beta/ -->
-<section class="inner">
-  <img class="art" src="/assets/gary-hero-1200.webp" width="1200" height="514" alt="">
-<div>
-  <div class="narrow">
-    <h1>Gary on your <em>iPhone.</em></h1>
-    <p class="lede">The native app for your own Gary: every chat from your desk, push when a job is done, and approvals right from the notification. Leave your email and you'll get a TestFlight invite.</p>
+<section class="page-top beta">
+  <div class="wrap">
+    <div>
+      <p class="label">iPhone beta on TestFlight</p>
+      <h1>Gary on<br>your iPhone.</h1>
+      <p class="lede">The native app for your own Gary: the chats from your desk, a push when a job is done, and approvals from the notification. Leave your email and you get a TestFlight invite.</p>
+      <ol class="steps">
+        <li><b>1</b><span><strong>You get an email from TestFlight.</strong> Install TestFlight from the App Store and open the invite.</span></li>
+        <li><b>2</b><span><strong>Install Gary.</strong> The app is free while it's in beta.</span></li>
+        <li><b>3</b><span><strong>Point it at your Gary.</strong> The app talks to the Gary you run yourself. No Gary yet? <a href="/#install">It's one command</a>.</span></li>
+      </ol>
+    </div>
 
     <div class="panel" id="panel">
       <form id="beta" novalidate>
@@ -20,22 +26,15 @@
           <label for="website">Leave this empty</label>
           <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
         </div>
-        <button class="btn primary" type="submit" id="send">Request an invite</button>
+        <button class="btn solid" type="submit" id="send">Request an invite</button>
         <p class="msg" id="msg" role="status" aria-live="polite"></p>
         <p class="fine">Your email is used for the TestFlight invite and nothing else. <a href="/privacy/">Privacy</a></p>
       </form>
       <div class="done-box" id="done" hidden>
-        <img src="/assets/quiff/done.gif" alt="" width="120" height="72">
+        <img src="/assets/quiff/done.gif" alt="" width="240" height="144">
         <h3>You're on the list.</h3>
         <p id="doneText">We'll send a TestFlight invite to <strong id="doneEmail"></strong> as soon as there's room in the beta.</p>
       </div>
     </div>
-
-    <ol class="steps">
-      <li><b>1</b><span><strong>You get an email from TestFlight.</strong> Install TestFlight from the App Store and open the invite.</span></li>
-      <li><b>2</b><span><strong>Install Gary.</strong> The app is free while it's in beta.</span></li>
-      <li><b>3</b><span><strong>Point it at your Gary.</strong> The app talks to the Gary you run yourself. No Gary yet? <a href="/" style="color:var(--o2)">It's one command</a>.</span></li>
-    </ol>
   </div>
-</div>
 </section>

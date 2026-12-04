@@ -16,288 +16,306 @@
 <meta name="twitter:site" content="@soly_nex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="image" href="/assets/gary-hero.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=6d73bd6c">
-<link rel="stylesheet" href="/demo.css?v=6d73bd6c">
+<link rel="stylesheet" href="/site.css?v=00f20bc8">
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="/"><span class="tile"><svg width="13" height="18" viewBox="0 0 20 28" fill="#1a1006" aria-hidden="true"><rect x="4.5" y="0.5" width="3" height="3" rx=".8"/><rect x="8.5" y="0.5" width="3" height="3" rx=".8"/><rect x="12.5" y="0.5" width="3" height="3" rx=".8"/><rect x="0.5" y="4.5" width="3" height="3" rx=".8"/><rect x="16.5" y="4.5" width="3" height="3" rx=".8"/><rect x="0.5" y="8.5" width="3" height="3" rx=".8"/><rect x="0.5" y="12.5" width="3" height="3" rx=".8"/><rect x="8.5" y="12.5" width="3" height="3" rx=".8"/><rect x="12.5" y="12.5" width="3" height="3" rx=".8"/><rect x="16.5" y="12.5" width="3" height="3" rx=".8"/><rect x="0.5" y="16.5" width="3" height="3" rx=".8"/><rect x="16.5" y="16.5" width="3" height="3" rx=".8"/><rect x="0.5" y="20.5" width="3" height="3" rx=".8"/><rect x="16.5" y="20.5" width="3" height="3" rx=".8"/><rect x="4.5" y="24.5" width="3" height="3" rx=".8"/><rect x="8.5" y="24.5" width="3" height="3" rx=".8"/><rect x="12.5" y="24.5" width="3" height="3" rx=".8"/></svg></span>Gary</a>
-    <nav class="nav-links" aria-label="Sections">
+    <a class="brand" href="/"><span class="tile"><img src="/assets/quiff/quiff.png" alt="" width="32" height="26"></span>Gary</a>
+    <nav aria-label="Sections">
       <a href="/#features">Features</a>
-      <a href="/#everywhere">Apps</a>
-      <a href="/#small">Meet Gary</a>
+      <a href="/#apps">Apps</a>
+      <a href="/#faq">FAQ</a>
       <a href="/ios-beta/">iPhone beta</a>
+      <a href="https://github.com/TheSolyboy/gary">GitHub</a>
     </nav>
-    <span class="sp"></span>
-    <a class="btn sm gh" href="https://github.com/TheSolyboy/gary"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span>GitHub</span></a>
+    <a class="btn solid sm" href="/#install">Install Gary</a>
   </div>
 </header>
 <main>
-<section class="key">
-  <picture>
-    <source media="(max-width: 700px)" srcset="/assets/gary-hero-m.webp">
-    <img class="art" src="/assets/gary-hero.webp" width="1915" height="821" alt="Gary, a giant orange creature, holds a laptop, a phone, a server, a safe, a monitor, a camera and a coffee in his tentacles" fetchpriority="high">
-  </picture>
-  <div class="key-copy wrap">
-    <h1>One agent. <em>Every arm busy.</em></h1>
-    <p class="lede">An open-source AI agent that runs on your own machine. It remembers, works while you sleep and asks before it does anything it can't take back.</p>
-    <div class="cta">
-      <a class="btn primary" href="https://github.com/TheSolyboy/gary">View on GitHub</a>
-      <a class="btn" href="/ios-beta/">Get the iPhone beta</a>
-    </div>
-  </div>
-</section>
-
-<div class="getit">
+<section class="hero">
   <div class="wrap">
-    <div class="install">
-      <code id="cmd">curl -fsSL https://raw.githubusercontent.com/TheSolyboy/gary/main/install.sh <b>| sh</b></code>
-      <button class="copy" type="button" data-copy="#cmd" aria-label="Copy the install command"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button>
-    </div>
-    <p class="hint">Linux and macOS, Windows through WSL. Then type <code class="k">gary</code>. Still in beta.</p>
-  </div>
-</div>
-
-<div class="strip">
-  <div class="wrap">
-    <div class="cell"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg><span><b>Terminal</b>Linux and macOS</span></div>
-    <div class="cell"><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span><b>Desktop app</b>Linux, macOS, Windows</span></div>
-    <div class="cell"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><span><b>iPhone</b>Native, with push</span></div>
-    <div class="cell"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span><b>Any browser</b>The same app, served by Gary</span></div>
-  </div>
-</div>
-
-<section class="demo" id="demo" aria-label="A Gary session, played as you scroll">
-  <div class="demo-pin">
-    <div class="cap" id="cap">
-      <div class="lead">One afternoon with Gary</div>
-      <article data-ch="0" class="on">
-        <h3>It remembers.</h3>
-        <p>Before every answer Gary looks up what it knows. You watch the memories light up and travel to the answer, like they do in the app.</p>
-      </article>
-      <article data-ch="1">
-        <h3>It has its own computer.</h3>
-        <p>When a job needs a real browser, Gary uses its own, locked away from your machine. You see every click and can take over.</p>
-      </article>
-      <article data-ch="2">
-        <h3>It never sees your passwords.</h3>
-        <p>When a login comes up, Gary looks away. The Vault types the username, password and code itself, only on the site they belong to.</p>
-      </article>
-      <article data-ch="3">
-        <h3>It asks first.</h3>
-        <p>Payments, deploys, deleted files: anything it can't take back waits for you, with the reason spelled out.</p>
-      </article>
-      <article data-ch="4">
-        <h3>And next time, it knows.</h3>
-        <p>After the turn, Gary saves what happened. The new memory joins the rest, ready for the next question.</p>
-      </article>
-      <div class="step" style="position:absolute;bottom:0"><button class="on" aria-label="Memory"></button><button aria-label="Its own computer"></button><button aria-label="The Vault"></button><button aria-label="Approvals"></button><button aria-label="Saving"></button></div>
-    </div>
-
-    <div class="app" id="app" aria-hidden="true">
-      <div class="col">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span>Chat /&nbsp;<b>Lisbon trip</b></div>
-        <div class="feed" id="feed">
-          <div class="msg-u" id="u1"></div>
-          <div class="g1" id="g1" hidden>
-            <div class="who">Gary <small>Sonnet</small></div>
-            <div class="recalled" id="rec1" style="margin-top:6px"><span id="rec1t">Looking through memory ...</span></div>
-          </div>
-          <div class="ans" id="a1" hidden>
-            <p><span class="w">Here's</span> <span class="w">what</span> <span class="w">you</span> <span class="w">settled</span> <span class="w">on:</span></p>
-            <ul>
-              <li><span class="w"><b>Dates:</b></span> <span class="w">Friday 13 to Wednesday 18 March</span></li>
-              <li><span class="w"><b>Stay:</b></span> <span class="w">the flat in Alfama, booked and paid</span></li>
-              <li><span class="w"><b>Still open:</b></span> <span class="w">the Sintra train, cheaper if you book early</span></li>
-            </ul>
-          </div>
-          <div class="msg-u" id="u2"></div>
-          <div class="row" id="r2" hidden><span class="ok"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><code>computer</code><span>open trains.example</span><em id="r2t">1.2s</em></div>
-          <div class="browser" id="br" hidden>
-            <div class="url"><svg class="i" viewBox="0 0 24 24" width="14" height="14"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span id="url">trains.example/lisbon-sintra</span><span class="live"><i></i>Gary's browser</span></div>
-            <div class="page" id="pg-list">
-              <h6>Lisboa Rossio → Sintra</h6>
-              <div class="date-pill"><span>Mon 16</span><span id="d-tue">Tue 17</span><span>Wed 18</span></div>
-              <div class="trains">
-                <div class="train"><b>08:11</b><span>Rossio → Sintra</span><span class="dur">41 min</span><span class="pick">€2.40</span></div>
-                <div class="train" id="t-841"><b>08:41</b><span>Rossio → Sintra</span><span class="dur">40 min</span><span class="pick">€2.40</span></div>
-                <div class="train"><b>09:11</b><span>Rossio → Sintra</span><span class="dur">41 min</span><span class="pick">€2.40</span></div>
-              </div>
-            </div>
-            <div class="page" id="pg-login">
-              <h6 style="text-align:center;visibility:hidden">Sign in</h6>
-              <div class="login">
-                <label>Email</label><div class="f" id="f-user"></div>
-                <label>Password</label><div class="f" id="f-pass"></div>
-                <label>Code from your authenticator</label><div class="f" id="f-otp"></div>
-                <div class="btn6" id="b-login">Sign in</div>
-              </div>
-            </div>
-            <div class="page" id="pg-pay">
-              <h6 style="text-align:center">Checkout</h6>
-              <div class="checkout">
-                <div class="line"><span>08:41 Rossio → Sintra, Tue 17 Mar</span><span>€2.40</span></div>
-                <div class="line"><span>Return, 17:20</span><span>€2.40</span></div>
-                <div class="line tot"><span>Total</span><span>€4.80</span></div>
-                <div class="line"><span>Card</span><span>•••• 4242</span></div>
-                <div class="btn6" id="b-pay">Pay €4.80</div>
-              </div>
-            </div>
-            <div class="page" id="pg-done">
-              <div class="done6"><div class="tick"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b>Booked</b><div class="sub6" style="margin-top:6px">Tickets sent to your email.</div></div>
-            </div>
-            <div class="blind" id="blind">
-              <svg class="eye i" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-3 3.9M6.6 6.6A17 17 0 0 0 2.5 12S6 19 12 19a9.7 9.7 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
-              <div><b>Gary can't see this</b><small>The Vault is signing in for it.</small></div>
-              <span class="vk">Vault · trains.example</span>
-            </div>
-            <div class="ripple" id="rip"></div>
-            <div class="gcur" id="cur" style="opacity:0"><svg viewBox="0 0 18 22"><path d="M1 1v17l4.6-4.4 3 6.8 3-1.3-3-6.6H15z" fill="#f2902b" stroke="#1a1006" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Gary</span></div>
-          </div>
-          <div class="approve" id="ap" hidden>
-            <div class="h"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg><span id="aph">Gary wants to pay €4.80</span></div>
-            <p>trains.example, card •••• 4242. Payments always wait for you.</p>
-            <div class="b"><span class="yes" id="apy">Approve</span><span>Deny</span></div>
-          </div>
-          <div class="ans" id="a2" hidden><p><span class="w">Booked:</span> <span class="w">the 08:41 to Sintra on Tuesday,</span> <span class="w">back at 17:20.</span> <span class="w">Tickets are in your inbox.</span></p></div>
-          <img class="quiff-live" id="quiff" src="/assets/quiff/idle.gif" alt="" width="50" height="30">
-        </div>
-        <div class="composer"><span class="t" id="ct"></span><span class="send">Send</span></div>
+    <div class="hero-copy">
+      <h1>Gary lives<br>on your<br>machine.</h1>
+      <p class="lede">An open-source AI agent you run yourself, on a server or a laptop. It remembers what you tell it, works while you sleep and asks before it does anything it can't take back.</p>
+      <p class="actions">
+        <a class="btn light" href="https://github.com/TheSolyboy/gary"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>View on GitHub</a>
+        <a class="btn ghost" href="/ios-beta/">Get the iPhone beta</a>
+      </p>
+      <p class="label">Install via terminal</p>
+      <div class="cmd">
+        <div class="os"><span>macOS</span><span>Linux</span><span>Windows (WSL)</span></div>
+        <div class="line"><code id="cmd">curl -fsSL https://raw.githubusercontent.com/TheSolyboy/gary/main/install.sh | sh</code><button class="copy" type="button" data-copy="#cmd" aria-label="Copy the install command"><span>Copy</span></button></div>
       </div>
-      <div class="side">
-        <div class="panel2 mem">
-          <h5>Memory <small>gary</small></h5>
-          <canvas class="cloud" id="cloud"></canvas>
-          <ul class="mlist" id="mlist">
-            <li data-i="0">The Lisbon trip is 13 to 18 March</li>
-            <li data-i="1">The flat in Alfama is booked and paid</li>
-            <li data-i="2">Sintra train tickets are cheaper early</li>
-            <li data-i="3">Alex has a login at trains.example</li>
-            <li data-i="4" class="new">Sintra train booked: Tue 17, 08:41</li>
-          </ul>
-        </div>
-        <div class="panel2 sess">
-          <h5>Session <small id="sstate">idle</small></h5>
-          <div class="kvs"><span>Model</span><span>Sonnet</span><span>Memories recalled</span><span id="snum">0</span><span>Tools used</span><span id="stools">0</span><span>Saved</span><span id="ssaved">0</span></div>
-        </div>
+    </div>
+
+    <div class="plate hero-plate" data-scene="hero" data-size="560" role="img" aria-label="Gary's memory: a cloud of dots. A few light up, are named, and travel down to Gary.">
+      <div class="stage" aria-hidden="true">
+        <canvas></canvas>
+        <div class="top"><b>Memory</b><span>3.6 k memories · 7.3 k links</span></div>
+        <span class="mname">The Lisbon trip is 13 to 18 March</span>
+        <span class="mname">The flat in Alfama is booked and paid</span>
+        <span class="mname">Sintra train tickets are cheaper early</span>
+        <div class="me"><img src="/assets/quiff/idle.gif" alt="" width="240" height="144"><span class="say">idle</span></div>
       </div>
-      <canvas class="fly" id="fly"></canvas>
     </div>
   </div>
 </section>
 
-
-<section class="chap" id="jobs">
+<section class="features" id="features">
   <div class="wrap">
-    <div class="txt">
-      <h2>It works while <em>you sleep.</em></h2>
-      <p>Jobs are prompts or scripts on a schedule: a morning briefing, a backup check, a weekly review. Each run is a session you can open and continue, and the answer lands in your inbox or as a push on your phone.</p>
-      <p>At night Gary goes over the day and tidies its lessons and skills. Every change is logged with a before and after, so you can undo it.</p>
+    <h2>Features</h2>
+    <div class="grid">
+      <article>
+        <p class="label">#1 Remember</p>
+        <h3>It remembers</h3>
+        <p>Before Gary answers, it looks up what it knows. After the turn it saves what happened, ready for your next question.</p>
+        <div class="plate" data-scene="memory" role="img" aria-label="The Memory panel: three memories are recalled, then a new one is saved.">
+          <div class="stage" aria-hidden="true">
+            <div class="card glass mem">
+              <div class="ch"><b>Memory</b><span class="mono dim">on · gary</span></div>
+              <div class="pic"><canvas></canvas></div>
+              <p class="mlab">Recalled automatically</p>
+              <ul class="mflow">
+                <li><i></i><span>The Lisbon trip is 13 to 18 March</span></li>
+                <li><i></i><span>The flat in Alfama is booked and paid</span></li>
+                <li><i></i><span>Sintra train tickets are cheaper early</span></li>
+                <li class="saved"><i></i><span>Saved: Sintra train booked, Tue 17, 08:41</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article>
+        <p class="label">#2 Browse</p>
+        <h3>Its own computer</h3>
+        <p>A job that needs a real browser gets Gary's own, locked away from your machine. You see each click and can take over.</p>
+        <div class="plate" data-scene="browse" role="img" aria-label="Gary's browser, with his cursor picking a train.">
+          <div class="stage" aria-hidden="true">
+            <div class="tools glass"><div class="tl now"><span class="tic"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><i></i></span><span class="tn">computer</span><span class="ta">open trains.example</span><em class="mono">running</em></div></div>
+            <div class="cview glass">
+              <div class="cbar"><svg class="ic s mut" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span class="cu mono">trains.example/lisbon-sintra</span><span class="chip run"><i></i>live</span></div>
+              <div class="cscreen">
+                <h6>Lisboa Rossio → Sintra</h6>
+                <div class="train"><b>08:11</b><span>41 min</span><em>€2.40</em></div>
+                <div class="train"><b>08:41</b><span>40 min</span><em>€2.40</em></div>
+                <div class="train"><b>09:11</b><span>41 min</span><em>€2.40</em></div>
+                <div class="gcur"><svg viewBox="0 0 18 22"><path d="M1 1v17l4.6-4.4 3 6.8 3-1.3-3-6.6H15z"/></svg><span>Gary</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article>
+        <p class="label">#3 Vault</p>
+        <h3>Never sees passwords</h3>
+        <p>A login comes up and Gary looks away. The Vault types the username, the password and the code, only on the site they belong to.</p>
+        <div class="plate" data-scene="vault" role="img" aria-label="A login page in Gary's browser is covered while the Vault signs in.">
+          <div class="stage" aria-hidden="true">
+            <div class="cview glass">
+              <div class="cbar"><svg class="ic s mut" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span class="cu mono">trains.example/sign-in</span><span class="chip run"><i></i>live</span></div>
+              <div class="cscreen form">
+                <h6>Sign in</h6>
+                <label>Email</label><div class="f"></div>
+                <label>Password</label><div class="f"></div>
+                <div class="go">Sign in</div>
+                <div class="blind">
+                  <div class="cbanner"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-3 3.9M6.6 6.6A17 17 0 0 0 2.5 12S6 19 12 19a9.7 9.7 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><div><b>Gary can't see this</b><small>The Vault is signing in for it.</small></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="tq"><img src="/assets/quiff/idle.gif" alt="" width="120" height="72"><span class="say">using its own browser</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article>
+        <p class="label">#4 Approve</p>
+        <h3>Asks first</h3>
+        <p>Payments, deploys, deleted files. Anything Gary can't take back waits for you, with the reason spelled out.</p>
+        <div class="plate" data-scene="approve" role="img" aria-label="Gary asks to pay 4.80 euro and waits until you approve.">
+          <div class="stage" aria-hidden="true">
+            <div class="tools glass">
+              <div class="tl"><span class="tic"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><i></i></span><span class="tn">computer</span><span class="ta">open trains.example</span><em class="mono">41.8 s</em></div>
+            </div>
+            <div class="tools glass">
+              <div class="tl now pay"><span class="tic"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><i></i></span><span class="tn">computer</span><span class="ta">pay €4.80</span><em class="mono">waiting</em></div>
+              <div class="approval">
+                <div class="why"><b><svg class="ic s" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg><span>Approve this action?</span></b><span>Pay €4.80 at trains.example with the card ending 4242.</span></div>
+                <span class="ab">Deny</span><span class="gen"><svg class="ic s" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Approve</span>
+              </div>
+            </div>
+            <div class="tq"><img src="/assets/quiff/waiting.gif" alt="" width="120" height="72"><span class="say">waiting for you</span></div>
+            <div class="gcur you"><svg viewBox="0 0 18 22"><path d="M1 1v17l4.6-4.4 3 6.8 3-1.3-3-6.6H15z"/></svg><span>You</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article>
+        <p class="label">#5 Schedule</p>
+        <h3>Works while you sleep</h3>
+        <p>Jobs are prompts or scripts on a schedule: a morning briefing, a backup check, a weekly review. The answer lands in your inbox or on your phone.</p>
+        <div class="plate" data-scene="jobs" role="img" aria-label="Scheduled jobs run one after another through the night.">
+          <div class="stage" aria-hidden="true">
+            <div class="card glass jobs">
+              <div class="ch"><b>Scheduled <span class="dim" style="font-weight:400">3 jobs</span></b><span class="clock">06:38</span></div>
+              <div class="jrow"><b>Morning briefing</b><span class="s">weekdays at 07:00</span><span class="chip wait">scheduled</span></div>
+              <div class="jrow"><b>Backup check</b><span class="s">every day at 07:30</span><span class="chip wait">scheduled</span></div>
+              <div class="jrow"><b>Sintra train prices</b><span class="s">Mondays at 09:00</span><span class="chip wait">scheduled</span></div>
+            </div>
+            <div class="tq"><img src="/assets/quiff/idle.gif" alt="" width="120" height="72"><span class="say">you're asleep</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article>
+        <p class="label">#6 Make</p>
+        <h3>Makes things</h3>
+        <p>Ask for a page, a chart, a document or a script. It opens as a live preview beside the chat, and Gary keeps each version.</p>
+        <div class="plate" data-scene="make" role="img" aria-label="A page Gary made: a month of running with a bar chart, in its third version.">
+          <div class="stage" aria-hidden="true">
+            <div class="card glass art">
+              <div class="ch"><b>November runs</b><span class="tabs"><span class="chip">html</span><span class="chip run ver">v1 of 3</span></span></div>
+              <div class="stats"><div><b class="km">0 km</b><span>distance</span></div><div><b>18</b><span>runs</span></div><div><b>5:21</b><span>avg pace /km</span></div></div>
+              <div class="chart"><p>Kilometres per day</p><div class="bars"></div></div>
+            </div>
+          </div>
+        </div>
+      </article>
     </div>
-    <div class="shot bleed-r"><img src="/assets/jobs.webp" loading="lazy" width="2400" height="1045" alt="Jobs: a morning briefing, a backup check and a weekly review"></div>
   </div>
 </section>
 
-<section class="chap flip">
-  <div class="wrap">
-    <div class="txt">
-      <h2>It makes <em>things.</em></h2>
-      <p>Ask for a page, a chart, a document or a script and it opens as a live preview beside the chat, with every version kept. HTML runs in a locked-down sandbox.</p>
-    </div>
-    <div class="shot bleed-l"><img src="/assets/artifact.webp" loading="lazy" width="2400" height="1633" alt="An HTML artifact with a month of running in the panel beside the chat"></div>
-  </div>
-</section>
-
-<div class="trio">
-  <div>
-    <svg class="i" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg>
-    <h4>Any model</h4>
-    <p>A ChatGPT or Claude subscription, an API key from Anthropic, OpenAI, Google, OpenRouter and more, or a model on your own machine.</p>
-  </div>
-  <div>
-    <svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 6 4.8"/></svg>
-    <h4>More than one Gary</h4>
-    <p>Set up other agents next to Gary, each with its own model, prompt, memory and colour. Talk to them on Telegram or Discord too.</p>
-  </div>
-  <div>
-    <svg class="i" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 10h16"/></svg>
-    <h4>Yours, on disk</h4>
-    <p>Sessions, memories, keys and config live in <code class="k">~/.gary/</code> on your machine. Nothing goes to a cloud you don't pick.</p>
-  </div>
-</div>
-
-<section class="every" id="everywhere">
+<section class="apps" id="apps">
   <div class="wrap">
     <div class="head">
-      <h2>Start at your desk.<br><em>Carry on on the bus.</em></h2>
-      <p class="sub">The terminal, the desktop app, the iPhone app and the browser all talk to the same Gary, so every chat is in every place.</p>
+      <h2>One Gary, every screen</h2>
+      <p>The terminal, the desktop app, the iPhone app and the browser all talk to the same Gary. A chat you start in one is there in the others.</p>
     </div>
-    <div class="surfaces">
-      <figure>
+    <div class="cards">
+      <article>
+        <p class="label">Linux, macOS, Windows</p>
+        <h3>Desktop</h3>
         <div class="shot"><img src="/assets/home.webp" loading="lazy" width="2400" height="1295" alt="Gary's Home in the desktop app"></div>
-        <figcaption><b>Desktop and web.</b> One app for Linux, macOS and Windows that updates itself, and the same app in any browser.</figcaption>
-      </figure>
-      <figure>
+        <p>One app that updates itself. Any browser gets the same app, served by Gary.</p>
+      </article>
+      <article>
+        <p class="label">Linux, macOS, WSL</p>
+        <h3>Terminal</h3>
         <div class="shot"><img src="/assets/terminal.webp" loading="lazy" width="1916" height="1378" alt="Gary in the terminal"></div>
-        <figcaption><b>Terminal.</b> A full chat with approvals inline and the memory drawn right there. <b>iPhone:</b> native, with push and approvals from the notification. <a href="/ios-beta/">Get the beta</a>.</figcaption>
-      </figure>
+        <p>A full chat with approvals inline and the memory drawn right there.</p>
+      </article>
+      <article>
+        <p class="label">Native, with push</p>
+        <h3>iPhone</h3>
+        <div class="shot phone"><img src="/assets/phone.webp" loading="lazy" width="1248" height="988" alt="Gary on the iPhone: a chat and the memory"></div>
+        <p>Approve from the notification. <a href="/ios-beta/">Get the beta</a></p>
+      </article>
     </div>
+    <figure class="wide">
+      <img src="/assets/artifact.webp" loading="lazy" width="2400" height="1633" alt="The desktop app: a chat on the left, and a page with a month of running open beside it">
+      <figcaption class="label">The desktop app, with a page Gary made open beside the chat</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="small" id="small">
+<section class="states">
   <div class="wrap">
-    <div>
-      <h2>In the app, Gary is <em>smaller.</em></h2>
-      <p class="sub">On your screen he sits next to the composer and shows what he's doing right now, in the app, on the phone and in the terminal. Made of plain squares, so fan art is easy and very welcome.</p>
+    <div class="head">
+      <h2>He shows what he's doing</h2>
+      <p>Gary sits under the newest answer in the app, on the phone and in the terminal. He's made of plain squares, so fan art is easy and very welcome.</p>
     </div>
-    <div class="ggrid">
-      <div class="g"><img src="/assets/quiff/idle.gif" loading="lazy" alt="" width="120" height="72"><span>idle</span></div>
-      <div class="g"><img src="/assets/quiff/thinking.gif" loading="lazy" alt="" width="120" height="72"><span>thinking</span></div>
-      <div class="g"><img src="/assets/quiff/writing.gif" loading="lazy" alt="" width="120" height="72"><span>writing</span></div>
-      <div class="g"><img src="/assets/quiff/reading.gif" loading="lazy" alt="" width="120" height="72"><span>reading</span></div>
-      <div class="g"><img src="/assets/quiff/command.gif" loading="lazy" alt="" width="120" height="72"><span>running a command</span></div>
-      <div class="g"><img src="/assets/quiff/memory.gif" loading="lazy" alt="" width="120" height="72"><span>saving a memory</span></div>
-      <div class="g"><img src="/assets/quiff/waiting.gif" loading="lazy" alt="" width="120" height="72"><span>waiting for you</span></div>
-      <div class="g"><img src="/assets/quiff/sleeping.gif" loading="lazy" alt="" width="120" height="72"><span>asleep</span></div>
-    </div>
+    <ul class="sprites">
+      <li><img src="/assets/quiff/idle.gif" loading="lazy" alt="" width="120" height="72"><span>idle</span></li>
+      <li><img src="/assets/quiff/thinking.gif" loading="lazy" alt="" width="120" height="72"><span>thinking</span></li>
+      <li><img src="/assets/quiff/writing.gif" loading="lazy" alt="" width="120" height="72"><span>writing</span></li>
+      <li><img src="/assets/quiff/reading.gif" loading="lazy" alt="" width="120" height="72"><span>reading</span></li>
+      <li><img src="/assets/quiff/command.gif" loading="lazy" alt="" width="120" height="72"><span>running a command</span></li>
+      <li><img src="/assets/quiff/memory.gif" loading="lazy" alt="" width="120" height="72"><span>saving a memory</span></li>
+      <li><img src="/assets/quiff/waiting.gif" loading="lazy" alt="" width="120" height="72"><span>waiting for you</span></li>
+      <li><img src="/assets/quiff/sleeping.gif" loading="lazy" alt="" width="120" height="72"><span>asleep</span></li>
+    </ul>
   </div>
 </section>
 
-<section class="close">
-  <img class="art" src="/assets/gary-hero-1200.webp" loading="lazy" width="1200" height="514" alt="">
+<section class="faq" id="faq">
   <div class="wrap">
-    <h2>Give it <em>the arms.</em> Keep your evenings.</h2>
-    <p class="sub">One command, then <code class="k">gary</code>. Later, <code class="k">gary update</code> keeps it current.</p>
-    <div class="install">
-      <code id="cmd2">curl -fsSL https://raw.githubusercontent.com/TheSolyboy/gary/main/install.sh <b>| sh</b></code>
-      <button class="copy" type="button" data-copy="#cmd2" aria-label="Copy the install command"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button>
+    <div class="head">
+      <h2>FAQs</h2>
+      <a class="label link" href="https://github.com/TheSolyboy/gary">Read the docs on GitHub</a>
     </div>
-    <div class="cta">
-      <a class="btn primary" href="https://github.com/TheSolyboy/gary">View on GitHub</a>
-      <a class="btn" href="/ios-beta/">Get the iPhone beta</a>
+    <div class="qs">
+      <details>
+        <summary>Which models can Gary use?</summary>
+        <p>A ChatGPT or Claude subscription, an API key from Anthropic, OpenAI, Google, OpenRouter and more, or a model on your own machine.</p>
+      </details>
+      <details>
+        <summary>Where does my data live?</summary>
+        <p>Sessions, memories, keys and config live in <code>~/.gary/</code> on your machine. Nothing goes to a cloud you don't pick.</p>
+      </details>
+      <details>
+        <summary>Can I run more than one agent?</summary>
+        <p>Yes. Set up other agents next to Gary, each with its own model, prompt, memory and colour. You can talk to them on Telegram or Discord too.</p>
+      </details>
+      <details>
+        <summary>What does it run on?</summary>
+        <p>The terminal runs on Linux and macOS, and on Windows through WSL. The desktop app runs on Linux, macOS and Windows, and any browser gets the same app. The iPhone app is in beta.</p>
+      </details>
+      <details>
+        <summary>How do I update it?</summary>
+        <p>Type <code>gary update</code> in the terminal. The desktop app updates itself.</p>
+      </details>
+      <details>
+        <summary>What does it cost?</summary>
+        <p>Gary is open source under the MIT licence. You pay the model provider you pick, or nothing if you run a model on your own machine.</p>
+      </details>
     </div>
   </div>
 </section>
 </main>
-<footer>
+<footer id="install">
   <div class="wrap">
-    <a class="brand" href="/"><span class="tile"><svg width="13" height="18" viewBox="0 0 20 28" fill="#1a1006" aria-hidden="true"><rect x="4.5" y="0.5" width="3" height="3" rx=".8"/><rect x="8.5" y="0.5" width="3" height="3" rx=".8"/><rect x="12.5" y="0.5" width="3" height="3" rx=".8"/><rect x="0.5" y="4.5" width="3" height="3" rx=".8"/><rect x="16.5" y="4.5" width="3" height="3" rx=".8"/><rect x="0.5" y="8.5" width="3" height="3" rx=".8"/><rect x="0.5" y="12.5" width="3" height="3" rx=".8"/><rect x="8.5" y="12.5" width="3" height="3" rx=".8"/><rect x="12.5" y="12.5" width="3" height="3" rx=".8"/><rect x="16.5" y="12.5" width="3" height="3" rx=".8"/><rect x="0.5" y="16.5" width="3" height="3" rx=".8"/><rect x="16.5" y="16.5" width="3" height="3" rx=".8"/><rect x="0.5" y="20.5" width="3" height="3" rx=".8"/><rect x="16.5" y="20.5" width="3" height="3" rx=".8"/><rect x="4.5" y="24.5" width="3" height="3" rx=".8"/><rect x="8.5" y="24.5" width="3" height="3" rx=".8"/><rect x="12.5" y="24.5" width="3" height="3" rx=".8"/></svg></span>Gary</a>
-    <span>Open source, MIT licence. Made by <a href="https://x.com/soly_nex">Sølve</a>.</span>
-    <span class="sp"></span>
-    <a href="https://github.com/TheSolyboy/gary">GitHub</a>
-    <a href="https://github.com/TheSolyboy/gary/issues">Report a bug</a>
-    <a href="/ios-beta/">iPhone beta</a>
-    <a href="/privacy/">Privacy</a>
+    <p class="word" aria-hidden="true">Gary</p>
+    <div class="foot-top">
+      <h2>One command, then type <code>gary</code></h2>
+      <div class="cmd dark">
+        <div class="os"><span>macOS</span><span>Linux</span><span>Windows (WSL)</span></div>
+        <div class="line"><code id="cmdf">curl -fsSL https://raw.githubusercontent.com/TheSolyboy/gary/main/install.sh | sh</code><button class="copy" type="button" data-copy="#cmdf" aria-label="Copy the install command"><span>Copy</span></button></div>
+      </div>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <a class="brand" href="/"><span class="tile"><img src="/assets/quiff/quiff.png" alt="" width="32" height="26"></span>Gary</a>
+        <p>An AI agent on your own machine.</p>
+      </div>
+      <nav aria-label="Project">
+        <h3>Project</h3>
+        <a href="https://github.com/TheSolyboy/gary">GitHub</a>
+        <a href="https://github.com/TheSolyboy/gary/issues">Report a bug</a>
+        <a href="https://github.com/TheSolyboy/gary/blob/main/LICENSE">MIT licence</a>
+      </nav>
+      <nav aria-label="Get it">
+        <h3>Get it</h3>
+        <a href="/#install">Via terminal</a>
+        <a href="/ios-beta/">iPhone beta</a>
+        <a href="/#apps">All the apps</a>
+      </nav>
+      <nav aria-label="Site">
+        <h3>Site</h3>
+        <a href="/#features">Features</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </div>
+    <p class="fine-print"><span>Open source, MIT licence</span><span>Made by <a href="https://x.com/soly_nex">Sølve</a></span></p>
   </div>
 </footer>
-<script src="/site.js?v=6d73bd6c" defer></script>
-<script src="/demo.js?v=6d73bd6c" defer></script>
+<script src="/site.js?v=00f20bc8" defer></script>
+<script src="/scenes.js?v=00f20bc8" defer></script>
 </body>
 </html>
