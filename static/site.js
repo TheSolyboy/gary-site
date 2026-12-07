@@ -13,6 +13,7 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
     }
     const label = btn.querySelector("span");
     btn.classList.add("done"); label.textContent = "Copied";
+    if (window.pixelSweep) window.pixelSweep(btn, "rgba(232,116,59,.45)", 480);
     setTimeout(() => { btn.classList.remove("done"); label.textContent = "Copy"; }, 1800);
   });
 });

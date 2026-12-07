@@ -11,7 +11,7 @@ import re
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://gary-agent.space"
 REPO = "https://github.com/TheSolyboy/gary"
-ASSETS = ("site.css", "site.js", "scenes.js")
+ASSETS = ("site.css", "site.js", "scenes.js", "dither.js")
 INSTALL = "curl -fsSL https://raw.githubusercontent.com/TheSolyboy/gary/main/install.sh | sh"
 
 QUIFF = '<img src="/assets/quiff/quiff.png" alt="" width="32" height="26">'
@@ -36,7 +36,7 @@ HEAD = """<!doctype html>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Doto:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css?v={v}">
 </head>
 <body>
@@ -95,6 +95,7 @@ FOOT = """</main>
   </div>
 </footer>
 <script src="/site.js?v={v}" defer></script>{extra_js}
+<script src="/dither.js?v={v}" defer></script>
 </body>
 </html>
 """

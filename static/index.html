@@ -18,8 +18,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=584da8b9">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Doto:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v=38a0cb16">
 </head>
 <body>
 <header class="nav">
@@ -70,7 +70,7 @@
     <h2>Features</h2>
     <div class="grid">
       <article>
-        <p class="label">#1 Remember</p>
+        <p class="label"><b class="no">001</b>Remember</p>
         <h3>It remembers</h3>
         <p>Before Gary answers, it looks up what it knows. After the turn it saves what happened, ready for your next question.</p>
         <div class="plate" data-scene="memory" role="img" aria-label="The Memory panel: three memories are recalled, then a new one is saved.">
@@ -91,7 +91,7 @@
       </article>
 
       <article>
-        <p class="label">#2 Browse</p>
+        <p class="label"><b class="no">002</b>Browse</p>
         <h3>Its own computer</h3>
         <p>A job that needs a real browser gets Gary's own, locked away from your machine. You see each click and can take over.</p>
         <div class="plate" data-scene="browse" role="img" aria-label="Gary's browser, with his cursor picking a train.">
@@ -112,7 +112,7 @@
       </article>
 
       <article>
-        <p class="label">#3 Vault</p>
+        <p class="label"><b class="no">003</b>Vault</p>
         <h3>Never sees passwords</h3>
         <p>A login comes up and Gary looks away. The Vault types the username, the password and the code, only on the site they belong to.</p>
         <div class="plate" data-scene="vault" role="img" aria-label="A login page in Gary's browser is covered while the Vault signs in.">
@@ -135,7 +135,7 @@
       </article>
 
       <article>
-        <p class="label">#4 Approve</p>
+        <p class="label"><b class="no">004</b>Approve</p>
         <h3>Asks first</h3>
         <p>Payments, deploys, deleted files. Anything Gary can't take back waits for you, with the reason spelled out.</p>
         <div class="plate" data-scene="approve" role="img" aria-label="Gary asks to pay 4.80 euro and waits until you approve.">
@@ -157,7 +157,7 @@
       </article>
 
       <article>
-        <p class="label">#5 Schedule</p>
+        <p class="label"><b class="no">005</b>Schedule</p>
         <h3>Works while you sleep</h3>
         <p>Jobs are prompts or scripts on a schedule: a morning briefing, a backup check, a weekly review. The answer lands in your inbox or on your phone.</p>
         <div class="plate" data-scene="jobs" role="img" aria-label="Scheduled jobs run one after another through the night.">
@@ -174,7 +174,7 @@
       </article>
 
       <article>
-        <p class="label">#6 Make</p>
+        <p class="label"><b class="no">006</b>Make</p>
         <h3>Makes things</h3>
         <p>Ask for a page, a chart, a document or a script. It opens as a live preview beside the chat, and Gary keeps each version.</p>
         <div class="plate" data-scene="make" role="img" aria-label="A page Gary made: a month of running with a bar chart, in its third version.">
@@ -187,6 +187,25 @@
           </div>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="try" id="approve">
+  <div class="wrap">
+    <div class="txt">
+      <p class="label"><b class="no">007</b>Try it</p>
+      <h2>Nothing goes out by accident</h2>
+      <p>Deploys, payments, deleted files: anything Gary can't take back waits for you, with the reason spelled out. Hold the button to see how it feels.</p>
+    </div>
+    <div class="ask" data-hold>
+      <div class="ask-top">
+        <span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <div><h3>Deploy roadcrew-web</h3><p>Gary wants to ship 12 commits from main to production. Every user gets the new version within a minute.</p></div>
+      </div>
+      <div class="ask-row"><span class="ab2 mono">RW</span><code>roadcrew-web</code><span class="sp"></span><span class="stat"><b>24/24</b>checks</span></div>
+      <button class="hold" type="button"><span class="segs" aria-hidden="true"></span><span class="lbl">Hold to approve</span></button>
+      <p class="ask-done" aria-live="polite"><b>2.5.0</b>is live. Gary is watching the logs.</p>
     </div>
   </div>
 </section>
@@ -315,7 +334,8 @@
     <p class="fine-print"><span>Open source, MIT licence</span><span>Made by <a href="https://x.com/soly_nex">Sølve</a></span></p>
   </div>
 </footer>
-<script src="/site.js?v=584da8b9" defer></script>
-<script src="/scenes.js?v=584da8b9" defer></script>
+<script src="/site.js?v=38a0cb16" defer></script>
+<script src="/scenes.js?v=38a0cb16" defer></script>
+<script src="/dither.js?v=38a0cb16" defer></script>
 </body>
 </html>

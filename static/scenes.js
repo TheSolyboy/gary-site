@@ -98,10 +98,10 @@
       const u = (t % 9) / 9, ok = u >= .56 && u < .96, cur = p.q(".gcur"), btn = p.q(".gen"), pay = p.q(".tl.pay");
       const br = btn.getBoundingClientRect(), sr = p.stage.getBoundingClientRect();
       if (br.width) p.B = [(br.left - sr.left) / p.k + 44, (br.top - sr.top) / p.k + 16];
-      const A = [320, 352], B = p.B || A, f = ease(span(u, .18, .46)), b = ease(span(u, .58, .74));
+      const A = [320, 352], B = p.B || A, f = ease(span(u, .18, .42)), b = ease(span(u, .58, .74));
       cur.style.transform = `translate(${mix(mix(A[0], B[0], f), A[0], b)}px, ${mix(mix(A[1], B[1], f), A[1], b)}px)`;
       cur.style.opacity = u < .7 ? 1 : 0;
-      cls(btn, "hit", u >= .49 && u < .56);
+      cls(btn, "hit", u >= .44 && u < .56); btn.style.setProperty("--h", span(u, .44, .555).toFixed(3));
       cls(pay, "now", !ok); text(pay.querySelector("em"), ok ? "1.9 s" : "waiting"); text(pay.querySelector(".ta"), ok ? "paid €4.80" : "pay €4.80");
       cls(p.q(".approval"), "ok", ok);
       text(p.q(".approval b span"), ok ? "Approved" : "Approve this action?");
