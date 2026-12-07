@@ -39,44 +39,68 @@
     return Math.max(0, Math.min(1.2, (line - y / h) * 2.6 + 0.5));
   };
 
+  // "#e2801f" or "rgba(120,52,14,.55)" as four bytes
+  const bytes = (c) => {
+    if (c[0] === "#") { const n = parseInt(c.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255, 255]; }
+    const v = c.slice(c.indexOf("(") + 1, -1).split(",").map(Number);
+    return [v[0], v[1], v[2], Math.round((v[3] ?? 1) * 255)];
+  };
+  // A cell does not pop on at its threshold: it fades in over SOFT above it, and takes its colour
+  // from along the ramp, so the light moves smoothly at any frame rate.
+  const SOFT = 0.12;
+
   class Layer {
     constructor(cv, field, opt) {
       Object.assign(this, { cv, field, cell: 4, colors: null, flicker: 0.16, gap: 0.8 }, opt);
       this.ctx = cv.getContext("2d");
+      // one pixel a cell on a small canvas, scaled up with hard edges; the gap between dots is cut out
+      this.small = document.createElement("canvas");
+      this.sctx = this.small.getContext("2d");
+      this.ramp = this.colors.map(bytes);
       this.t = Math.random() * 20;
       this.size();
     }
     size() {
-      const r = this.cv.getBoundingClientRect(), d = dpr();
-      this.cv.width = Math.round(r.width * d);
-      this.cv.height = Math.round(r.height * d);
-      this.w = Math.max(1, Math.ceil(r.width / this.cell));
-      this.h = Math.max(1, Math.ceil(r.height / this.cell));
-      this.s = this.cell * d;
+      const r = this.cv.getBoundingClientRect();
+      const w = this.w = Math.max(1, Math.ceil(r.width / this.cell)), h = this.h = Math.max(1, Math.ceil(r.height / this.cell));
+      const k = Math.max(2, Math.round(this.cell * dpr()));
+      this.small.width = w; this.small.height = h;
+      this.cv.width = w * k; this.cv.height = h * k;
+      this.img = this.sctx.createImageData(w, h);
+      this.pat = null;
+      if (this.gap < 1) {
+        const tile = document.createElement("canvas"), g = Math.max(1, Math.round(k * (1 - this.gap)));
+        tile.width = tile.height = k;
+        const tc = tile.getContext("2d");
+        tc.fillRect(k - g, 0, g, k); tc.fillRect(0, k - g, k, g);
+        this.pat = this.ctx.createPattern(tile, "repeat");
+      }
+      // each cell shimmers slowly on its own phase
+      this.ps = new Float32Array(w * h); this.pc = new Float32Array(w * h);
+      for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) { const a = hash(x, y, 0) * 6.2832; this.ps[i] = Math.sin(a); this.pc[i] = Math.cos(a); }
       this.draw(0);
     }
     draw(dt) {
       this.t += dt;
-      const { w, h, t, ctx, s, field, colors } = this, f = Math.floor(t * 7), sz = Math.max(1, s * this.gap);
-      ctx.clearRect(0, 0, this.cv.width, this.cv.height);
-      const n = colors.length, runs = this.runs || (this.runs = colors.map(() => []));
-      for (const r of runs) r.length = 0;
-      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const { w, h, t, field, ramp, ps, pc } = this, d = this.img.data, last = ramp.length - 1, amp = this.flicker * 0.45;
+      const so = Math.sin(t * 1.3), co = Math.cos(t * 1.3);
+      d.fill(0);
+      for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) {
         let v = field(x, y, w, h, t);
         if (v <= 0.01) continue;
-        v += (hash(x, y, f) - 0.5) * this.flicker;
-        if (v <= th(x, y)) continue;
-        runs[Math.min(n - 1, (v * n * 0.9) | 0)].push(x * s, y * s);
+        v += amp * (so * pc[i] + co * ps[i]);
+        let k = (v - th(x, y)) / SOFT;
+        if (k <= 0) continue;
+        k = k >= 1 ? 1 : k * k * (3 - 2 * k);
+        const at = Math.min(last, Math.max(0, v * ramp.length * 0.9)), lo = at | 0, hi = Math.min(last, lo + 1), f = at - lo, a = ramp[lo], b = ramp[hi], o = i * 4;
+        d[o] = a[0] + (b[0] - a[0]) * f; d[o + 1] = a[1] + (b[1] - a[1]) * f; d[o + 2] = a[2] + (b[2] - a[2]) * f; d[o + 3] = (a[3] + (b[3] - a[3]) * f) * k;
       }
-      // one fill per colour
-      for (let c = 0; c < n; c++) {
-        const r = runs[c];
-        if (!r.length) continue;
-        ctx.fillStyle = colors[c];
-        ctx.beginPath();
-        for (let i = 0; i < r.length; i += 2) ctx.rect(r[i], r[i + 1], sz, sz);
-        ctx.fill();
-      }
+      this.sctx.putImageData(this.img, 0, 0);
+      const c = this.ctx;
+      c.globalCompositeOperation = "copy";
+      c.imageSmoothingEnabled = false;
+      c.drawImage(this.small, 0, 0, this.cv.width, this.cv.height);
+      if (this.pat) { c.globalCompositeOperation = "destination-out"; c.fillStyle = this.pat; c.fillRect(0, 0, this.cv.width, this.cv.height); }
     }
   }
 
@@ -121,7 +145,8 @@
   const tick = (now) => {
     acc += Math.min(0.1, (now - last) / 1000 || 0);
     last = now;
-    if (acc > 1 / 20) { live.forEach((l) => l.draw(acc)); acc = 0; }
+    // about thirty frames a second: the cells fade, so that is smooth
+    if (acc > 1 / 30 - 0.004) { live.forEach((l) => l.draw(acc)); acc = 0; }
     raf = live.size && !document.hidden ? requestAnimationFrame(tick) : 0;
   };
   const wake = () => { if (!still && !raf && live.size && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); } };
