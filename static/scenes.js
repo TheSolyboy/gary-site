@@ -53,7 +53,7 @@
   // ---------- the scenes
   const scenes = {
     hero(p, t) {
-      const u = (t % 11) / 11, [x, w, h] = fit(p.q("canvas")), cx = w / 2, cy = h * .33, R = h * .37;
+      const u = (t % 11) / 11, [x, w, h] = fit(p.q(".stage canvas")), cx = w / 2, cy = h * .33, R = h * .37;
       const order = [460, 9, 31, 461, 58, 87, 462, 113], at = (n) => .06 + n * .035, go = (n) => .4 + n * .03;
       const lit = order.filter((_, n) => u >= at(n) && u < go(n));
       const pos = drawMemory(x, BIG, t / 24 + .6, cx, cy, R, lit, -1, 1);
@@ -70,7 +70,7 @@
       html(p.q(".say"), u < .06 || u >= .93 ? "idle" : u < go(0) ? "looking through memory" : arrived < order.length ? `recalling, ${Math.round(arrived * 1.5)} of 12` : "recalled <b>12 memories</b> · 36 ms");
     },
     memory(p, t) {
-      const u = (t % 11) / 11, [x, w, h] = fit(p.q("canvas")), live = u < .95, saved = live && u >= .7;
+      const u = (t % 11) / 11, [x, w, h] = fit(p.q(".stage canvas")), live = u < .95, saved = live && u >= .7;
       const lit = [170, 171, 172].filter((_, n) => live && u >= .08 + n * .13);
       const pos = drawMemory(x, SMALL, t / 20, w / 2, h / 2, h * .62, lit, saved ? 173 : -1, .8);
       const f = span(u, .58, .7); if (live && f > 0 && f < 1) flight(x, [20, h + 10], pos[173], ease(f), GREEN, GLOW_OK);

@@ -17,7 +17,7 @@
   // ---------- fields: f(x, y, t) -> 0..1 over a w x h grid of cells
   // the plate glows, as soft blobs (centre x, centre y, radius x, radius y, strength), in 0..1 units
   const BLOBS = [[0.58, -0.06, 0.62, 0.52, 0.95], [0.7, 0.22, 0.4, 0.44, 0.35], [0.4, 1.04, 0.74, 0.5, 0.7], [-0.06, 0.8, 0.46, 0.5, 0.55]];
-  const plateField = (seed) => (x, y, w, h, t) => {
+  const plateField = (seed, gain = 1) => (x, y, w, h, t) => {
     const u = x / w, v = y / h;
     let d = 0;
     for (const [cx, cy, rx, ry, a] of BLOBS) {
@@ -25,7 +25,7 @@
       if (q < 1) d += a * (1 - q) * (1 - q);
     }
     // a slow wave travelling through the glow
-    return d * (0.7 + 0.3 * Math.sin(t * 0.9 + seed + u * 9 - v * 5));
+    return gain * d * (0.7 + 0.3 * Math.sin(t * 0.9 + seed + u * 9 - v * 5));
   };
   // the footer edge: the page's dark eats into the orange from above, the boundary rolling like a wave
   const edgeField = (x, y, w, h, t) => {
@@ -72,7 +72,7 @@
     cv.setAttribute("aria-hidden", "true");
     pl.prepend(cv);
     pl.classList.add("px");
-    layers.push(new Layer(cv, plateField(i * 1.7), { cell: 4, colors: ["rgba(120,52,14,.55)", "rgba(194,98,28,.7)", "#e2801f", "#ffb35c"] }));
+    layers.push(new Layer(cv, plateField(i * 1.7, pl.classList.contains("hero-plate") ? 0.62 : 1), { cell: 4, colors: ["rgba(120,52,14,.55)", "rgba(194,98,28,.7)", "#e2801f", "#ffb35c"] }));
   });
   const foot = document.querySelector("footer");
   if (foot) {
