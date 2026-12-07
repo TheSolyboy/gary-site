@@ -1,5 +1,6 @@
 // The pixel layer: clean app UI on top, ordered-dither pixels underneath.
 // - every .plate gets a dithered glow field behind its stage (the same warm glows, as pixels)
+// - cards and panels (the apps cards, the beta form, the 404) get a quieter one behind their content
 // - the footer's top edge dissolves from the page into the orange in a pixel wave
 // - buttons get a dithered sweep on hover, Copy gets one on success
 // - [data-hold] cards: hold to approve, with a segmented pixel bar
@@ -17,10 +18,14 @@
   // ---------- fields: f(x, y, t) -> 0..1 over a w x h grid of cells
   // the plate glows, as soft blobs (centre x, centre y, radius x, radius y, strength), in 0..1 units
   const BLOBS = [[0.58, -0.06, 0.62, 0.52, 0.95], [0.7, 0.22, 0.4, 0.44, 0.35], [0.4, 1.04, 0.74, 0.5, 0.7], [-0.06, 0.8, 0.46, 0.5, 0.55]];
-  const plateField = (seed, gain = 1) => (x, y, w, h, t) => {
+  // quieter ones for cards with text straight on them: the light stays in the corners
+  const CARD = [[1.02, -0.08, 0.62, 0.5, 0.8], [-0.06, 1.08, 0.5, 0.42, 0.5]];
+  const PANEL = [[1.06, -0.16, 0.62, 0.44, 0.9], [-0.08, 1.16, 0.5, 0.34, 0.5]];
+  const LOST = [[0.14, 0.34, 0.34, 0.62, 0.85], [0.9, 1.05, 0.5, 0.5, 0.4]];
+  const plateField = (seed, gain = 1, blobs = BLOBS) => (x, y, w, h, t) => {
     const u = x / w, v = y / h;
     let d = 0;
-    for (const [cx, cy, rx, ry, a] of BLOBS) {
+    for (const [cx, cy, rx, ry, a] of blobs) {
       const q = ((u - cx) / rx) ** 2 + ((v - cy) / ry) ** 2;
       if (q < 1) d += a * (1 - q) * (1 - q);
     }
@@ -54,13 +59,23 @@
       this.t += dt;
       const { w, h, t, ctx, s, field, colors } = this, f = Math.floor(t * 7), sz = Math.max(1, s * this.gap);
       ctx.clearRect(0, 0, this.cv.width, this.cv.height);
+      const n = colors.length, runs = this.runs || (this.runs = colors.map(() => []));
+      for (const r of runs) r.length = 0;
       for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
         let v = field(x, y, w, h, t);
         if (v <= 0.01) continue;
         v += (hash(x, y, f) - 0.5) * this.flicker;
         if (v <= th(x, y)) continue;
-        ctx.fillStyle = colors[Math.min(colors.length - 1, (v * colors.length * 0.9) | 0)];
-        ctx.fillRect(x * s, y * s, sz, sz);
+        runs[Math.min(n - 1, (v * n * 0.9) | 0)].push(x * s, y * s);
+      }
+      // one fill per colour
+      for (let c = 0; c < n; c++) {
+        const r = runs[c];
+        if (!r.length) continue;
+        ctx.fillStyle = colors[c];
+        ctx.beginPath();
+        for (let i = 0; i < r.length; i += 2) ctx.rect(r[i], r[i + 1], sz, sz);
+        ctx.fill();
       }
     }
   }
@@ -73,6 +88,18 @@
     pl.prepend(cv);
     pl.classList.add("px");
     layers.push(new Layer(cv, plateField(i * 1.7, pl.classList.contains("hero-plate") ? 0.62 : 1), { cell: 4, colors: ["rgba(120,52,14,.55)", "rgba(194,98,28,.7)", "#e2801f", "#ffb35c"] }));
+  });
+  // cards and panels: the same field, lower, behind the content (the host is its own stacking context)
+  const DIM = ["rgba(120,52,14,.4)", "rgba(160,76,20,.5)", "rgba(194,98,28,.6)", "#c9701f"];
+  [[".cards article, .wide", CARD, 0.6], [".panel", PANEL, 0.5], [".lost", LOST, 0.8]].forEach(([sel, blobs, gain]) => {
+    document.querySelectorAll(sel).forEach((el, i) => {
+      const cv = document.createElement("canvas");
+      cv.className = "dith";
+      cv.setAttribute("aria-hidden", "true");
+      el.prepend(cv);
+      el.classList.add("glow");
+      layers.push(new Layer(cv, plateField(3 + i * 2.3, gain, blobs), { cell: 4, colors: DIM, flicker: 0.12 }));
+    });
   });
   const foot = document.querySelector("footer");
   if (foot) {
@@ -87,16 +114,22 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     const l = layers.find((x) => x.cv === e.target);
     e.isIntersecting ? live.add(l) : live.delete(l);
+    wake();
   }), { rootMargin: "60px" });
-  layers.forEach((l) => io.observe(l.cv));
-  let last = 0, acc = 0;
+  // the loop sleeps when nothing is on screen or the tab is hidden
+  let last = 0, acc = 0, raf = 0;
   const tick = (now) => {
     acc += Math.min(0.1, (now - last) / 1000 || 0);
     last = now;
-    if (acc > 1 / 20) { if (!document.hidden) live.forEach((l) => l.draw(acc)); acc = 0; }
-    requestAnimationFrame(tick);
+    if (acc > 1 / 20) { live.forEach((l) => l.draw(acc)); acc = 0; }
+    raf = live.size && !document.hidden ? requestAnimationFrame(tick) : 0;
   };
-  if (!still) requestAnimationFrame(tick);
+  const wake = () => { if (!still && !raf && live.size && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  document.addEventListener("visibilitychange", wake);
+  // the blinking square by a label rests off screen too
+  const blips = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("off", !e.isIntersecting)));
+  document.querySelectorAll(".blip").forEach((b) => blips.observe(b));
+  layers.forEach((l) => io.observe(l.cv));
   const ro = new ResizeObserver((es) => es.forEach((e) => layers.find((l) => l.cv === e.target)?.size()));
   layers.forEach((l) => ro.observe(l.cv));
 

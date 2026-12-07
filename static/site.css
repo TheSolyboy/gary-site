@@ -436,3 +436,76 @@ canvas.sweep { position: absolute; inset: 0; width: 100%; height: 100%; z-index:
 .copy.done { background: var(--ok); color: #0b1a10; }
 .label.blip::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 10px; vertical-align: .05em; background: var(--o); box-shadow: 0 0 8px var(--o); animation: blink 1.6s steps(1) infinite; }
 @media (prefers-reduced-motion: reduce) { .label.blip::before { animation: none; } }
+
+/* ============================================================== the pixel layer, the rest of the site
+   The same pieces carried into the apps cards, the mascot grid, the FAQ and the inner pages. */
+:root { --pc-xs: polygon(0px 3px, 3px 3px, 3px 0px, calc(100% - 3px) 0px, calc(100% - 3px) 3px, 100% 3px, 100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px), calc(100% - 3px) 100%, 3px 100%, 3px calc(100% - 3px), 0px calc(100% - 3px));
+  --dash: repeating-linear-gradient(90deg, rgba(255, 236, 220, .2) 0 3px, transparent 3px 6px); --dash-v: repeating-linear-gradient(180deg, rgba(255, 236, 220, .2) 0 3px, transparent 3px 6px); }
+
+/* keyboard focus: an outline is cut off by the pixel corners, so the frame itself lights up */
+.btn:focus-visible, .copy:focus-visible, .hold:focus-visible { outline: none; }
+.btn.ghost:focus-visible, .btn.solid:focus-visible, .hold:focus-visible { background: var(--o2); }
+.btn.light:focus-visible, .copy:focus-visible { box-shadow: inset 0 0 0 2px var(--o); }
+.label.blip.off::before { animation-play-state: paused; }
+
+/* a dithered glow behind a card or a panel (dither.js adds the canvas) */
+.glow { position: relative; isolation: isolate; overflow: hidden; }
+.glow > canvas.dith { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; pointer-events: none; }
+
+/* the hold button has the buttons' corners; the sweep runs over the bar, under the label */
+.hold { border-radius: 0; clip-path: var(--pc-s); box-shadow: none; background: rgba(255, 236, 220, .22); }
+.hold::before { content: ""; position: absolute; inset: 1px; z-index: -3; clip-path: var(--pc-s); background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .035) 0 2px, transparent 2px 5px), #15100c; }
+.hold:hover { box-shadow: none; background: rgba(255, 236, 220, .4); }
+.hold .segs i { border-radius: 0; }
+.hold canvas.sweep { z-index: 0; }
+.ask.approved .hold { background: var(--o); }
+
+/* the apps: screenshots in a stepped frame */
+.shot:not(.phone) { padding: 1px; border-radius: 0; box-shadow: none; background: rgba(255, 236, 220, .2); clip-path: var(--pc-b); }
+.shot:not(.phone) img { clip-path: var(--pc-b); }
+.cards .shot:not(.phone) { box-shadow: none; background: rgba(255, 236, 220, .2); }
+.wide .shot img { border-radius: 0; box-shadow: none; width: 100%; }
+.cards article > .label::before, .wide figcaption::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 9px; vertical-align: .08em; background: var(--o); }
+
+/* the mascot grid: dashed pixel rules, and each Quiff stands on a strip of pixels */
+.sprites { gap: 0; background: var(--bg2); }
+.sprites li { position: relative; margin: -1px 0 0 -1px; background: var(--dash-v) 0 0 / 1px 100% no-repeat, var(--dash) 0 0 / 100% 1px no-repeat; }
+.sprites li::before { content: ""; position: absolute; left: 50%; top: 98px; width: 72px; height: 6px; margin-left: -36px; background: repeating-conic-gradient(rgba(232, 116, 59, .3) 0 25%, transparent 0 50%) 0 0 / 6px 6px; transition: background-color .15s; }
+.sprites li img { position: relative; }
+.sprites span { transition: color .15s; }
+@media (hover: hover) {
+  .sprites li:hover::before { background-color: rgba(232, 116, 59, .22); }
+  .sprites li:hover span { color: var(--txt); }
+}
+
+/* the FAQ: numbered in dots, dashed rules, a pixel plus */
+.qs { border-top: 0; counter-reset: q; background: var(--dash) 0 0 / 100% 1px no-repeat; }
+details { border-bottom: 0; counter-increment: q; background: var(--dash) 0 100% / 100% 1px no-repeat; }
+summary { justify-content: flex-start; gap: 0; }
+summary::before { content: counter(q, decimal-leading-zero); flex: none; width: 46px; font: 900 15px/1 var(--dot); letter-spacing: .02em; color: var(--o2); }
+summary::after { content: ""; margin-left: auto; width: 15px; height: 15px; flex: none;
+  background: linear-gradient(var(--mut), var(--mut)) 50% 50% / 100% 3px no-repeat, linear-gradient(var(--mut), var(--mut)) 50% 50% / 3px 100% no-repeat; }
+details[open] summary::after { content: ""; background: linear-gradient(var(--o), var(--o)) 50% 50% / 100% 3px no-repeat; }
+summary:hover::after { background-image: linear-gradient(var(--o2), var(--o2)), linear-gradient(var(--o2), var(--o2)); }
+details p { padding-left: 46px; }
+details code, .steps code, .prose code { border-radius: 0; }
+
+/* the beta page: dot-matrix step numbers, fields and the panel in the buttons' shape */
+.steps li > b { position: relative; isolation: isolate; border-radius: 0; clip-path: var(--pc-xs); box-shadow: none; background: rgba(242, 144, 43, .34); font: 900 15px/1 var(--dot); }
+.steps li > b::before { content: ""; position: absolute; inset: 1px; z-index: -1; clip-path: var(--pc-xs); background: #24170c; }
+.inp { display: block; padding: 1px; background: rgba(255, 236, 220, .2); clip-path: var(--pc-s); transition: background .15s; }
+.inp:hover { background: rgba(255, 236, 220, .32); }
+.inp:focus-within { background: var(--o2); }
+.inp input, .inp textarea { display: block; border: 0; border-radius: 0; clip-path: var(--pc-s); background: #0b0806; }
+.inp input:focus, .inp textarea:focus { box-shadow: inset 0 0 0 1px rgba(242, 144, 43, .4); }
+.done-box { position: relative; isolation: isolate; overflow: hidden; }
+
+/* privacy: a pixel by each heading, dashed rules between the parts */
+.prose h2 { margin-top: 34px; padding-top: 30px; background: var(--dash) 0 0 / 100% 1px no-repeat; }
+.prose h2::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 11px; vertical-align: .12em; background: var(--o); }
+
+@media (max-width: 620px) {
+  .sprites li::before { top: 92px; }
+  summary::before { width: 36px; font-size: 14px; }
+  details p { padding-left: 36px; }
+}

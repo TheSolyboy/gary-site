@@ -44,7 +44,9 @@ if (form) {
       document.getElementById("doneEmail").textContent = email;
       if (d.already) document.getElementById("doneText").firstChild.textContent = "You were already on the list. We'll send the invite to ";
       form.hidden = true;
-      document.getElementById("done").hidden = false;
+      const done = document.getElementById("done");
+      done.hidden = false;
+      if (window.pixelSweep) window.pixelSweep(done, "rgba(255,179,92,.22)", 700);
     } catch (err) {
       msg.className = "msg err";
       msg.textContent = err instanceof TypeError ? "Couldn't reach the server. Check your connection." : err.message;
