@@ -63,8 +63,8 @@ FOOT = """</main>
     <div class="foot-top">
       <h2>One command, then type <code>gary</code></h2>
       <div class="cmd dark">
-        <div class="os"><span>macOS</span><span>Linux</span><span>Windows (WSL)</span></div>
-        <div class="line"><code id="cmdf">{install}</code><button class="copy" type="button" data-copy="#cmdf" aria-label="Copy the install command"><span>Copy</span></button></div>
+        <div class="os"><span data-os="mac">macOS</span><span data-os="linux">Linux</span><span data-os="win">Windows (WSL)</span></div>
+        <div class="line"><code id="cmdf">{install}</code><button class="copy" type="button" data-copy="#cmdf" aria-label="Copy the install command"><svg class="ok" viewBox="0 0 4 3" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0h1v1H3zM2 1h1v1H2zM0 1h1v1H0zM1 2h1v1H1z"/></svg><span>Copy</span></button></div>
       </div>
     </div>
     <div class="foot-cols">

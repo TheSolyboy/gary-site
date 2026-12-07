@@ -13,7 +13,7 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
     }
     const label = btn.querySelector("span");
     btn.classList.add("done"); label.textContent = "Copied";
-    if (window.pixelSweep) window.pixelSweep(btn, "rgba(232,116,59,.45)", 480);
+    if (window.pixelSweep) window.pixelSweep(btn, "rgba(11,26,16,.3)", 480);
     setTimeout(() => { btn.classList.remove("done"); label.textContent = "Copy"; }, 1800);
   });
 });
@@ -59,4 +59,10 @@ if (nav) {
   const solid = () => nav.classList.toggle("solid", scrollY > 24);
   addEventListener("scroll", solid, { passive: true });
   solid();
+}
+
+// the install block marks the visitor's own system
+{
+  const ua = navigator.userAgent, os = /Windows/.test(ua) ? "win" : /Mac|iPhone|iPad/.test(ua) ? "mac" : /Linux|Android|X11/.test(ua) ? "linux" : "";
+  if (os) document.querySelectorAll(`.cmd [data-os="${os}"]`).forEach((s) => s.classList.add("on"));
 }

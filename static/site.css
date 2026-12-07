@@ -400,3 +400,39 @@ canvas.sweep { position: absolute; inset: 0; width: 100%; height: 100%; z-index:
   .ask { justify-self: start; }
 }
 @media (max-width: 620px) { .ask-row .stat { display: none; } }
+
+/* ---------- pixel corners: buttons and the install block get stepped, pixel-grid corners.
+   The frame is the element's own background; the fill is ::before, 1px in. */
+:root { --pc-s: polygon(0px 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0px, calc(100% - 6px) 0px, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, calc(100% - 0px) 6px, calc(100% - 0px) calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) calc(100% - 0px), 6px calc(100% - 0px), 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0px calc(100% - 6px)); --pc-b: polygon(0px 12px, 3px 12px, 3px 6px, 6px 6px, 6px 3px, 12px 3px, 12px 0px, calc(100% - 12px) 0px, calc(100% - 12px) 3px, calc(100% - 6px) 3px, calc(100% - 6px) 6px, calc(100% - 3px) 6px, calc(100% - 3px) 12px, calc(100% - 0px) 12px, calc(100% - 0px) calc(100% - 12px), calc(100% - 3px) calc(100% - 12px), calc(100% - 3px) calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) calc(100% - 3px), calc(100% - 12px) calc(100% - 3px), calc(100% - 12px) calc(100% - 0px), 12px calc(100% - 0px), 12px calc(100% - 3px), 6px calc(100% - 3px), 6px calc(100% - 6px), 3px calc(100% - 6px), 3px calc(100% - 12px), 0px calc(100% - 12px)); }
+.btn, .copy, .cmd { border-radius: 0; clip-path: var(--pc-s); }
+.cmd { clip-path: var(--pc-b); }
+.btn.ghost, .btn.solid { background: rgba(255, 236, 220, .22); box-shadow: none; }
+.btn.ghost::before, .btn.solid::before, .cmd::before { content: ""; position: absolute; inset: 1px; z-index: -2; clip-path: var(--pc-s); background: #15100c; transition: background .15s; }
+.btn.ghost:hover, .btn.solid:hover { background: rgba(255, 236, 220, .4); box-shadow: none; }
+.btn.ghost:hover::before, .btn.solid:hover::before { background: #1f1812; }
+/* the light button stands on a dithered pixel shadow instead of a blur */
+.btn.light { box-shadow: none; background: linear-gradient(180deg, #fff, #ddd6cf); }
+.btn.light::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; z-index: -1;
+  background: repeating-conic-gradient(rgba(27, 23, 20, .22) 0 25%, transparent 0 50%) 0 0 / 3px 3px; }
+.btn:active { transform: translateY(1px); }
+
+/* the install block */
+.cmd { position: relative; isolation: isolate; background: rgba(255, 236, 220, .2); box-shadow: none; }
+.cmd::before { clip-path: var(--pc-b); background: #120d0a; }
+.cmd.dark { background: rgba(29, 16, 7, .55); box-shadow: none; }
+.cmd.dark::before { background: #16100c; }
+.cmd .os { border-bottom: 0; background: repeating-linear-gradient(90deg, rgba(255, 236, 220, .2) 0 3px, transparent 3px 6px) 0 100% / 100% 1px no-repeat; }
+.cmd .os span { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--mut); transition: color .15s; }
+.cmd .os span + span { border-left: 0; background: repeating-linear-gradient(180deg, rgba(255, 236, 220, .2) 0 3px, transparent 3px 6px) 0 0 / 1px 100% no-repeat; }
+.cmd .os span.on { color: var(--txt); }
+.cmd .os span.on::before { content: ""; width: 6px; height: 6px; background: var(--o); box-shadow: 0 0 8px var(--o); }
+.cmd .os span.on::after { content: ""; position: absolute; inset: 3px 3px 4px; z-index: -1;
+  background: repeating-conic-gradient(rgba(232, 116, 59, .16) 0 25%, transparent 0 50%) 0 0 / 4px 4px; }
+.cmd code::before { content: "$"; color: var(--o2); margin-right: 7px; }
+@keyframes blink { 50% { opacity: 0; } }
+.copy { display: inline-flex; align-items: center; gap: 7px; }
+.copy .ok { display: none; width: 12px; height: 10px; image-rendering: pixelated; }
+.copy.done .ok { display: block; }
+.copy.done { background: var(--ok); color: #0b1a10; }
+.label.blip::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 10px; vertical-align: .05em; background: var(--o); box-shadow: 0 0 8px var(--o); animation: blink 1.6s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { .label.blip::before { animation: none; } }
