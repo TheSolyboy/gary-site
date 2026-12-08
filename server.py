@@ -21,6 +21,7 @@ from urllib.parse import urlparse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(ROOT, "static")
+ALIASES = {"/beta": "/ios-beta/index.html"}
 DB = os.environ.get("GARY_SITE_DB") or os.path.join(ROOT, "data", "beta.db")
 PORT = int(os.environ.get("GARY_SITE_PORT", "3077"))
 HOST = os.environ.get("GARY_SITE_HOST", "127.0.0.1")
@@ -166,6 +167,9 @@ class H(BaseHTTPRequestHandler):
             return self.send(200, b"ok", "text/plain")
         if path == "/api/admin/signups":
             return self.admin_list() if self.admin_ok() else self.json(401, {"error": "unauthorized"})
+        # short links straight to a page (200, no redirect, so X caches the card under this URL)
+        if path.rstrip("/") in ALIASES:
+            path = ALIASES[path.rstrip("/")]
         if path.endswith("/"):
             path += "index.html"
         elif "." not in os.path.basename(path):
