@@ -75,7 +75,9 @@ class H(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", cache)
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
-        self.send_header("X-Frame-Options", "DENY")
+        # the demo's artifact pages open in a sandboxed frame inside the demo itself
+        same = self.path.startswith("/demo/raw/")
+        self.send_header("X-Frame-Options", "SAMEORIGIN" if same else "DENY")
         self.end_headers()
         if self.command != "HEAD":
             self.wfile.write(body)
