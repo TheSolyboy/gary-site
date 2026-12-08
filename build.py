@@ -29,7 +29,10 @@ HEAD = """<!doctype html>
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{site}{path}">
-<meta property="og:image" content="{site}/assets/og.png">
+<meta property="og:image" content="{site}{og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="{ogh}">
+<meta name="twitter:image" content="{site}{og}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@soly_nex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -114,8 +117,12 @@ def main():
         if not m:
             raise SystemExit(f"{src}: missing header comment")
         title, desc, path = m.groups()
+        # a page may pick its own share image: <!-- og: /assets/x.png --> on the second line
+        og = re.match(r"<!--\s*og:\s*(\S+)\s*-->\n", text[m.end():])
+        if og:
+            text = text[:m.end()] + text[m.end() + og.end():]
         body = text[m.end():].replace("{repo}", REPO).replace("{install}", INSTALL)
-        ctx = dict(title=title, desc=desc, path=path, site=SITE, repo=REPO, install=INSTALL, v=v, quiff=QUIFF,
+        ctx = dict(og=og.group(1) if og else "/assets/og.png", ogh=628 if og else 630, title=title, desc=desc, path=path, site=SITE, repo=REPO, install=INSTALL, v=v, quiff=QUIFF,
                    extra_js=f'\n<script src="/scenes.js?v={v}" defer></script>' if "data-scene" in body else "")
         out = HEAD.format(**ctx) + body + FOOT.format(**ctx)
         if src.name == "404.html":
