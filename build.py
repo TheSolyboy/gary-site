@@ -47,6 +47,7 @@ HEAD = """<!doctype html>
       <a href="/#features">Features</a>
       <a href="/#apps">Apps</a>
       <a href="/#faq">FAQ</a>
+      <a href="/demo/">Try it</a>
       <a href="/ios-beta/">iPhone beta</a>
       <a href="{repo}">GitHub</a>
     </nav>
@@ -80,6 +81,7 @@ FOOT = """</main>
       </nav>
       <nav aria-label="Get it">
         <h3>Get it</h3>
+        <a href="/demo/">Try the demo</a>
         <a href="/#install">Via terminal</a>
         <a href="/ios-beta/">iPhone beta</a>
         <a href="/#apps">All the apps</a>
