@@ -146,6 +146,10 @@ def parse_link(text: str) -> tuple[str, str, str]:
         raise bad
     if len(rest) > 4 or any(not FOLDER.match(f) or f in (".", "..") for f in rest):
         raise ThemeError("The folder in that link is not one a theme can live in.")
+    if any(f != f.lower() for f in rest):
+        # a theme's id is lower case, and a folder on GitHub is case sensitive: the id alone
+        # must say where the file is, so the Gary apps can fetch it
+        raise ThemeError("The folder's name must be in lower case. Rename it and paste the link again.")
     return owner, repo, "/".join(rest)
 
 

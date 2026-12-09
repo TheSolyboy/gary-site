@@ -164,6 +164,19 @@ def test_folder_forms(fake):
     assert any(p.endswith("/themes/one/gary-theme.json") for p in fake.requests())
 
 
+def test_folder_in_capitals_is_refused(fake):
+    # the id is lower case and must say where the file is; a folder on GitHub is case sensitive
+    fake.add("sol/pack", make_theme("Pack One"), folder="Themes/One")
+    status, body, _ = submit("https://github.com/sol/pack/tree/main/Themes/One")
+    assert status == 400 and "lower case" in body["error"]
+    assert listing()["total"] == 0
+
+
+def test_a_name_is_at_least_two_characters():
+    assert theme_schema.validate(make_theme("X"))[0] is None
+    assert theme_schema.validate(make_theme("Xy"))[0] is not None
+
+
 def test_resubmit_with_new_commit_replaces_sha_and_theme(fake):
     first = fake.add("sol/teal-night", make_theme())
     _, body, _ = submit("sol/teal-night")
