@@ -591,3 +591,50 @@ def test_signup_endpoint_and_static_still_work():
     assert call("GET", "/healthz")[0] == 200
     assert call("GET", "/api/admin/signups")[0] == 401
     assert call("GET", "/nothing-here")[0] == 404
+
+
+# ---------------------------------------------------------------- the page and its guide
+
+
+def test_themes_page_is_served_and_the_guide_follows_the_schema():
+    status, _, resp = call("GET", "/themes")
+    assert status == 301 and resp.getheader("Location") == "/themes/"
+    status, page, resp = call("GET", "/themes/")
+    assert status == 200 and "text/html" in resp.getheader("Content-Type")
+    page = page.decode()
+    for key, default in theme_schema.DEFAULT_COLORS.items():
+        assert f"<code>{key}</code>" in page and default in page
+    for group, options in theme_schema.FONTS.items():
+        assert f"<code>fonts.{group}</code>" in page
+        assert all(f"<code>{o}</code>" in page for o in options)
+    for group, fields in theme_schema.NUMBERS.items():
+        for key, (low, high, default) in fields.items():
+            assert f"<code>{group}.{key}</code>" in page
+    for front, back, least in theme_schema.CONTRAST:
+        assert f"{least:g} : 1" in page
+    assert 'href="/themes/"' in page and "/themes.js?v=" in page
+    import re
+    js = open(os.path.join(ROOT, "static", "themes.js")).read()
+    assert not re.search(r"\.(innerHTML|outerHTML)|insertAdjacentHTML|document\.write|\.cssText|setAttribute\(.style", js)
+    # the nav and the footer link to it on the other pages too
+    assert 'href="/themes/"' in call("GET", "/")[1].decode()
+
+
+def test_the_example_themes_are_valid_and_listed_by_the_seed_script(fake):
+    import glob
+    paths = sorted(glob.glob(os.path.join(ROOT, "examples", "*", "gary-theme.json")))
+    assert len(paths) == 6
+    schemes = set()
+    for path in paths:
+        theme, errors = theme_schema.validate(json.load(open(path)))
+        assert theme is not None, (path, errors)
+        schemes.add(theme["scheme"])
+    assert schemes == {"light", "dark"}
+    sys.path.insert(0, os.path.join(ROOT, "examples"))
+    import seed
+    for p in paths:
+        fake.add("gary/" + os.path.basename(os.path.dirname(p)), None, raw=open(p, "rb").read())
+    for i, p in enumerate(paths):
+        status, body = seed.submit(f"http://127.0.0.1:{SITE_PORT}", "gary/" + os.path.basename(os.path.dirname(p)), f"10.99.0.{i}")
+        assert status == 201, body
+    assert listing()["total"] == 6
