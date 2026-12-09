@@ -1,0 +1,33 @@
+{
+  "gary_theme": 1,
+  "author": "Gary",
+  "version": "1.0",
+  "name": "Terminal",
+  "description": "Green on black, monospace everywhere, no rounded corners, no blur.",
+  "colors": {
+    "bg": "#020a03",
+    "accent": "#33ff66",
+    "text": "#c8f7d2",
+    "muted": "#6fae7f",
+    "dim": "#3f6b4a",
+    "panel": "#0a1f0e",
+    "glow": "#0f7a2a",
+    "link": "#7dffb0"
+  },
+  "fonts": {
+    "sans": "mono",
+    "mono": "geist",
+    "display": "mono"
+  },
+  "glass": {
+    "opacity": 0.85,
+    "blur": 0
+  },
+  "radius": {
+    "control": 0,
+    "card": 0
+  },
+  "pixels": {
+    "glow": 0.8
+  }
+}

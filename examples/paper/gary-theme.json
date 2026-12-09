@@ -1,0 +1,28 @@
+{
+  "gary_theme": 1,
+  "author": "Gary",
+  "version": "1.0",
+  "name": "Paper",
+  "description": "A light theme: warm paper, ink text, a burnt orange accent.",
+  "colors": {
+    "bg": "#f4efe6",
+    "accent": "#b4541a",
+    "text": "#2a211b"
+  },
+  "fonts": {
+    "sans": "jakarta",
+    "mono": "geist",
+    "display": "doto"
+  },
+  "glass": {
+    "opacity": 0.7,
+    "blur": 12
+  },
+  "radius": {
+    "control": 8,
+    "card": 12
+  },
+  "pixels": {
+    "glow": 0.5
+  }
+}

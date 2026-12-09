@@ -1,0 +1,37 @@
+{
+  "gary_theme": 1,
+  "author": "Gary",
+  "version": "1.0",
+  "name": "Ink",
+  "description": "Black and white and nothing else. The pixel light is almost off.",
+  "colors": {
+    "bg": "#0b0b0b",
+    "accent": "#f2f2f2",
+    "accent2": "#ffffff",
+    "text": "#eeeeee",
+    "muted": "#a0a0a0",
+    "dim": "#6a6a6a",
+    "panel": "#1c1c1c",
+    "glow": "#555555",
+    "link": "#d0d0d0",
+    "ok": "#cfcfcf",
+    "wait": "#9a9a9a",
+    "err": "#ff8a80"
+  },
+  "fonts": {
+    "sans": "system",
+    "mono": "system",
+    "display": "sans"
+  },
+  "glass": {
+    "opacity": 0.9,
+    "blur": 4
+  },
+  "radius": {
+    "control": 2,
+    "card": 6
+  },
+  "pixels": {
+    "glow": 0.15
+  }
+}

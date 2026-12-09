@@ -1,0 +1,30 @@
+{
+  "gary_theme": 1,
+  "author": "Gary",
+  "version": "1.0",
+  "name": "Teal Night",
+  "description": "Deep green glass with a teal accent. Sharp corners on the small things.",
+  "colors": {
+    "bg": "#07110f",
+    "accent": "#2bd4b0",
+    "text": "#e3efec",
+    "panel": "#10231f",
+    "glow": "#12806b"
+  },
+  "fonts": {
+    "sans": "system",
+    "mono": "geist",
+    "display": "doto"
+  },
+  "glass": {
+    "opacity": 0.55,
+    "blur": 22
+  },
+  "radius": {
+    "control": 4,
+    "card": 14
+  },
+  "pixels": {
+    "glow": 1.0
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "gary_theme": 1,
+  "author": "Gary",
+  "version": "1.0",
+  "name": "Violet Hour",
+  "description": "Dusk purple with soft, round corners and a lot of blur.",
+  "colors": {
+    "bg": "#0f0a1a",
+    "accent": "#a78bfa",
+    "accent2": "#c9b8ff",
+    "text": "#ece7f8",
+    "panel": "#2a1d47",
+    "glow": "#6d4bd1",
+    "wait": "#f0a8d8"
+  },
+  "fonts": {
+    "sans": "jakarta",
+    "mono": "geist",
+    "display": "doto"
+  },
+  "glass": {
+    "opacity": 0.5,
+    "blur": 34
+  },
+  "radius": {
+    "control": 16,
+    "card": 24
+  },
+  "pixels": {
+    "glow": 1.0
+  }
+}

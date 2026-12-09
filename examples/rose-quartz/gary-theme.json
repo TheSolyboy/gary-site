@@ -1,0 +1,30 @@
+{
+  "gary_theme": 1,
+  "author": "Gary",
+  "version": "1.0",
+  "name": "Rose Quartz",
+  "description": "A light theme in pale pink with a serif and deep rose accents.",
+  "colors": {
+    "bg": "#fbf1f3",
+    "accent": "#c2255c",
+    "text": "#3a1f28",
+    "panel": "#f0d9df",
+    "glow": "#e58aa8"
+  },
+  "fonts": {
+    "sans": "serif",
+    "mono": "system",
+    "display": "sans"
+  },
+  "glass": {
+    "opacity": 0.6,
+    "blur": 18
+  },
+  "radius": {
+    "control": 12,
+    "card": 20
+  },
+  "pixels": {
+    "glow": 0.7
+  }
+}
