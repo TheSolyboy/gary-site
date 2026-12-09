@@ -5,13 +5,19 @@ Each page starts with a line `<!-- title | description | path -->`.
 """
 
 import hashlib
+import html
+import json
 import pathlib
 import re
+import sys
 
 ROOT = pathlib.Path(__file__).parent
+sys.path.insert(0, str(ROOT))
+import theme_schema as ts  # noqa: E402  (the guide on /themes/ is generated from the validator's own values)
+
 SITE = "https://gary-agent.space"
 REPO = "https://github.com/TheSolyboy/gary"
-ASSETS = ("site.css", "site.js", "scenes.js", "dither.js")
+ASSETS = ("site.css", "site.js", "scenes.js", "dither.js", "themes.js")
 INSTALL = "curl -fsSL https://raw.githubusercontent.com/TheSolyboy/gary/main/install.sh | sh"
 
 QUIFF = '<img src="/assets/quiff/quiff.png" alt="" width="32" height="26">'
@@ -51,6 +57,7 @@ HEAD = """<!doctype html>
       <a href="/#apps">Apps</a>
       <a href="/#faq">FAQ</a>
       <a href="/demo/">Try it</a>
+      <a href="/themes/">Themes</a>
       <a href="/ios-beta/">iPhone beta</a>
       <a href="{repo}">GitHub</a>
     </nav>
@@ -93,6 +100,7 @@ FOOT = """</main>
         <h3>Site</h3>
         <a href="/#features">Features</a>
         <a href="/#faq">FAQ</a>
+        <a href="/themes/">Themes</a>
         <a href="/privacy/">Privacy</a>
       </nav>
     </div>
@@ -104,6 +112,169 @@ FOOT = """</main>
 </body>
 </html>
 """
+
+
+# ---------------------------------------------------------------- the guide on /themes/
+# Every table below is read from theme_schema.py. The words that say what a value paints are
+# written here, and the build stops if the schema gains or loses a value they do not cover.
+
+COLOR_DOC = {
+    "bg": "The window ground behind everything.",
+    "accent": "The active state: the main button, the selected icon in the rail, the dots in charts.",
+    "accent2": "A lighter accent: numbers in focus and selected icons.",
+    "text": "Headings and body text.",
+    "muted": "Second-level text: descriptions, times, hints.",
+    "dim": "Third-level text: labels and placeholders.",
+    "ok": "Done and healthy: finished jobs, saved memories.",
+    "wait": "Scheduled or waiting: queued jobs, an approval that is waiting for you.",
+    "err": "Errors and things that cannot be undone.",
+    "link": "Links inside answers and settings.",
+    "panel": "The tint of the glass panels.",
+    "glow": "The brightest colour of the dithered light behind the panels.",
+}
+FONT_DOC = {
+    "sans": ("Interface text", "Headings, buttons and the chat."),
+    "mono": ("Code and numbers", "Code blocks, file paths and times."),
+    "display": ("Counts and stats", "The big dot-matrix numbers."),
+}
+FONT_OPTION_DOC = {
+    "jakarta": "Plus Jakarta Sans, Gary's own",
+    "system": "the system's own interface font",
+    "serif": "the system's serif font",
+    "mono": "the system's monospace font",
+    "geist": "Geist Mono, Gary's own",
+    "doto": "Doto, the dot-matrix face",
+    "sans": "the interface font you picked",
+}
+NUMBER_DOC = {
+    "glass.opacity": "How solid the glass panels are. 0 is clear, 1 is opaque.",
+    "glass.blur": "How much the glass blurs what is behind it, in pixels.",
+    "radius.control": "Corner radius of buttons, fields and chips, in pixels.",
+    "radius.card": "Corner radius of cards and panels, in pixels.",
+    "pixels.glow": "How strong the dithered light is. 0 turns it off.",
+}
+CONTRAST_DOC = {
+    "text": "Everything you read.",
+    "muted": "Descriptions and times, which are easy to lose.",
+    "accent": "The main button and the active marks have to stay visible.",
+    "err": "A warning that cannot be seen is worse than none.",
+}
+EXAMPLE = [
+    ("{", 0),
+    ('  "gary_theme": 1,', 1),
+    ('  "name": "Teal Night",', 2),
+    ('  "author": "sol",', 2),
+    ('  "description": "Green glass, teal accent.",', 2),
+    ('  "version": "1.0",', 2),
+    ('  "colors": {', 3),
+    ('    "bg": "#07110f",', 3),
+    ('    "accent": "#2bd4b0",', 3),
+    ('    "text": "#e3efec",', 3),
+    ('    "panel": "#10231f",', 4),
+    ('    "glow": "#12806b"', 4),
+    ("  },", 0),
+    ('  "fonts": {', 5),
+    ('    "sans": "system",', 5),
+    ('    "display": "doto"', 5),
+    ("  },", 0),
+    ('  "glass": { "opacity": 0.55, "blur": 22 },', 6),
+    ('  "radius": { "control": 4, "card": 14 },', 6),
+    ('  "pixels": { "glow": 1 }', 6),
+    ("}", 0),
+]
+
+
+def _e(text) -> str:
+    return html.escape(str(text), quote=True)
+
+
+def _num(n) -> str:
+    return f"{n:g}"
+
+
+def _table(head, rows, cls="") -> str:
+    """A table whose cells carry their column name, so the phone layout can stack them."""
+    out = [f'<div class="tg-table {cls}"><table><thead><tr>' + "".join(f"<th>{_e(h)}</th>" for h in head) + "</tr></thead><tbody>"]
+    for row in rows:
+        out.append("<tr>" + "".join(f'<td data-label="{_e(h)}">{c}</td>' for h, c in zip(head, row)) + "</tr>")
+    out.append("</tbody></table></div>")
+    return "\n".join(out)
+
+
+def _same(name, documented, real):
+    if set(documented) != set(real):
+        raise SystemExit(f"build.py: the {name} guide is out of step with theme_schema.py: "
+                         f"missing {sorted(set(real) - set(documented))}, extra {sorted(set(documented) - set(real))}")
+
+
+def _check_limits():
+    """The limits quoted in the text, tried against the validator itself."""
+    def ok(**over):
+        theme = {"gary_theme": 1, "name": "Ab", "author": "x", "colors": {"bg": "#000000", "accent": "#ffffff", "text": "#ffffff"}, **over}
+        return ts.validate(theme)[0] is not None
+    checks = [ok(name="a" * 40), not ok(name="a" * 41), ok(author="a" * 40), not ok(author="a" * 41),
+              ok(description="a" * 140), not ok(description="a" * 141), ok(version="1.2.3"), not ok(version="1"), ts.MAX_BYTES == 16 * 1024]
+    if not all(checks):
+        raise SystemExit("build.py: the limits quoted on /themes/ no longer match theme_schema.py")
+
+
+def guide_parts() -> dict:
+    _same("colour", COLOR_DOC, ts.DEFAULT_COLORS)
+    _same("font", FONT_DOC, ts.FONTS)
+    _same("number", NUMBER_DOC, [f"{g}.{k}" for g, fields in ts.NUMBERS.items() for k in fields])
+    _same("contrast", CONTRAST_DOC, [front for front, _, _ in ts.CONTRAST])
+    _same("font option", FONT_OPTION_DOC, {o for opts in ts.FONTS.values() for o in opts})
+    _check_limits()
+
+    theme, errors = ts.validate(json.loads("\n".join(line for line, _ in EXAMPLE)))
+    if theme is None:
+        raise SystemExit(f"build.py: the example theme on /themes/ is invalid: {errors}")
+
+    lines, last = [], 0
+    for line, note in EXAMPLE:  # the number sits on the first line of each group
+        mark = f' data-n="{note}"' if note and note != last else ""
+        last = note
+        lines.append(f'<span class="l"{mark}>{_e(line)}</span>')
+    example = '<pre class="tg-code" tabindex="0"><code>' + "".join(lines) + "</code></pre>"
+
+    colors = _table(
+        ["Colour", "Default", "What it paints"],
+        [(f"<code>{k}</code>" + (' <em class="req">required</em>' if k in ts.REQUIRED_COLORS else ""),
+          f'<span class="sw" style="background:{v}"></span><code>{v}</code>',
+          _e(COLOR_DOC[k])) for k, v in ts.DEFAULT_COLORS.items()],
+        "colors",
+    )
+    fonts = _table(
+        ["Setting", "Used for", "Choose one of"],
+        [(f"<code>fonts.{k}</code>", f"<strong>{_e(FONT_DOC[k][0])}.</strong> {_e(FONT_DOC[k][1])}",
+          "".join(f'<span class="opt{" def" if o == ts.DEFAULT_FONTS[k] else ""}"><code>{o}</code> {_e(FONT_OPTION_DOC[o])}'
+                  f'{" (default)" if o == ts.DEFAULT_FONTS[k] else ""}</span>' for o in opts))
+         for k, opts in ts.FONTS.items()],
+        "fonts",
+    )
+    numbers = _table(
+        ["Setting", "Range", "Default", "What it does"],
+        [(f"<code>{g}.{k}</code>", f"{_num(lo)} to {_num(hi)}", f"<code>{_num(d)}</code>", _e(NUMBER_DOC[f"{g}.{k}"]))
+         for g, fields in ts.NUMBERS.items() for k, (lo, hi, d) in fields.items()],
+        "numbers",
+    )
+    contrast = _table(
+        ["Colour", "Against", "At least", "Why"],
+        [(f"<code>{a}</code>", f"<code>{b}</code>", f"{_num(least)} : 1", _e(CONTRAST_DOC[a])) for a, b, least in ts.CONTRAST],
+        "contrast",
+    )
+    required = ", ".join(f"<code>{k}</code>" for k in ts.REQUIRED_COLORS)
+    return {
+        "{guide_example}": example,
+        "{guide_colors}": colors,
+        "{guide_fonts}": fonts,
+        "{guide_numbers}": numbers,
+        "{guide_contrast}": contrast,
+        "{guide_required}": required,
+        "{guide_file}": f"<code>{ts.FILE_NAME}</code>",
+        "{guide_maxkb}": str(ts.MAX_BYTES // 1024),
+        "{guide_ncolors}": {12: "Twelve"}.get(len(ts.DEFAULT_COLORS), str(len(ts.DEFAULT_COLORS))),
+    }
 
 
 def main():
@@ -122,8 +293,12 @@ def main():
         if og:
             text = text[:m.end()] + text[m.end() + og.end():]
         body = text[m.end():].replace("{repo}", REPO).replace("{install}", INSTALL)
+        if "{guide_" in body:
+            for key, value in guide_parts().items():
+                body = body.replace(key, value)
         ctx = dict(og=og.group(1) if og else "/assets/og.png", ogh=628 if og else 630, title=title, desc=desc, path=path, site=SITE, repo=REPO, install=INSTALL, v=v, quiff=QUIFF,
-                   extra_js=f'\n<script src="/scenes.js?v={v}" defer></script>' if "data-scene" in body else "")
+                   extra_js=(f'\n<script src="/scenes.js?v={v}" defer></script>' if "data-scene" in body else "")
+                   + (f'\n<script src="/themes.js?v={v}" defer></script>' if "data-themes" in body else ""))
         out = HEAD.format(**ctx) + body + FOOT.format(**ctx)
         if src.name == "404.html":
             dest = ROOT / "static/404.html"

@@ -1,0 +1,131 @@
+<!-- Themes for Gary: community looks for the app | Community themes for the Gary app, each drawn live from its own colours. Add yours by pasting the link to a GitHub repo. | /themes/ -->
+<section class="page-top tm-top" data-themes>
+  <div class="wrap">
+    <p class="label blip">Themes</p>
+    <h1>Make Gary<br>look like yours.</h1>
+    <p class="lede">Community themes for the Gary apps. A theme is one small file of colours in a public GitHub repo. In Gary, open Themes, search for the name and pick it.</p>
+    <p class="actions">
+      <a class="btn light" href="#add">Add your theme</a>
+      <a class="btn ghost" href="#make">Make a theme</a>
+    </p>
+  </div>
+</section>
+
+<section class="tm-gallery" id="gallery" aria-labelledby="gallery-h">
+  <div class="wrap">
+    <h2 id="gallery-h" class="tm-h">The gallery</h2>
+    <form class="tm-bar" id="tm-search" role="search" novalidate>
+      <div class="tm-q">
+        <label for="tm-q" class="sr">Search themes by name, author or description</label>
+        <span class="inp"><input id="tm-q" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search by name, author or description" maxlength="100"></span>
+      </div>
+      <div class="tm-sort" role="group" aria-label="Order">
+        <button type="button" class="btn ghost tm-tab on" data-sort="new" aria-pressed="true">New</button>
+        <button type="button" class="btn ghost tm-tab" data-sort="top" aria-pressed="false">Most installed</button>
+      </div>
+    </form>
+    <p class="tm-count label" id="tm-count" role="status" aria-live="polite">Loading themes</p>
+    <div class="tm-grid" id="tm-grid"></div>
+    <div class="tm-empty" id="tm-empty" hidden>
+      <h3 id="tm-empty-h">No themes here yet.</h3>
+      <p id="tm-empty-p">The first one can be yours. Make a theme, put it in a public GitHub repo and paste the link below.</p>
+      <a class="btn ghost" href="#add">Add your theme</a>
+    </div>
+    <p class="tm-more"><button class="btn ghost" type="button" id="tm-more" hidden>Show more</button></p>
+    <noscript><p class="tm-empty-ns">The gallery needs JavaScript to draw the previews. The list itself is at <a href="/api/themes">/api/themes</a>.</p></noscript>
+  </div>
+</section>
+
+<section class="tm-add" id="add" aria-labelledby="add-h">
+  <div class="wrap tm-two">
+    <div>
+      <p class="label">Add your theme</p>
+      <h2 id="add-h" class="tm-h">Paste the link to your repo.</h2>
+      <p class="lede">Gary's site checks the file in your repo and lists it. The file stays on GitHub. To publish a new version, push it and paste the same link again.</p>
+      <ol class="steps">
+        <li><b>1</b><span><strong>Make a public repo.</strong> A folder in a repo you already have works too.</span></li>
+        <li><b>2</b><span><strong>Add <code>gary-theme.json</code>.</strong> The guide below shows the whole format.</span></li>
+        <li><b>3</b><span><strong>Paste the link here.</strong> A repo, a folder or the file itself, or just <code>owner/repo</code>.</span></li>
+      </ol>
+    </div>
+    <div class="panel tm-form">
+      <form id="tm-add" novalidate>
+        <div class="field">
+          <label for="tm-url">GitHub link <small>(a public repo)</small></label>
+          <span class="inp"><input id="tm-url" name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://github.com/you/your-theme" required maxlength="300" aria-describedby="tm-msg"></span>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="tm-website">Leave this empty</label>
+          <input id="tm-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="btn solid" type="submit" id="tm-send">Add theme</button>
+        <div class="tm-msg" id="tm-msg" role="status" aria-live="polite"></div>
+        <p class="fine">Only the link is sent. The server reads <code>gary-theme.json</code> from GitHub and shows what it found. No account, no cookies. <a href="/privacy/">Privacy</a></p>
+      </form>
+      <div class="tm-result" id="tm-result" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section class="tm-guide" id="make" aria-labelledby="make-h">
+  <div class="wrap">
+    <p class="label">Make a theme</p>
+    <h2 id="make-h" class="tm-h">The whole format.</h2>
+    <p class="lede">A theme is one JSON file called {guide_file}, at the top of a repo or in a folder of it. It names colours, sets a few numbers and picks fonts from a short list. That is everything it can do.</p>
+
+    <div class="tg-block tg-data">
+      <h3>A theme is data, not code</h3>
+      <p>There is no CSS in a theme, no selector, no URL, no script, no image and no font file. Gary checks every value against a fixed list before it uses it, and a key it does not know is an error. So a theme cannot run anything, cannot load anything from the network and cannot change what Gary does. It only changes how Gary looks. That is also why this site can list themes it does not host: it draws each preview from the checked values and nothing else.</p>
+    </div>
+
+    <div class="tg-block">
+      <h3>One example, annotated</h3>
+      <div class="tg-ex">
+        {guide_example}
+        <ol class="tg-notes">
+          <li data-n="1"><span><strong>The format version.</strong> Always <code>1</code> for now.</span></li>
+          <li data-n="2"><span><strong>Who and what.</strong> <code>name</code> and <code>author</code> are required, up to 40 characters. <code>description</code> is optional, up to 140. <code>version</code> looks like <code>1.0</code> or <code>1.2.3</code>. Letters, digits, spaces and a few marks only: no <code>&lt;</code>, <code>&gt;</code>, braces or backticks.</span></li>
+          <li data-n="3"><span><strong>Colours.</strong> Only {guide_required} are required, as <code>#rrggbb</code>. A colour you leave out is worked out from the ones you gave, so a theme can be three lines. A light ground gives a light theme.</span></li>
+          <li data-n="4"><span><strong>Set what you care about.</strong> The glass tint and the colour of the pixel light follow your accent unless you set them.</span></li>
+          <li data-n="5"><span><strong>Fonts.</strong> Pick from the list below. Leave one out and you get Gary's own.</span></li>
+          <li data-n="6"><span><strong>Numbers.</strong> Each has a range. A number outside it is an error, not a clamp. Leave a group out for the defaults.</span></li>
+        </ol>
+      </div>
+      <p class="tg-fine">The file may be up to {guide_maxkb} kB. A key the format does not have, anywhere, is an error and the error names it.</p>
+    </div>
+
+    <div class="tg-block">
+      <h3>Colours</h3>
+      <p>{guide_ncolors} names. Everything in Gary is painted with one of them.</p>
+      {guide_colors}
+    </div>
+
+    <div class="tg-block">
+      <h3>Fonts</h3>
+      <p>Nothing is downloaded. These are the faces Gary already carries or the system has.</p>
+      {guide_fonts}
+    </div>
+
+    <div class="tg-block">
+      <h3>Numbers</h3>
+      {guide_numbers}
+    </div>
+
+    <div class="tg-block">
+      <h3>The contrast rule</h3>
+      <p>Text has to stay readable, so a theme cannot hide a question or an approval. Gary measures the contrast ratio (1 to 21, the one WCAG uses) between these pairs, after the colours you left out are filled in. A theme that falls short is refused and the error gives the numbers.</p>
+      {guide_contrast}
+    </div>
+
+    <div class="tg-block">
+      <h3>Publish it</h3>
+      <ol class="steps tg-steps">
+        <li><b>1</b><span><strong>Create a public repo</strong> on GitHub. Or pick a folder in one you have.</span></li>
+        <li><b>2</b><span><strong>Add {guide_file}</strong> there, with the format above.</span></li>
+        <li><b>3</b><span><strong>Paste the link</strong> in <a href="#add">the form above</a>. It shows in the gallery once it checks out (new themes may wait for a quick look).</span></li>
+        <li><b>4</b><span><strong>To update,</strong> push your change and paste the link again. The new commit replaces the old one.</span></li>
+        <li><b>5</b><span><strong>To try it first,</strong> drop the file in <code>~/.gary/themes/</code> on your machine and pick it in Gary under Themes. Nothing is sent anywhere.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
