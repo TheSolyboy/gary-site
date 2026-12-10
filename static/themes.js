@@ -183,7 +183,9 @@
       a.target = "_blank";
       a.rel = "noopener";
       a.title = "Open the demo of Gary dressed in " + t.name + ". Nothing is installed anywhere.";
-      body.append(h("p", "tm-actions")).lastChild.append(a);
+      const row = h("p", "tm-actions");
+      row.append(a);
+      body.append(row);
     }
     body.append(meta);
     art.append(pv, body);
