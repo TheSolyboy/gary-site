@@ -1098,6 +1098,105 @@ def test_the_named_parts_come_from_theme_parts_json_when_it_is_there(tmp_path, m
     assert "a&lt;b" in table and "x &amp; y" in table  # text from a data file is escaped
 
 
+def shipped_parts():
+    return json.load(open(os.path.join(ROOT, "theme_parts.json"), encoding="utf-8"))
+
+
+def test_the_guide_lists_every_named_part_with_what_it_is():
+    import html
+    page = call("GET", "/themes/")[1].decode()
+    data = shipped_parts()
+    names = [p["name"] for p in data["parts"]]
+    assert len(names) >= 50 and len(set(names)) == len(names) and {"window", "composer", "message-gary", "button-primary"} <= set(names)
+    for part in data["parts"]:
+        assert f"<code>{part['name']}</code>" in page, part["name"]
+        assert html.escape(part["what"]) in page, part["name"]
+    assert "not out yet" not in page and "published with the Gary update" not in page
+    assert 'data-part~="composer"' in page and "761px" in page
+
+
+def test_every_part_the_example_stylesheets_select_is_in_the_list():
+    import glob
+    import re
+    names = {p["name"] for p in shipped_parts()["parts"]}
+    for css in glob.glob(os.path.join(ROOT, "examples", "*", "*.css")):
+        used = set(re.findall(r'data-part~="([a-z0-9-]+)"', open(css, encoding="utf-8").read()))
+        assert used and used <= names, (css, sorted(used - names))
+
+
+# ---------------------------------------------------------------- the list of parts is copied from Gary
+
+DOC_TABLE = """# Themes
+
+text
+
+<!-- parts:start -->
+| part | what it is |
+|---|---|
+| `window` | The whole window. |
+| `composer` | Where you write. |
+<!-- parts:end -->
+
+Selected by `[data-part~="composer"]`.
+"""
+
+
+def gary_checkout(tmp_path, text=DOC_TABLE):
+    (tmp_path / "gary" / "docs").mkdir(parents=True, exist_ok=True)
+    (tmp_path / "gary" / "docs" / "themes.md").write_text(text, encoding="utf-8")
+    return tmp_path / "gary"
+
+
+def test_sync_copies_the_table_and_check_agrees_with_it(tmp_path, capsys):
+    import sync_theme_parts as sync
+    gary, target = gary_checkout(tmp_path), tmp_path / "theme_parts.json"
+    assert sync.main([str(gary), "--target", str(target)]) == 0
+    data = json.loads(target.read_text())
+    assert data["parts"] == [{"name": "window", "what": "The whole window."}, {"name": "composer", "what": "Where you write."}]
+    assert data["how"] == sync.HOW
+    assert sync.main(["--check", str(gary), "--target", str(target)]) == 0
+
+
+def test_check_fails_clearly_when_the_gary_checkout_differs(tmp_path, capsys):
+    import sync_theme_parts as sync
+    gary, target = gary_checkout(tmp_path), tmp_path / "theme_parts.json"
+    sync.main([str(gary), "--target", str(target)])
+    capsys.readouterr()
+    newer = DOC_TABLE.replace("Where you write.", "Where you type.").replace("| `composer`", "| `sidebar` | A new one. |\n| `composer`")
+    gary_checkout(tmp_path, newer)
+    assert sync.main(["--check", str(gary), "--target", str(target)]) == 1
+    out = capsys.readouterr()
+    assert "new in Gary, missing here: sidebar" in out.out and "re-worded: composer" in out.out
+    assert "Where you write." in out.out and "Where you type." in out.out
+    assert "python3 sync_theme_parts.py" in out.err and "python3 build.py" in out.err
+    gary_checkout(tmp_path, DOC_TABLE.replace("| `composer` | Where you write. |\n", ""))
+    assert sync.main(["--check", str(gary), "--target", str(target)]) == 1
+    assert "here, gone from Gary: composer" in capsys.readouterr().out
+    assert target.read_text().count('"name"') == 2  # --check never writes
+
+
+@pytest.mark.parametrize("text, words", [
+    ("# no table\n", "exactly one"),
+    (DOC_TABLE.replace("| `window` | The whole window. |", "| window | The whole window. |"), "not `| `name`"),
+    (DOC_TABLE.replace("| `composer` | Where you write. |", "| `window` | Again. |"), "listed twice"),
+    (DOC_TABLE.replace("data-part", "data-x"), "data-part"),
+])
+def test_sync_refuses_a_doc_it_cannot_read(tmp_path, capsys, text, words):
+    import sync_theme_parts as sync
+    gary = gary_checkout(tmp_path, text)
+    assert sync.main(["--check", str(gary), "--target", str(tmp_path / "t.json")]) == 2
+    assert words in capsys.readouterr().err
+    assert sync.main([str(tmp_path / "nowhere"), "--target", str(tmp_path / "t.json")]) == 2
+    assert not (tmp_path / "t.json").exists()
+
+
+@pytest.mark.skipif(not os.environ.get("GARY_CHECKOUT"), reason="set GARY_CHECKOUT to a Gary checkout to compare the list with it")
+def test_the_list_is_the_one_in_the_gary_checkout():
+    import sync_theme_parts as sync
+    gary = os.environ["GARY_CHECKOUT"]
+    assert sync.main(["--check", gary]) == 0
+
+
 def test_the_build_stops_when_the_schema_has_a_value_the_guide_has_no_words_for(monkeypatch):
     import build
     build.guide_parts()

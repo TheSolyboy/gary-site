@@ -150,6 +150,20 @@
       <h3>Named parts</h3>
       <p>A theme written against today's screens can break when the app changes. So Gary gives the regions a theme author wants a stable name to hang on, and keeps its own class names private: select the names, never the classes.</p>
       {guide_parts}
+      <p>Write a rule for a part by its name. The names are in the table, and a rule can name one or several:</p>
+      <pre class="tg-code plain" tabindex="0"><code>[data-part~="composer"] { border-radius: 24px; }
+[data-part~="message-gary"] p { font-family: Georgia, serif; line-height: 1.7; }
+@media (min-width: 761px) {
+  [data-part~="nav"] { width: 220px; }
+}</code></pre>
+      <ul class="tg-list">
+        <li>Inside a part, select by element (<code>p</code>, <code>pre</code>, <code>table</code>, <code>button</code>, <code>textarea</code>, <code>h1</code>), and read or set Gary's colour variables (<code>--bg</code>, <code>--o</code>, <code>--txt</code>, <code>--mut</code>, <code>--line</code>) on a part.</li>
+        <li>Rules apply inside the page's body only. <code>:root</code>, <code>html</code> and <code>body</code> match nothing. Put page-wide things, a ground or variables, on <code>[data-part~="window"]</code>.</li>
+        <li>Your rules sit in a layer after the app's own, so a plain rule of yours beats the app's whatever the selectors. An <code>!important</code> of the app's beats yours, which is how the protected parts stay protected.</li>
+        <li>The app has one narrow layout, for a window of 760px or less (a phone): the rail becomes a bar at the bottom. Keep layout rules for the wide window in <code>@media (min-width: 761px)</code>.</li>
+        <li><code>url("bg.webp")</code> is one of your listed pictures. <code>@keyframes</code> work. Left out: <code>@font-face</code>, <code>@import</code>, <code>@property</code>, <code>@namespace</code>, <code>@page</code>, <code>@counter-style</code>, a picture as the pointer, and a <code>url()</code> hidden behind escapes. The rest of the stylesheet still applies.</li>
+        <li>Settings, the Vault, Connect and the sign-in never wear your stylesheet, and the approval and secret cards are drawn where your rules cannot reach.</li>
+      </ul>
     </div>
 
     <div class="tg-block" id="walls">

@@ -644,6 +644,12 @@ details code, .steps code, .prose code { border-radius: 0; }
 .tg-table td { padding: 13px 18px 13px 0; vertical-align: top; color: var(--mut); background: var(--dash) 0 100% / 100% 1px no-repeat; }
 .tg-table td:first-child { color: var(--txt); white-space: nowrap; }
 .tg-table td strong { color: var(--txt); font-weight: 500; }
+.tg-table.parts td { padding-top: 8px; padding-bottom: 8px; }
+.tg-table.parts td:first-child { padding-right: 28px; }
+.tg-code.plain code { padding: 0 18px; white-space: pre; }
+.tg-block pre.tg-code.plain { margin-top: 18px; }
+.tg-list { margin: 18px 0 0; padding-left: 20px; display: grid; gap: 10px; color: var(--mut); font-size: 15px; }
+.tg-list li::marker { color: var(--o2); }
 .tg-table .sw { display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px; box-shadow: 0 0 0 1px rgba(255, 236, 220, .3); }
 .tg-table .req { margin-left: 8px; font: 400 11px var(--mono); font-style: normal; color: var(--o2); text-transform: uppercase; letter-spacing: .06em; }
 .tg-table .opt { display: block; padding: 1px 0; }

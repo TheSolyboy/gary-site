@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Doto:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=d883c204">
+<link rel="stylesheet" href="/site.css?v=3d5d1c23">
 </head>
 <body>
 <header class="nav">
@@ -244,7 +244,79 @@
     <div class="tg-block" id="parts">
       <h3>Named parts</h3>
       <p>A theme written against today's screens can break when the app changes. So Gary gives the regions a theme author wants a stable name to hang on, and keeps its own class names private: select the names, never the classes.</p>
-      <p class="tg-fine tg-wait">The list of named parts is published with the Gary update that wears stylesheets, and it will be here. Until then, a theme that only needs colours, a picture and the choices above works without it.</p>
+      <p>Every region of the app carries a data-part attribute holding one or more names, separated by spaces, so a rule for the composer, wherever it is, selects it by its name. These names are kept from release to release. The class names you can see in the browser&#x27;s inspector are not, and can change with any release.</p><div class="tg-table parts"><table><thead><tr><th>Part</th><th>What it is</th></tr></thead><tbody>
+<tr><td data-label="Part"><code>window</code></td><td data-label="What it is">The whole window: the rail, the screen shown and the bottom bar.</td></tr>
+<tr><td data-label="Part"><code>backdrop</code></td><td data-label="What it is">The ground behind everything: the dithered light and the background picture.</td></tr>
+<tr><td data-label="Part"><code>nav</code></td><td data-label="What it is">The rail of screens on the left (a wide window).</td></tr>
+<tr><td data-label="Part"><code>nav-item</code></td><td data-label="What it is">One screen&#x27;s button in the rail or in the bottom bar.</td></tr>
+<tr><td data-label="Part"><code>tabbar</code></td><td data-label="What it is">The bar of screens at the bottom (a narrow window or a phone).</td></tr>
+<tr><td data-label="Part"><code>topbar</code></td><td data-label="What it is">The bar at the top of a screen: where you are, the server, search.</td></tr>
+<tr><td data-label="Part"><code>server</code></td><td data-label="What it is">The server and whether it answers, in the top bar.</td></tr>
+<tr><td data-label="Part"><code>screen</code></td><td data-label="What it is">The screen shown (with one of the screen-* names below).</td></tr>
+<tr><td data-label="Part"><code>screen-home</code></td><td data-label="What it is">Home.</td></tr>
+<tr><td data-label="Part"><code>screen-chat</code></td><td data-label="What it is">A chat.</td></tr>
+<tr><td data-label="Part"><code>screen-jobs</code></td><td data-label="What it is">Jobs.</td></tr>
+<tr><td data-label="Part"><code>screen-skills</code></td><td data-label="What it is">Skills.</td></tr>
+<tr><td data-label="Part"><code>screen-learning</code></td><td data-label="What it is">Learning.</td></tr>
+<tr><td data-label="Part"><code>screen-memory</code></td><td data-label="What it is">Memory.</td></tr>
+<tr><td data-label="Part"><code>screen-artifacts</code></td><td data-label="What it is">Artifacts.</td></tr>
+<tr><td data-label="Part"><code>screen-vault</code></td><td data-label="What it is">The Vault (wears no stylesheet: only the theme&#x27;s colours).</td></tr>
+<tr><td data-label="Part"><code>screen-computer</code></td><td data-label="What it is">Gary&#x27;s computer.</td></tr>
+<tr><td data-label="Part"><code>screen-themes</code></td><td data-label="What it is">Themes.</td></tr>
+<tr><td data-label="Part"><code>screen-settings</code></td><td data-label="What it is">Settings (wears no stylesheet: only the theme&#x27;s colours).</td></tr>
+<tr><td data-label="Part"><code>home-columns</code></td><td data-label="What it is">Home&#x27;s two columns: the composer with what is under it, and the side panel.</td></tr>
+<tr><td data-label="Part"><code>heading</code></td><td data-label="What it is">Home&#x27;s big question.</td></tr>
+<tr><td data-label="Part"><code>greeting</code></td><td data-label="What it is">Home&#x27;s small hello above it.</td></tr>
+<tr><td data-label="Part"><code>home-actions</code></td><td data-label="What it is">Home&#x27;s quick actions under its composer.</td></tr>
+<tr><td data-label="Part"><code>home-memory</code></td><td data-label="What it is">Home&#x27;s band about memory.</td></tr>
+<tr><td data-label="Part"><code>chat-columns</code></td><td data-label="What it is">A chat&#x27;s columns, side by side: the list of chats, the chat, the side panel.</td></tr>
+<tr><td data-label="Part"><code>sessions</code></td><td data-label="What it is">The list of chats beside a chat.</td></tr>
+<tr><td data-label="Part"><code>session</code></td><td data-label="What it is">One chat in that list.</td></tr>
+<tr><td data-label="Part"><code>new-chat</code></td><td data-label="What it is">The New chat button.</td></tr>
+<tr><td data-label="Part"><code>transcript</code></td><td data-label="What it is">A chat&#x27;s messages, scrolling.</td></tr>
+<tr><td data-label="Part"><code>message</code></td><td data-label="What it is">One message, from either side.</td></tr>
+<tr><td data-label="Part"><code>message-user</code></td><td data-label="What it is">Your message.</td></tr>
+<tr><td data-label="Part"><code>message-gary</code></td><td data-label="What it is">Gary&#x27;s answer (the portrait and the words).</td></tr>
+<tr><td data-label="Part"><code>message-head</code></td><td data-label="What it is">The name and the model above an answer.</td></tr>
+<tr><td data-label="Part"><code>bubble</code></td><td data-label="What it is">The bubble your words are in.</td></tr>
+<tr><td data-label="Part"><code>avatar</code></td><td data-label="What it is">Gary&#x27;s portrait beside an answer.</td></tr>
+<tr><td data-label="Part"><code>live</code></td><td data-label="What it is">Gary at work, under the newest answer: the mascot and what he is doing.</td></tr>
+<tr><td data-label="Part"><code>tool-group</code></td><td data-label="What it is">A run of tool calls, in one panel.</td></tr>
+<tr><td data-label="Part"><code>tool</code></td><td data-label="What it is">One tool call&#x27;s row.</td></tr>
+<tr><td data-label="Part"><code>code</code></td><td data-label="What it is">A code block.</td></tr>
+<tr><td data-label="Part"><code>composer</code></td><td data-label="What it is">Where you write: the box, the pickers and the buttons (a chat&#x27;s, and Home&#x27;s).</td></tr>
+<tr><td data-label="Part"><code>composer-input</code></td><td data-label="What it is">The text box.</td></tr>
+<tr><td data-label="Part"><code>composer-send</code></td><td data-label="What it is">Send.</td></tr>
+<tr><td data-label="Part"><code>composer-stop</code></td><td data-label="What it is">Stop, while Gary works.</td></tr>
+<tr><td data-label="Part"><code>composer-mic</code></td><td data-label="What it is">Talk with Gary (voice mode).</td></tr>
+<tr><td data-label="Part"><code>composer-attach</code></td><td data-label="What it is">Attach a file.</td></tr>
+<tr><td data-label="Part"><code>voice</code></td><td data-label="What it is">Voice mode&#x27;s panel, in the composer&#x27;s place: the visualizer, the captions, End.</td></tr>
+<tr><td data-label="Part"><code>picker</code></td><td data-label="What it is">The agent, model and effort pickers.</td></tr>
+<tr><td data-label="Part"><code>side-panel</code></td><td data-label="What it is">The column beside a chat (context, the session, processes, tools) and Home&#x27;s (usage, agents).</td></tr>
+<tr><td data-label="Part"><code>card</code></td><td data-label="What it is">A panel of glass on a screen.</td></tr>
+<tr><td data-label="Part"><code>section-heading</code></td><td data-label="What it is">A section&#x27;s heading row (its title, its filters, a link).</td></tr>
+<tr><td data-label="Part"><code>table</code></td><td data-label="What it is">A table of rows (recent sessions, jobs).</td></tr>
+<tr><td data-label="Part"><code>palette</code></td><td data-label="What it is">Ctrl K: go to a screen or a session.</td></tr>
+<tr><td data-label="Part"><code>menu</code></td><td data-label="What it is">A menu that pops up (the pickers&#x27;, a session&#x27;s).</td></tr>
+<tr><td data-label="Part"><code>button</code></td><td data-label="What it is">Any button of the app&#x27;s kinds below.</td></tr>
+<tr><td data-label="Part"><code>button-primary</code></td><td data-label="What it is">The main action of a place (New chat, Send, Use, Save).</td></tr>
+<tr><td data-label="Part"><code>button-danger</code></td><td data-label="What it is">An action that removes or stops something.</td></tr>
+<tr><td data-label="Part"><code>button-icon</code></td><td data-label="What it is">A button with only an icon.</td></tr>
+</tbody></table></div>
+      <p>Write a rule for a part by its name. The names are in the table, and a rule can name one or several:</p>
+      <pre class="tg-code plain" tabindex="0"><code>[data-part~="composer"] { border-radius: 24px; }
+[data-part~="message-gary"] p { font-family: Georgia, serif; line-height: 1.7; }
+@media (min-width: 761px) {
+  [data-part~="nav"] { width: 220px; }
+}</code></pre>
+      <ul class="tg-list">
+        <li>Inside a part, select by element (<code>p</code>, <code>pre</code>, <code>table</code>, <code>button</code>, <code>textarea</code>, <code>h1</code>), and read or set Gary's colour variables (<code>--bg</code>, <code>--o</code>, <code>--txt</code>, <code>--mut</code>, <code>--line</code>) on a part.</li>
+        <li>Rules apply inside the page's body only. <code>:root</code>, <code>html</code> and <code>body</code> match nothing. Put page-wide things, a ground or variables, on <code>[data-part~="window"]</code>.</li>
+        <li>Your rules sit in a layer after the app's own, so a plain rule of yours beats the app's whatever the selectors. An <code>!important</code> of the app's beats yours, which is how the protected parts stay protected.</li>
+        <li>The app has one narrow layout, for a window of 760px or less (a phone): the rail becomes a bar at the bottom. Keep layout rules for the wide window in <code>@media (min-width: 761px)</code>.</li>
+        <li><code>url("bg.webp")</code> is one of your listed pictures. <code>@keyframes</code> work. Left out: <code>@font-face</code>, <code>@import</code>, <code>@property</code>, <code>@namespace</code>, <code>@page</code>, <code>@counter-style</code>, a picture as the pointer, and a <code>url()</code> hidden behind escapes. The rest of the stylesheet still applies.</li>
+        <li>Settings, the Vault, Connect and the sign-in never wear your stylesheet, and the approval and secret cards are drawn where your rules cannot reach.</li>
+      </ul>
     </div>
 
     <div class="tg-block" id="walls">
@@ -315,8 +387,8 @@
     <p class="fine-print"><span>Open source, MIT licence</span><span>Made by <a href="https://x.com/soly_nex">Sølve</a></span></p>
   </div>
 </footer>
-<script src="/site.js?v=d883c204" defer></script>
-<script src="/themes.js?v=d883c204" defer></script>
-<script src="/dither.js?v=d883c204" defer></script>
+<script src="/site.js?v=3d5d1c23" defer></script>
+<script src="/themes.js?v=3d5d1c23" defer></script>
+<script src="/dither.js?v=3d5d1c23" defer></script>
 </body>
 </html>
