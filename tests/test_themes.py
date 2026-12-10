@@ -1213,3 +1213,49 @@ def test_the_page_script_loads_a_picture_only_from_the_listings_own_address():
     assert 'fetch("/api/themes?' in js.replace("`", '"') or 'fetch("/api/themes?" + qs)' in js
     assert js.count("fetch(") == 2  # the list and the form, nothing else
     assert "<link" not in js and "createElement(\"style\")" not in js and "createElement(\"link\")" not in js
+
+
+# ---------------------------------------------------------------- "Try it": the demo wears an example
+
+
+def demo_names():
+    """The theme names the demo's own code knows (`?theme=<name>`): read from the built demo."""
+    import glob
+    import re
+    found = set()
+    for js in glob.glob(os.path.join(ROOT, "static", "demo", "assets", "*.js")):
+        found |= set(re.findall(r"gary-themes/([a-z0-9-]+)[`\"']", open(js, encoding="utf-8").read()))
+    return found
+
+
+def test_the_cards_that_say_try_it_are_exactly_the_examples_the_demo_knows():
+    import re
+    js = open(os.path.join(ROOT, "static", "themes.js"), encoding="utf-8").read()
+    listed = dict(re.findall(r'"(thesolyboy/gary-site/examples/[a-z0-9-]+)": "([a-z0-9-]+)"', js))
+    assert listed and demo_names() == set(listed.values())
+    for tid, name in listed.items():
+        assert tid == f"thesolyboy/gary-site/examples/{name}"
+        assert os.path.isfile(os.path.join(ROOT, "examples", name, "gary-theme.json")), name
+    assert {"folio", "blueprint"} <= set(listed.values())
+    # the card's link is the demo's own address, opened away from the gallery, and only for a listed id
+    assert '"/demo/?theme=" + demo' in js and "hasOwnProperty.call(DEMO, t.id)" in js
+
+
+def test_the_demo_carries_the_examples_files_byte_for_byte():
+    """The demo wears its own copy of the two packages (built from the Gary repo); they must be this repo's."""
+    for name in ("folio", "blueprint"):
+        folder = os.path.join(ROOT, "examples", name)
+        for f in os.listdir(folder):
+            if f == "gary-theme.json":
+                continue
+            assert open(os.path.join(folder, f), "rb").read() == open(os.path.join(ROOT, "static", "demo", "themes", name, f), "rb").read(), (name, f)
+
+
+def test_the_demo_page_and_its_theme_files_are_served():
+    status, body, resp = call("GET", "/demo/?theme=folio")
+    assert status == 200 and b"theme-boot.js" in body
+    status, body, resp = call("GET", "/demo/themes/blueprint/sheet.webp")
+    assert status == 200 and resp.getheader("Content-Type") == "image/webp" and body[:4] == b"RIFF"
+    status, body, resp = call("GET", "/demo/themes/folio/theme.css")
+    assert status == 200 and resp.getheader("Content-Type").startswith("text/css")
+

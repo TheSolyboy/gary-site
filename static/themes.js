@@ -126,6 +126,19 @@
   }
 
   // ---------------------------------------------------------------- a card
+  // The cards the demo at /demo/ can dress itself in: this site's own examples, which the demo
+  // carries (its source lists the same names: src/demo/themes.ts and packages.ts in the Gary repo).
+  // Keyed by the listing's id, so a stranger's theme with the same name gets no link. The demo
+  // takes the name in its address: /demo/?theme=<name>. tests/test_themes.py checks this list
+  // against the demo that is in static/demo/.
+  const DEMO = {
+    "thesolyboy/gary-site/examples/paper": "paper",
+    "thesolyboy/gary-site/examples/terminal": "terminal",
+    "thesolyboy/gary-site/examples/violet-hour": "violet-hour",
+    "thesolyboy/gary-site/examples/folio": "folio",
+    "thesolyboy/gary-site/examples/blueprint": "blueprint",
+  };
+
   const installs = (n) => (n === 1 ? "1 install" : n > 0 ? n.toLocaleString("en") + " installs" : "No installs yet");
 
   function tag(text, why) {
@@ -162,7 +175,17 @@
     body.append(h("h3", "tm-name", t.name), by);
     if (tags.children.length) body.append(tags);
     if (t.description) body.append(h("p", "tm-desc", t.description));
-    body.append(get, meta);
+    body.append(get);
+    const demo = Object.prototype.hasOwnProperty.call(DEMO, t.id) ? DEMO[t.id] : "";
+    if (demo) {
+      const a = h("a", "btn light sm tm-try", "Try it");
+      a.href = "/demo/?theme=" + demo;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.title = "Open the demo of Gary dressed in " + t.name + ". Nothing is installed anywhere.";
+      body.append(h("p", "tm-actions")).lastChild.append(a);
+    }
+    body.append(meta);
     art.append(pv, body);
     return art;
   }

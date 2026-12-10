@@ -543,6 +543,7 @@ details code, .steps code, .prose code { border-radius: 0; }
 .tm-get .nm { color: var(--o2); font-weight: 500; }
 .tm-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; margin-top: auto; padding-top: 10px; font: 400 12.5px/1.5 var(--mono); color: var(--dim); }
 .tm-repo { color: var(--o2); overflow-wrap: anywhere; }
+.tm-actions { margin-top: 10px; display: flex; }
 .tm-empty { max-width: 34em; padding: clamp(30px, 5vw, 60px) 0; }
 .tm-empty p { color: var(--mut); margin: 12px 0 22px; }
 .tm-empty-ns { color: var(--mut); margin-top: 20px; }
