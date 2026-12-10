@@ -1,6 +1,11 @@
 """Draw Blueprint's background picture: a sheet of cobalt drafting paper with a fine and a coarse
 grid, a few construction drawings in white line (a circle with its centre lines, arcs, a hexagon,
-dimension lines with arrows) and a title block. Everything is drawn here, in code."""
+dimension lines with arrows) and a title block. Everything is drawn here, in code.
+
+    python3 examples/tools/draw-blueprint-sheet.py examples/blueprint/sheet.webp
+
+It lives here, not in examples/blueprint/, because a theme folder holds only what its gary-theme.json lists.
+Needs Pillow (not part of the site)."""
 import math, sys
 from PIL import Image, ImageDraw, ImageFilter
 

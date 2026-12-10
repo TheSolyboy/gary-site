@@ -648,7 +648,7 @@ def example_packages():
 
 def test_the_example_packages_are_valid_and_listed_by_the_seed_script(fake):
     packages = example_packages()
-    assert len(packages) >= 6
+    assert {name for name, _ in packages} >= {"folio", "blueprint"} and len(packages) >= 8
     schemes = set()
     for name, files in packages:
         theme, errors = theme_schema.validate_package(json.loads(files["gary-theme.json"]), files)
@@ -672,6 +672,32 @@ def test_the_example_packages_are_valid_and_listed_by_the_seed_script(fake):
     # the packages that carry files say so in their theme
     with_files = [t for t in listing("?limit=100")["themes"] if t["theme"].get("css") or t["theme"].get("assets")]
     assert len(with_files) == sum(1 for _, f in packages if len(f) > 1)
+
+
+def test_folio_and_blueprint_are_full_packages_that_a_card_can_show(fake):
+    """The two example packages: what the card needs (the stylesheet mark, Blueprint's picture)
+    is in the listing, the picture is at the listing's own address and is what the theme says."""
+    from fakegithub import load_examples
+    import pathlib
+    import urllib.request
+    load_examples(fake, pathlib.Path(ROOT) / "examples")
+    for name in ("folio", "blueprint"):
+        status, body, _ = submit(f"thesolyboy/gary-site/examples/{name}", ip="ex-" + name)
+        assert status == 201, (name, body)
+    items = {t["name"]: t for t in listing("?limit=100")["themes"]}
+    folio, blueprint = items["Folio"]["theme"], items["Blueprint"]["theme"]
+    assert folio["css"] == "theme.css" and folio["background"]["image"] == "" and folio["assets"] == []
+    assert folio["layout"] == {"messages": "bubbles", "density": "roomy"} and folio["scheme"] == "light"
+    assert blueprint["css"] == "theme.css" and blueprint["assets"] == ["sheet.webp"] and blueprint["scheme"] == "dark"
+    assert blueprint["background"]["image"] == "sheet.webp"
+    assert blueprint["layout"] == {"messages": "plain", "density": "compact"}
+    assert blueprint["buttons"] == {"style": "outline", "shape": "square"}
+    # the card loads the picture from files_url + the listed name: the fake serves exactly that
+    item = items["Blueprint"]
+    assert item["files_url"].endswith(f"/thesolyboy/gary-site/{item['sha']}/examples/blueprint/")
+    with urllib.request.urlopen(item["files_url"] + "sheet.webp") as r:
+        assert r.read(4) == b"RIFF"
+    assert items["Folio"]["path"] == "examples/folio"
 
 
 # ---------------------------------------------------------------- packages: a stylesheet and pictures
