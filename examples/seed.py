@@ -1,5 +1,8 @@
 """Submit themes to a running gary-site by their GitHub links.
 
+Every folder of examples/ is a theme package (gary-theme.json, and the stylesheet and pictures it
+lists). The site reads them from GitHub at the head of the default branch, so push first.
+
     python3 examples/seed.py                         # the examples in this repo, to http://127.0.0.1:3077
     python3 examples/seed.py --site https://gary-agent.space
     python3 examples/seed.py sol/teal-night https://github.com/sol/pack/tree/main/dark

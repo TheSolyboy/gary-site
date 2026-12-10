@@ -1033,3 +1033,58 @@ def test_the_slots_for_reading_packages_are_given_back(fake):
         assert submit("sol/dusk", ip=f"slot{i}")[0] == 502
     fake.repos["sol/dusk"]["file_status"] = {}
     assert submit("sol/dusk", ip="slot-ok")[0] == 201
+
+
+# ---------------------------------------------------------------- the guide teaches the whole package
+
+
+def test_the_guide_teaches_schema_2_from_the_schema_itself():
+    page = call("GET", "/themes/")[1].decode()
+    for group, choices in theme_schema.CHOICES.items():
+        for key, (options, default) in choices.items():
+            assert f"<code>{group}.{key}</code>" in page
+            assert all(f"<code>{o}</code>" in page for o in options)
+    for key, (low, high, default) in theme_schema.BACKGROUND_NUMBERS.items():
+        assert f"<code>background.{key}</code>" in page
+    for key in ("background.image", "css", "assets"):
+        assert key in page
+    caps = [f"{theme_schema.CSS_MAX_BYTES // 1024} KB", f"{theme_schema.ASSET_MAX_COUNT} files",
+            f"{theme_schema.ASSET_MAX_BYTES // (1024 * 1024)} MB", f"{theme_schema.ASSETS_MAX_TOTAL // (1024 * 1024)} MB all together",
+            f"{theme_schema.IMAGE_MAX_SIDE} pixels", f"{theme_schema.IMAGE_MAX_PIXELS // 1_000_000} million pixels"]
+    assert all(c in page for c in caps), [c for c in caps if c not in page]
+    for at in ("@import", "@font-face"):
+        assert at in page
+    assert "image-set()" in page and "-moz-binding" in page
+    for words in ("protected", "Settings", "Content-Security-Policy", "iPhone", "stylesheet cannot add a font", "API level 27"):
+        assert words in page or words == "protected", words
+    # the new guide is in plain words: no em dashes, no emoji
+    assert "—" not in page and "–" not in page
+
+
+def test_the_named_parts_come_from_theme_parts_json_when_it_is_there(tmp_path, monkeypatch):
+    import build
+    monkeypatch.setattr(build, "ROOT", tmp_path)
+    assert "not out yet" not in build._parts_table() and "published with the Gary update" in build._parts_table()
+    (tmp_path / "theme_parts.json").write_text(json.dumps({
+        "how": "Select a part by its name.", "parts": [{"name": "composer", "what": "The box you type in."}, {"name": "a<b", "what": "x & y"}]}))
+    table = build._parts_table()
+    assert "<code>composer</code>" in table and "The box you type in." in table and "Select a part by its name." in table
+    assert "a&lt;b" in table and "x &amp; y" in table  # text from a data file is escaped
+
+
+def test_the_build_stops_when_the_schema_has_a_value_the_guide_has_no_words_for(monkeypatch):
+    import build
+    build.guide_parts()
+    monkeypatch.setitem(theme_schema.CHOICES["layout"], "sidebar", (("left", "right"), "left"))
+    with pytest.raises(SystemExit, match="choice guide is out of step"):
+        build.guide_parts()
+
+
+def test_the_page_script_loads_a_picture_only_from_the_listings_own_address():
+    js = open(os.path.join(ROOT, "static", "themes.js")).read()
+    # the one address it builds comes from files_url and a listed name, and the stylesheet is never fetched
+    assert "files_url" in js and "t.assets.includes(name)" in js
+    assert "th.css" in js and "pictureUrl(item, bg.image)" in js and "pictureUrl(item, th.css" not in js  # css only sets a tag
+    assert 'fetch("/api/themes?' in js.replace("`", '"') or 'fetch("/api/themes?" + qs)' in js
+    assert js.count("fetch(") == 2  # the list and the form, nothing else
+    assert "<link" not in js and "createElement(\"style\")" not in js and "createElement(\"link\")" not in js

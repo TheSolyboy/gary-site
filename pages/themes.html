@@ -1,9 +1,9 @@
-<!-- Themes for Gary: community looks for the app | Community themes for the Gary app, each drawn live from its own colours. Add yours by pasting the link to a GitHub repo. | /themes/ -->
+<!-- Themes for Gary: community looks for the app | Community themes for the Gary app: colours, layouts, buttons and background pictures, each drawn live. Add yours by pasting the link to a GitHub repo. | /themes/ -->
 <section class="page-top tm-top" data-themes>
   <div class="wrap">
     <p class="label blip">Themes</p>
     <h1>Make Gary<br>look like yours.</h1>
-    <p class="lede">Community themes for the Gary apps. A theme is one small file of colours in a public GitHub repo. In Gary, open Themes, search for the name and pick it.</p>
+    <p class="lede">Community themes for the Gary apps. A theme is a small package in a public GitHub repo: colours and fonts, and if the author wants, a layout, buttons, a background picture. In Gary, open Themes, search for the name and pick it.</p>
     <p class="actions">
       <a class="btn light" href="#add">Add your theme</a>
       <a class="btn ghost" href="#make">Make a theme</a>
@@ -41,10 +41,10 @@
     <div>
       <p class="label">Add your theme</p>
       <h2 id="add-h" class="tm-h">Paste the link to your repo.</h2>
-      <p class="lede">Gary's site checks the file in your repo and lists it. The file stays on GitHub. To publish a new version, push it and paste the same link again.</p>
+      <p class="lede">Gary's site reads the theme file in your repo, then the stylesheet and each picture it lists, checks them all and lists the theme. Everything stays on GitHub. To publish a new version, push it and paste the same link again.</p>
       <ol class="steps">
         <li><b>1</b><span><strong>Make a public repo.</strong> A folder in a repo you already have works too.</span></li>
-        <li><b>2</b><span><strong>Add <code>gary-theme.json</code>.</strong> The guide below shows the whole format.</span></li>
+        <li><b>2</b><span><strong>Add <code>gary-theme.json</code>.</strong> A stylesheet and pictures are optional. The guide below shows the whole format.</span></li>
         <li><b>3</b><span><strong>Paste the link here.</strong> A repo, a folder or the file itself, or just <code>owner/repo</code>.</span></li>
       </ol>
     </div>
@@ -60,7 +60,7 @@
         </div>
         <button class="btn solid" type="submit" id="tm-send">Add theme</button>
         <div class="tm-msg" id="tm-msg" role="status" aria-live="polite"></div>
-        <p class="fine">Only the link is sent. The server reads <code>gary-theme.json</code> from GitHub and shows what it found. No account, no cookies. <a href="/privacy/">Privacy</a></p>
+        <p class="fine">Only the link is sent. The server reads <code>gary-theme.json</code> and the files it lists from GitHub, checks them and shows what it found. It keeps none of the files. No account, no cookies. <a href="/privacy/">Privacy</a></p>
       </form>
       <div class="tm-result" id="tm-result" hidden></div>
     </div>
@@ -71,11 +71,17 @@
   <div class="wrap">
     <p class="label">Make a theme</p>
     <h2 id="make-h" class="tm-h">The whole format.</h2>
-    <p class="lede">A theme is one JSON file called {guide_file}, at the top of a repo or in a folder of it. It names colours, sets a few numbers and picks fonts from a short list. That is everything it can do.</p>
+    <p class="lede">A theme is a small package in one folder of a public repo: {guide_file}, and if you want, one stylesheet and some pictures next to it. The JSON names colours, sets numbers, picks from short lists and says which other files belong to the theme. The stylesheet is free CSS for the desktop app and the web UI. The pictures are for the background and for the stylesheet.</p>
 
     <div class="tg-block tg-data">
-      <h3>A theme is data, not code</h3>
-      <p>There is no CSS in a theme, no selector, no URL, no script, no image and no font file. Gary checks every value against a fixed list before it uses it, and a key it does not know is an error. So a theme cannot run anything, cannot load anything from the network and cannot change what Gary does. It only changes how Gary looks. That is also why this site can list themes it does not host: it draws each preview from the checked values and nothing else.</p>
+      <h3>What a theme can change, and what it cannot</h3>
+      <p>A theme can change how Gary looks almost everywhere: colours, fonts, corners, a background picture, how the conversation and the screens are laid out, what buttons look like. It cannot run code (CSS has none), it cannot load anything from the internet while you wear it, and it cannot change what Gary is allowed to do. Gary asks before it runs a shell command, so two walls keep a theme from lying about what is on screen. <a href="#walls">They are explained below.</a></p>
+    </div>
+
+    <div class="tg-block">
+      <h3>What is in the package</h3>
+      {guide_tree}
+      <p class="tg-fine">Only {guide_file} is needed. Everything else is named in it, and a file that is not named is never looked at.</p>
     </div>
 
     <div class="tg-block">
@@ -83,12 +89,15 @@
       <div class="tg-ex">
         {guide_example}
         <ol class="tg-notes">
-          <li data-n="1"><span><strong>The format version.</strong> Always <code>1</code> for now.</span></li>
+          <li data-n="1"><span><strong>The format version.</strong> <code>2</code> for a package. A theme that is only colours can say <code>1</code>, and then it may not carry any of the keys numbered 7 to 9.</span></li>
           <li data-n="2"><span><strong>Who and what.</strong> <code>name</code> and <code>author</code> are required, up to 40 characters. <code>description</code> is optional, up to 140. <code>version</code> looks like <code>1.0</code> or <code>1.2.3</code>. Letters, digits, spaces and a few marks only: no <code>&lt;</code>, <code>&gt;</code>, braces or backticks.</span></li>
           <li data-n="3"><span><strong>Colours.</strong> Only {guide_required} are required, as <code>#rrggbb</code>. A colour you leave out is worked out from the ones you gave, so a theme can be three lines. A light ground gives a light theme.</span></li>
           <li data-n="4"><span><strong>Set what you care about.</strong> The glass tint and the colour of the pixel light follow your accent unless you set them.</span></li>
           <li data-n="5"><span><strong>Fonts.</strong> Pick from the list below. Leave one out and you get Gary's own.</span></li>
           <li data-n="6"><span><strong>Numbers.</strong> Each has a range. A number outside it is an error, not a clamp. Leave a group out for the defaults.</span></li>
+          <li data-n="7"><span><strong>The background picture.</strong> One of the names in <code>assets</code>, how it fits, a veil of the ground colour over it (<code>dim</code>) and a blur.</span></li>
+          <li data-n="8"><span><strong>Layout and buttons.</strong> Choices from short lists. They work in every Gary app, the iPhone included, with no CSS.</span></li>
+          <li data-n="9"><span><strong>The files.</strong> The stylesheet and every picture, by file name. In the stylesheet a picture is written <code>url("bg.webp")</code>: a listed name and nothing else.</span></li>
         </ol>
       </div>
       <p class="tg-fine">The file may be up to {guide_maxkb} kB. A key the format does not have, anywhere, is an error and the error names it.</p>
@@ -102,7 +111,7 @@
 
     <div class="tg-block">
       <h3>Fonts</h3>
-      <p>Nothing is downloaded. These are the faces Gary already carries or the system has.</p>
+      <p>Nothing is downloaded. These are the faces Gary already carries or the system has. A stylesheet cannot add a font either: <code>@font-face</code> is refused, because font files are a real attack surface and carry licences of their own.</p>
       {guide_fonts}
     </div>
 
@@ -112,20 +121,62 @@
     </div>
 
     <div class="tg-block">
+      <h3>Background, layout and buttons</h3>
+      <p>These work in every Gary app without a line of CSS, and they are what the iPhone app shows of a package. Leave them out and you get Gary's own look.</p>
+      {guide_choices}
+    </div>
+
+    <div class="tg-block">
       <h3>The contrast rule</h3>
       <p>Text has to stay readable, so a theme cannot hide a question or an approval. Gary measures the contrast ratio (1 to 21, the one WCAG uses) between these pairs, after the colours you left out are filled in. A theme that falls short is refused and the error gives the numbers.</p>
       {guide_contrast}
     </div>
 
     <div class="tg-block">
+      <h3>The files, and their limits</h3>
+      <p>This site fetches every file the theme lists from GitHub at the commit it reads, checks it and throws it away. Gary does the same again when you install the theme, and trusts neither this site's copy nor yours.</p>
+      {guide_files}
+    </div>
+
+    <div class="tg-block">
+      <h3>The stylesheet</h3>
+      <p>One file of ordinary CSS, as many rules as you like, up to {guide_maxcss} KB. Gary puts it in rule by rule through the browser's own parser, into a layer of its own, so nothing in it can break out of its place or outrank the parts of the app that guard your approvals. Use <code>@media</code>, <code>@supports</code>, <code>@container</code>, <code>@layer</code>, <code>@keyframes</code> and custom properties as you would anywhere. The stylesheet is for the desktop app and the web UI. The iPhone app is native and has no CSS.</p>
+      <p>A stylesheet is checked as a second line of defence. The check reads it the way a browser does, and refuses:</p>
+      {guide_refusals}
+      <p class="tg-fine">It stops after eight problems and says the line of each. The check runs here, again in Gary when you install, and is the same code in both.</p>
+    </div>
+
+    <div class="tg-block" id="parts">
+      <h3>Named parts</h3>
+      <p>A theme written against today's screens can break when the app changes. So Gary gives the regions a theme author wants a stable name to hang on, and keeps its own class names private: select the names, never the classes.</p>
+      {guide_parts}
+    </div>
+
+    <div class="tg-block" id="walls">
+      <h3>Why a stylesheet cannot do harm</h3>
+      <p>CSS cannot run code, so the danger is two narrower things. Each has a wall that does not depend on anyone reading the CSS correctly.</p>
+      <ol class="steps tg-steps">
+        <li><b>1</b><span><strong>Sending out what is on screen.</strong> A stylesheet can ask for a url that encodes what it matched. Both Gary apps send a Content-Security-Policy that lets a stylesheet load nothing from anywhere but the app itself, and a test fails if that policy is loosened. Your pictures are downloaded once, by Gary's daemon, at the commit that was checked, and reach the page as the app's own data. Nothing is fetched from the internet while a theme is worn.</span></li>
+        <li><b>2</b><span><strong>Lying about what is on screen.</strong> Gary approves shell commands, so a theme must not be able to hide the command, dress Deny as Approve or lay an invisible button under the pointer. The approval card, a secret being asked for, the theme preview bar and the way back to Gary's own theme are drawn where page CSS cannot reach them, nothing can be laid over them, and they take only a theme's checked colours. On the pages where one click changes what Gary may do or who may reach him (all of Settings, the Vault, Connect and the web sign-in) the stylesheet is switched off entirely and only the colours apply.</span></li>
+      </ol>
+      <p>Installing or using a theme that has a stylesheet always starts as a preview with Keep or Back, and the way back to Gary's own theme is a control no theme can style.</p>
+    </div>
+
+    <div class="tg-block">
+      <h3>On the iPhone</h3>
+      <p>The iPhone app is native and CSS does not exist there. A theme gives it its colours, fonts, corners, its background picture and the choices for layout and buttons. The stylesheet is installed with the theme and ignored on the phone, and Gary's Themes page there says in one line that layout changes are for the desktop and the web. There are no downloaded fonts. If you want a theme to look right on all three, get the colours and the picture right first and treat the stylesheet as the extra.</p>
+    </div>
+
+    <div class="tg-block">
       <h3>Publish it</h3>
       <ol class="steps tg-steps">
-        <li><b>1</b><span><strong>Create a public repo</strong> on GitHub. Or pick a folder in one you have.</span></li>
-        <li><b>2</b><span><strong>Add {guide_file}</strong> there, with the format above.</span></li>
+        <li><b>1</b><span><strong>Create a public repo</strong> on GitHub. Or pick a folder in one you have. A folder's name is lower case, because the theme's id is made from it.</span></li>
+        <li><b>2</b><span><strong>Add {guide_file}</strong> there, with the format above, and the stylesheet and pictures it lists, in the same folder.</span></li>
         <li><b>3</b><span><strong>Paste the link</strong> in <a href="#add">the form above</a>. It shows in the gallery once it checks out (new themes may wait for a quick look).</span></li>
-        <li><b>4</b><span><strong>To update,</strong> push your change and paste the link again. The new commit replaces the old one.</span></li>
-        <li><b>5</b><span><strong>To try it first,</strong> drop the file in <code>~/.gary/themes/</code> on your machine and pick it in Gary under Themes. Nothing is sent anywhere.</span></li>
+        <li><b>4</b><span><strong>To update,</strong> push your change and paste the link again. The new commit replaces the old one, and the new files are checked again.</span></li>
+        <li><b>5</b><span><strong>To try it first,</strong> put the folder in <code>~/.gary/themes/</code> on your machine (<code>~/.gary/themes/my-theme/gary-theme.json</code> and its files) and pick it in Gary under Themes. Nothing is sent anywhere.</span></li>
       </ol>
+      <p class="tg-fine">A theme written as <code>"gary_theme": 2</code> needs a Gary that has the second round of themes (API level 27 or newer). Older apps keep Gary's own look for it. A theme written as <code>1</code>, colours only, works in every version.</p>
     </div>
   </div>
 </section>

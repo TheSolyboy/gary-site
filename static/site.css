@@ -550,7 +550,7 @@ details code, .steps code, .prose code { border-radius: 0; }
 .tm-more [hidden], .tm-empty[hidden], .tm-result[hidden] { display: none !important; }
 
 /* the preview: a sliver of the app. Everything here is painted from the theme's own values. */
-.tp { position: relative; isolation: isolate; display: flex; gap: 10px; height: 200px; padding: 12px; overflow: hidden; border-radius: 12px;
+.tp { position: relative; isolation: isolate; display: flex; gap: 10px; height: 244px; padding: 12px; overflow: hidden; border-radius: 12px;
   background: var(--t-bg); color: var(--t-text); font: 400 12px/1.4 var(--t-sans); letter-spacing: 0; box-shadow: 0 0 0 1px var(--t-line); }
 .tp.tp-bad { display: grid; place-items: center; color: var(--mut); background: var(--bg); }
 .tp p, .tp b { margin: 0; }
@@ -584,6 +584,28 @@ details code, .steps code, .prose code { border-radius: 0; }
 .tp-foot { display: flex; align-items: center; gap: 12px; margin-top: auto; }
 .tp-btn { display: inline-flex; align-items: center; height: 24px; padding: 0 12px; border-radius: var(--t-rc); background: var(--t-accent); color: var(--t-on); font-weight: 600; font-size: 11.5px; }
 .tp-link { color: var(--t-link); text-decoration: underline; text-underline-offset: 2px; font-size: 11.5px; }
+/* schema 2: the background picture (loaded by themes.js when the card is near the screen), the
+   layout choices and the button choices. The stylesheet of a theme is never loaded here. */
+.tp-bg, .tp-veil { position: absolute; z-index: 0; pointer-events: none; }
+.tp-bg { inset: calc(var(--t-bgblur) * -2); background: var(--t-img) center / cover no-repeat; filter: blur(var(--t-bgblur)); opacity: 0; transition: opacity .4s; }
+.tp-bg.on { opacity: 1; }
+.tp-bg.contain { background-size: contain; }
+.tp-bg.tile { background-size: 56px auto; background-repeat: repeat; background-position: 0 0; }
+.tp-veil { inset: 0; background: var(--t-veil); }
+.tp-you { align-self: flex-end; max-width: 92%; padding: 3px 9px; border-radius: min(var(--t-rk), 12px); background: var(--t-line); color: var(--t-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tp[data-messages="plain"] .tp-you { align-self: flex-start; max-width: 100%; padding: 0; border-radius: 0; background: none; color: var(--t-muted); }
+.tp[data-messages="plain"] .tp-you::before { content: "You  "; color: var(--t-dim); font: 400 10.5px/1.4 var(--t-mono); }
+.tp[data-density="compact"] .tp-panel { gap: 3px; padding: 8px 12px; }
+.tp[data-density="roomy"] .tp-panel { gap: 8px; padding: 12px 14px; }
+.tp-btn.quiet { background: var(--t-glass); color: var(--t-text); box-shadow: inset 0 0 0 1px var(--t-line); font-weight: 500; }
+.tp[data-shape="pill"] .tp-btn { border-radius: 999px; }
+.tp[data-shape="square"] .tp-btn { border-radius: 0; }
+.tp[data-btn="solid"] .tp-btn.quiet { background: color-mix(in srgb, var(--t-text) 20%, var(--t-bg)); box-shadow: none; }
+.tp[data-btn="outline"] .tp-btn { background: none; color: var(--t-accent2); box-shadow: inset 0 0 0 1.5px var(--t-accent); }
+.tp[data-btn="outline"] .tp-btn.quiet { color: var(--t-muted); box-shadow: inset 0 0 0 1px var(--t-line); }
+.tm-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tm-tags:empty { display: none; }
+.tm-tag { padding: 1px 8px; font: 400 11px/1.6 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--o2); background: rgba(242, 144, 43, .14); cursor: help; }
 
 /* add a theme */
 .tm-two { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 50px clamp(30px, 6vw, 100px); align-items: start; }
@@ -627,6 +649,14 @@ details code, .steps code, .prose code { border-radius: 0; }
 .tg-table .opt { display: block; padding: 1px 0; }
 .tg-table .opt.def { color: var(--txt); }
 .tg-steps { max-width: 44em; }
+.tg-block > .tg-code { margin-top: 20px; }
+.tg-tree { padding: 16px 20px; }
+.tg-tree code { font-size: 13px; line-height: 1.8; }
+.tg-table.refusals table, .tg-table.files table { table-layout: fixed; }
+.tg-table.refusals td:first-child, .tg-table.files td:first-child { white-space: normal; overflow-wrap: anywhere; width: 38%; }
+.tg-table.files td:first-child { width: 24%; }
+.tg-table.refusals td code { display: inline-block; margin: 2px 2px 2px 0; }
+.tg-wait { max-width: 42em; }
 
 @media (max-width: 1000px) {
   .tm-two, .tg-ex { grid-template-columns: minmax(0, 1fr); }
@@ -643,6 +673,8 @@ details code, .steps code, .prose code { border-radius: 0; }
   .tg-table td { padding: 3px 0; background: none; white-space: normal !important; }
   .tg-table td::before { content: attr(data-label); display: block; font: 400 11px/1.6 var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--dim); }
   .tg-table td:first-child::before { display: none; }
+  .tg-table.refusals td:first-child, .tg-table.files td:first-child { width: auto; }
+  .tg-table.refusals td code { display: inline; margin: 0; }
   .tg-table.colors tr { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: baseline; }
   .tg-table.colors td:nth-child(3) { grid-column: 1 / -1; }
   .tg-table.colors td::before { display: none; }
