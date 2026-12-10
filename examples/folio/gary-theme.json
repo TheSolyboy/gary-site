@@ -1,0 +1,28 @@
+{
+  "gary_theme": 2,
+  "name": "Folio",
+  "author": "Gary",
+  "version": "1.0",
+  "description": "Warm paper, a calm serif voice, one column and a quiet sidebar. A full layout theme.",
+  "colors": {
+    "bg": "#faf9f5",
+    "accent": "#c96442",
+    "accent2": "#a9502f",
+    "text": "#1f1e1d",
+    "muted": "#6f6d66",
+    "dim": "#9a978e",
+    "ok": "#3d7a4f",
+    "wait": "#6b5cc4",
+    "err": "#b8432f",
+    "link": "#2f62c4",
+    "panel": "#ffffff",
+    "glow": "#e7c3ae"
+  },
+  "fonts": { "sans": "system", "mono": "system", "display": "sans" },
+  "glass": { "opacity": 1, "blur": 0 },
+  "radius": { "control": 8, "card": 14 },
+  "pixels": { "glow": 0 },
+  "layout": { "messages": "bubbles", "density": "roomy" },
+  "buttons": { "style": "solid", "shape": "round" },
+  "css": "theme.css"
+}

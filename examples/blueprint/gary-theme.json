@@ -1,0 +1,30 @@
+{
+  "gary_theme": 2,
+  "name": "Blueprint",
+  "author": "Gary",
+  "version": "1.0",
+  "description": "Cobalt drafting paper, white line, a red pencil. Square, monospace and compact.",
+  "colors": {
+    "bg": "#0c2a5b",
+    "accent": "#ff6b6b",
+    "accent2": "#ffb0a8",
+    "text": "#eef5ff",
+    "muted": "#a9bfe3",
+    "dim": "#7590bf",
+    "ok": "#7ef0b0",
+    "wait": "#c9b2ff",
+    "err": "#ffb36b",
+    "link": "#9fe6ff",
+    "panel": "#0f3672",
+    "glow": "#3f6fb8"
+  },
+  "fonts": { "sans": "mono", "mono": "system", "display": "mono" },
+  "glass": { "opacity": 0.55, "blur": 0 },
+  "radius": { "control": 0, "card": 0 },
+  "pixels": { "glow": 0 },
+  "background": { "image": "sheet.webp", "fit": "cover", "dim": 0.15, "blur": 0 },
+  "layout": { "messages": "plain", "density": "compact" },
+  "buttons": { "style": "outline", "shape": "square" },
+  "css": "theme.css",
+  "assets": ["sheet.webp"]
+}
