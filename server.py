@@ -5,8 +5,9 @@ Static files from ./static, plus:
     POST /api/beta   {"email": "...", "note": "...", "website": ""}   (website is a honeypot)
 
 and the theme marketplace (see README.md): GET/POST /api/themes, POST /api/themes/installed and
-GET/POST /api/admin/themes. A theme is one gary-theme.json in a public GitHub repo; this server
-only keeps where it is, the commit it checked and the checked theme.
+GET/POST /api/admin/themes. A theme is a small package in a public GitHub repo (gary-theme.json,
+and the stylesheet and pictures it lists); this server checks all of it at the commit it read and
+only keeps where it is, that commit and the checked theme. The files are never stored here.
 
 Sign-ups and themes go to ./data/beta.db (SQLite). Solynex HQ reads that file for its Gary page.
 Nothing else is stored: no cookies, no analytics, no IP addresses on disk (only an in-memory
@@ -45,6 +46,11 @@ OWNER = re.compile(r"^[A-Za-z0-9-]{1,39}$")
 REPO = re.compile(r"^[A-Za-z0-9._-]{1,100}$")
 FOLDER = re.compile(r"^[A-Za-z0-9._-]{1,60}$")
 SHA = re.compile(r"^[0-9a-f]{40}$")
+FILE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,63}$")  # a file of a package (the schema checks the same)
+# all the files of one package together, and how many packages are read at once (each can hold
+# 8 MB in memory while it is checked)
+PACKAGE_SECONDS = 40
+PACKAGE_SLOTS = threading.BoundedSemaphore(4)
 
 _lock = threading.Lock()
 _hits: dict[str, list[float]] = {}
@@ -157,31 +163,99 @@ def theme_id(owner: str, repo: str, folder: str) -> str:
     return "/".join(p for p in (owner, repo, folder) if p).lower()
 
 
-def github_get(base: str, path: str, limit: int, headers: dict) -> tuple[int, bytes]:
-    """One GET, no redirects, 6 s, at most `limit` bytes of the body. Only to the configured host."""
+def github_get(base: str, path: str, limit: int, headers: dict, deadline: float | None = None) -> tuple[int, bytes]:
+    """One GET, no redirects, 6 s a read, at most `limit` bytes of the body (and the `deadline`,
+    a time.monotonic() value, when there is one). Only to the configured host."""
     u = urlparse(base)
     conn_class = http.client.HTTPSConnection if u.scheme == "https" else http.client.HTTPConnection
+    slow = ThemeError("GitHub is too slow. Try again in a minute.", 502)
     conn = conn_class(u.hostname, u.port, timeout=6)
     try:
         conn.request("GET", u.path.rstrip("/") + path, headers={"User-Agent": "gary-site", **headers})
         r = conn.getresponse()
-        return r.status, r.read(limit)
+        parts, got = [], 0
+        while got < limit:
+            if deadline is not None and time.monotonic() > deadline:
+                raise slow
+            piece = r.read(min(65536, limit - got))
+            if not piece:
+                break
+            parts.append(piece)
+            got += len(piece)
+        return r.status, b"".join(parts)
     except (OSError, http.client.HTTPException):
         raise ThemeError("GitHub did not answer. Try again in a minute.", 502) from None
     finally:
         conn.close()
 
 
+def moved() -> ThemeError:
+    return ThemeError("GitHub sent us somewhere else, and we do not follow that. If the repository moved, paste its new link.")
+
+
+def problems(errors: list) -> ThemeError:
+    n = len(errors)
+    return ThemeError(
+        f"The theme has {n} problem{'' if n == 1 else 's'}. Fix {'it' if n == 1 else 'them'} and paste the link again.",
+        errors=errors,
+    )
+
+
+def fetch_files(owner: str, repo: str, sha: str, folder: str, theme: dict, data: dict) -> None:
+    """Read the stylesheet and the pictures a valid theme lists, from the same folder at the same
+    commit, and check them with the validator (`validate_package`). Nothing is kept: the files
+    live in memory while they are checked. Raises ThemeError with a line for each problem."""
+    names = theme_schema.package_files(theme)
+    if not names:
+        return
+    errors: list[str] = []
+    files: dict[str, bytes] = {}
+    deadline = time.monotonic() + PACKAGE_SECONDS
+    total = 0
+    with PACKAGE_SLOTS:
+        for name in names:
+            if not FILE.match(name):  # the validator has checked this; it is the last thing before a URL
+                raise ThemeError("The theme lists a file name that cannot be fetched.")
+            is_css = name == theme["css"]
+            cap = theme_schema.CSS_MAX_BYTES if is_css else theme_schema.ASSET_MAX_BYTES
+            where = "/".join(p for p in (owner, repo, sha, folder, name) if p)
+            status, body = github_get(GITHUB_RAW, "/" + where, cap + 1, {}, deadline)
+            if status in (301, 302, 307, 308):
+                raise moved()
+            if status == 404:
+                errors.append(f"{name}: the theme lists it, but the repository has no such file")
+            elif status != 200:
+                raise ThemeError("GitHub did not answer as expected. Try again in a minute.", 502)
+            elif len(body) > cap:
+                errors.append(f"{name}: larger than {cap // 1024} KB" if is_css else f"{name}: larger than {cap // (1024 * 1024)} MB")
+            else:
+                files[name] = body
+                if not is_css:
+                    total += len(body)
+                if total > theme_schema.ASSETS_MAX_TOTAL:
+                    break  # enough: the check below says so, and nothing more is read
+    # one check for what was read, the same code the Gary daemon runs when it installs. A file that
+    # was missing or too big is already in `errors`, and the ones after a break were never asked for.
+    _, found = theme_schema.validate_package(data, files)
+    told = {e.split(":")[0] for e in errors}
+    for e in found:
+        if e.endswith(": the file is not there") and (e.split(":")[0] in told or total > theme_schema.ASSETS_MAX_TOTAL):
+            continue
+        errors.append(e)
+    if errors:
+        raise problems(errors)
+
+
 def fetch_theme(owner: str, repo: str, folder: str) -> tuple[str, dict]:
-    """The commit at the head of the default branch and the validated theme in it."""
+    """The commit at the head of the default branch and the validated theme in it, with the
+    stylesheet and pictures it lists checked too."""
     headers = {"Accept": "application/vnd.github.sha"}
     token = os.environ.get("GITHUB_TOKEN")
     if token:
         headers["Authorization"] = "Bearer " + token
-    moved = ThemeError("GitHub sent us somewhere else, and we do not follow that. If the repository moved, paste its new link.")
     status, body = github_get(GITHUB_API, f"/repos/{owner}/{repo}/commits/HEAD", 100, headers)
     if status in (301, 302, 307, 308):
-        raise moved
+        raise moved()
     if status in (404, 422):
         raise ThemeError("GitHub has no public repository with that name.")
     if status == 409:
@@ -193,7 +267,7 @@ def fetch_theme(owner: str, repo: str, folder: str) -> tuple[str, dict]:
     where = "/".join(p for p in (owner, repo, sha, folder, theme_schema.FILE_NAME) if p)
     status, body = github_get(GITHUB_RAW, "/" + where, theme_schema.MAX_BYTES + 1, {})
     if status in (301, 302, 307, 308):
-        raise moved
+        raise moved()
     if status == 404:
         place = f"the folder {folder}" if folder else "the top of the repository"
         raise ThemeError(f"There is no {theme_schema.FILE_NAME} in {place}.")
@@ -205,13 +279,10 @@ def fetch_theme(owner: str, repo: str, folder: str) -> tuple[str, dict]:
         data = json.loads(body)
     except (ValueError, RecursionError):  # UnicodeDecodeError is a ValueError
         raise ThemeError(f"{theme_schema.FILE_NAME} is not valid JSON.") from None
-    theme, errors = theme_schema.validate(data)
+    theme, errors = theme_schema.validate(data)  # a bad file costs no other request
     if theme is None:
-        n = len(errors)
-        raise ThemeError(
-            f"The theme has {n} problem{'' if n == 1 else 's'}. Fix {'it' if n == 1 else 'them'} and paste the link again.",
-            errors=errors,
-        )
+        raise problems(errors)
+    fetch_files(owner, repo, sha, folder, theme, data)
     return sha, theme
 
 
@@ -221,8 +292,11 @@ THEME_COLUMNS = "id, repo, path, sha, name, author, description, version, theme,
 def theme_row(row, admin: bool = False) -> dict:
     id_, repo, path, sha, name, author, description, version, theme, installs, hidden, created, updated = row
     url = f"https://github.com/{repo}" + (f"/tree/{sha}/{path}" if path else "")
+    # where the theme's pictures are, at the commit that was checked (the browser loads them from
+    # there; this site never holds them). Always ends with a slash.
+    files_url = f"{GITHUB_RAW.rstrip('/')}/{repo}/{sha}/" + (path + "/" if path else "")
     out = {
-        "id": id_, "repo": repo, "path": path, "sha": sha, "url": url, "name": name,
+        "id": id_, "repo": repo, "path": path, "sha": sha, "url": url, "files_url": files_url, "name": name,
         "author": author, "description": description, "version": version,
         "theme": json.loads(theme), "installs": installs, "created_at": created, "updated_at": updated,
     }

@@ -2,7 +2,7 @@
 
 Run: python -m pytest tests/test_themes.py
 
-Ports: the site on 3079 and the fake GitHub on 3089 (override with GARY_TEST_SITE_PORT and
+Ports: the site on 3179 and the fake GitHub on 3189 (override with GARY_TEST_SITE_PORT and
 GARY_TEST_GITHUB_PORT). Nothing here talks to the real GitHub.
 """
 
@@ -22,8 +22,8 @@ import server  # noqa: E402
 import theme_schema  # noqa: E402
 from fakegithub import FakeGitHub  # noqa: E402
 
-SITE_PORT = int(os.environ.get("GARY_TEST_SITE_PORT", "3079"))
-GITHUB_PORT = int(os.environ.get("GARY_TEST_GITHUB_PORT", "3089"))
+SITE_PORT = int(os.environ.get("GARY_TEST_SITE_PORT", "3179"))
+GITHUB_PORT = int(os.environ.get("GARY_TEST_GITHUB_PORT", "3189"))
 TOKEN = "test-admin-token-not-a-secret"
 
 
@@ -123,8 +123,10 @@ def test_submit_all_link_forms(fake):
     assert t["name"] == "Teal Night" and t["author"] == "sol" and t["version"] == "1.0"
     assert t["theme"]["colors"]["bg"] == "#07110f" and t["theme"]["scheme"] == "dark"
     assert t["installs"] == 0 and t["created_at"] == t["updated_at"]
-    assert set(t) == {"id", "repo", "path", "sha", "url", "name", "author", "description", "version",
-                      "theme", "installs", "created_at", "updated_at"}
+    assert set(t) == {"id", "repo", "path", "sha", "url", "files_url", "name", "author", "description",
+                      "version", "theme", "installs", "created_at", "updated_at"}
+    assert t["files_url"] == f"http://127.0.0.1:{GITHUB_PORT}/sol/teal-night/{t['sha']}/"
+    assert t["theme"]["gary_theme"] == 1 and "css" not in t["theme"] and "background" not in t["theme"]
     for form in (
         "https://github.com/sol/teal-night/tree/main",
         "https://github.com/sol/teal-night/blob/main/gary-theme.json",
@@ -253,7 +255,7 @@ def test_the_light_theme_and_defaults_are_filled_in(fake):
         "sol/repo/ok\\..\\x",
         "sol/repo/%00",
         "sol/repo/ü",
-        "http://127.0.0.1:3089/sol/repo",
+        "http://127.0.0.1:3189/sol/repo",
     ],
 )
 def test_bad_links_are_refused_before_any_fetch(fake, link):
@@ -633,21 +635,401 @@ def test_themes_page_is_served_and_the_guide_follows_the_schema():
     assert 'href="/themes/"' in call("GET", "/")[1].decode()
 
 
-def test_the_example_themes_are_valid_and_listed_by_the_seed_script(fake):
+def example_packages():
+    """Every folder of examples/ with a gary-theme.json: (name, {file name: bytes})."""
     import glob
-    paths = sorted(glob.glob(os.path.join(ROOT, "examples", "*", "gary-theme.json")))
-    assert len(paths) == 6
+    out = []
+    for path in sorted(glob.glob(os.path.join(ROOT, "examples", "*", "gary-theme.json"))):
+        folder = os.path.dirname(path)
+        files = {f: open(os.path.join(folder, f), "rb").read() for f in os.listdir(folder) if os.path.isfile(os.path.join(folder, f))}
+        out.append((os.path.basename(folder), files))
+    return out
+
+
+def test_the_example_packages_are_valid_and_listed_by_the_seed_script(fake):
+    packages = example_packages()
+    assert len(packages) >= 6
     schemes = set()
-    for path in paths:
-        theme, errors = theme_schema.validate(json.load(open(path)))
-        assert theme is not None, (path, errors)
+    for name, files in packages:
+        theme, errors = theme_schema.validate_package(json.loads(files["gary-theme.json"]), files)
+        assert theme is not None, (name, errors)
         schemes.add(theme["scheme"])
+        # every file in the folder is one the theme lists (nothing stray goes to GitHub with it)
+        assert set(files) == {"gary-theme.json", *theme_schema.package_files(theme)}, name
     assert schemes == {"light", "dark"}
     sys.path.insert(0, os.path.join(ROOT, "examples"))
     import seed
-    for p in paths:
-        fake.add("gary/" + os.path.basename(os.path.dirname(p)), None, raw=open(p, "rb").read())
-    for i, p in enumerate(paths):
-        status, body = seed.submit(f"http://127.0.0.1:{SITE_PORT}", "gary/" + os.path.basename(os.path.dirname(p)), f"10.99.0.{i}")
-        assert status == 201, body
-    assert listing()["total"] == 6
+    from fakegithub import load_examples
+    # the real links of the seed script, answered by the examples folder itself
+    server.GITHUB_API = server.GITHUB_RAW = f"http://127.0.0.1:{GITHUB_PORT}"
+    load_examples(fake, __import__("pathlib").Path(ROOT) / "examples")
+    links = seed.default_links()
+    assert len(links) == len(packages)
+    for i, link in enumerate(links):
+        status, body = seed.submit(f"http://127.0.0.1:{SITE_PORT}", link, f"10.99.0.{i}")
+        assert status == 201, (link, body)
+    assert listing("?limit=100")["total"] == len(packages)
+    # the packages that carry files say so in their theme
+    with_files = [t for t in listing("?limit=100")["themes"] if t["theme"].get("css") or t["theme"].get("assets")]
+    assert len(with_files) == sum(1 for _, f in packages if len(f) > 1)
+
+
+# ---------------------------------------------------------------- packages: a stylesheet and pictures
+
+import struct  # noqa: E402
+import zlib  # noqa: E402
+
+
+def png(width=4, height=4, colour=(200, 90, 30)):
+    """A real PNG of one colour (or, for a forged size, a header that says so with a small body)."""
+    def chunk(kind, body):
+        return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body))
+
+    rows = b"".join(b"\x00" + bytes(colour) * min(width, 64) for _ in range(min(height, 64)))
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)) \
+        + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b"")
+
+
+def jpeg(width=8, height=8):
+    sof = b"\xff\xc0" + struct.pack(">HBHHB", 11, 8, height, width, 1) + b"\x01\x11\x00"
+    return b"\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00" + sof + b"\xff\xda\x00\x02\xff\xd9"
+
+
+def webp(width=8, height=8, animated=False, extended=False):
+    if animated or extended:
+        body = b"VP8X" + struct.pack("<I", 10) + bytes([0x02 if animated else 0, 0, 0, 0]) + (width - 1).to_bytes(3, "little") + (height - 1).to_bytes(3, "little")
+    else:
+        bits = (width - 1) | ((height - 1) << 14)
+        body = b"VP8L" + struct.pack("<I", 5) + b"\x2f" + bits.to_bytes(4, "little")
+    return b"RIFF" + struct.pack("<I", len(body) + 4) + b"WEBP" + body
+
+
+CSS = b"""@layer theme { .composer { border-radius: 24px; background: url("bg.png") center / cover; } }
+@media (max-width: 600px) { .sidebar { display: none; } }
+"""
+
+
+def package(name="Dusk", **over):
+    over.setdefault("gary_theme", 2)
+    return make_theme(name, css="theme.css", assets=["bg.png", "mark.jpg", "hero.webp"],
+                      background={"image": "hero.webp", "fit": "cover", "dim": 0.3, "blur": 4},
+                      layout={"messages": "plain", "density": "roomy"}, buttons={"style": "outline", "shape": "pill"}, **over)
+
+
+GOOD_FILES = {"theme.css": CSS, "bg.png": png(), "mark.jpg": jpeg(), "hero.webp": webp()}
+
+
+def add_package(fake, repo="sol/dusk", theme=None, files=None, **kw):
+    return fake.add(repo, theme or package(), files=GOOD_FILES if files is None else files, **kw)
+
+
+def test_a_package_is_checked_and_listed_without_its_files(fake):
+    sha = add_package(fake)
+    status, body, _ = submit("sol/dusk")
+    assert status == 201, body
+    t = body["theme"]
+    assert t["theme"]["gary_theme"] == 2 and t["theme"]["css"] == "theme.css"
+    assert t["theme"]["assets"] == ["bg.png", "mark.jpg", "hero.webp"]
+    assert t["theme"]["background"] == {"image": "hero.webp", "fit": "cover", "dim": 0.3, "blur": 4.0}
+    assert t["theme"]["layout"] == {"messages": "plain", "density": "roomy"}
+    assert t["theme"]["buttons"] == {"style": "outline", "shape": "pill"}
+    assert t["files_url"] == f"http://127.0.0.1:{GITHUB_PORT}/sol/dusk/{sha}/"
+    # the commit, the JSON, then the stylesheet and each picture, all at that commit, nothing else
+    assert fake.requests() == [
+        "/repos/sol/dusk/commits/HEAD",
+        f"/sol/dusk/{sha}/gary-theme.json",
+        f"/sol/dusk/{sha}/theme.css",
+        f"/sol/dusk/{sha}/bg.png",
+        f"/sol/dusk/{sha}/mark.jpg",
+        f"/sol/dusk/{sha}/hero.webp",
+    ]
+    assert all("Authorization" not in h for _, h in fake.log)
+    # one row per theme: the database holds the checked theme and no file
+    con = server.db()
+    try:
+        columns = [r[1] for r in con.execute("PRAGMA table_info(themes)")]
+        assert "BLOB" not in {r[2] for r in con.execute("PRAGMA table_info(themes)")}
+        stored = con.execute("SELECT theme FROM themes").fetchone()[0]
+    finally:
+        con.close()
+    assert "89504e47" not in stored.lower() and len(stored) < 4096 and "files" not in columns
+    assert listing()["themes"][0]["theme"]["css"] == "theme.css"
+
+
+def test_a_package_in_a_folder_is_read_from_that_folder(fake):
+    sha = fake.add("sol/pack", package(), folder="themes/dusk", files=GOOD_FILES)
+    status, body, _ = submit("https://github.com/sol/pack/tree/main/themes/dusk")
+    assert status == 201, body
+    assert f"/sol/pack/{sha}/themes/dusk/theme.css" in fake.requests()
+    assert body["theme"]["files_url"] == f"http://127.0.0.1:{GITHUB_PORT}/sol/pack/{sha}/themes/dusk/"
+
+
+def test_a_theme_without_files_asks_for_nothing_more(fake):
+    fake.add("sol/plain", make_theme(gary_theme=2, background={"fit": "tile"}))
+    status, body, _ = submit("sol/plain")
+    assert status == 201 and len(fake.log) == 2
+    assert body["theme"]["theme"]["css"] == "" and body["theme"]["theme"]["assets"] == []
+    assert body["theme"]["theme"]["background"]["fit"] == "tile"
+
+
+def test_a_round_one_theme_stays_a_round_one_theme(fake):
+    fake.add("sol/old", make_theme())
+    theme = submit("sol/old")[1]["theme"]["theme"]
+    assert theme["gary_theme"] == 1 and not {"background", "layout", "buttons", "css", "assets"} & set(theme)
+    fake.add("sol/old2", make_theme(css="theme.css"))  # a stylesheet needs schema 2
+    status, body, _ = submit("sol/old2", ip="2")
+    assert status == 400 and any("css: needs gary_theme 2" in e for e in body["errors"])
+
+
+def test_a_bad_json_costs_no_other_request(fake):
+    fake.add("sol/bad", package(colors={"bg": "#777777", "accent": "#7a7a7a", "text": "#808080"}), files=GOOD_FILES)
+    status, body, _ = submit("sol/bad")
+    assert status == 400 and any("contrast" in e for e in body["errors"])
+    assert len(fake.log) == 2
+
+
+def test_a_file_the_theme_lists_but_the_repo_lacks(fake):
+    add_package(fake, files={"theme.css": CSS, "hero.webp": webp()})
+    status, body, _ = submit("sol/dusk")
+    assert status == 400 and "2 problems" in body["error"]
+    assert body["errors"] == [
+        "bg.png: the theme lists it, but the repository has no such file",
+        "mark.jpg: the theme lists it, but the repository has no such file",
+    ]
+    assert listing()["total"] == 0
+
+
+@pytest.mark.parametrize(
+    "name, data, where",
+    [
+        ("bg.png", jpeg(), "the file is a JPEG picture, which its name does not say"),
+        ("bg.png", b"<svg xmlns='http://www.w3.org/2000/svg'><script>alert(1)</script></svg>", "not a PNG, JPEG or WebP"),
+        ("bg.png", b"", "not a PNG, JPEG or WebP"),
+        ("bg.png", b"GIF89a" + b"\0" * 20, "not a PNG, JPEG or WebP"),
+        ("hero.webp", b"just text", "not a PNG, JPEG or WebP"),
+        ("hero.webp", webp(animated=True), "cannot be read (or it is an animation)"),
+        ("bg.png", png(9000, 10), "too big"),
+        ("bg.png", png(6500, 6500), "too big"),
+        ("mark.jpg", jpeg(100, 9000), "too big"),
+        ("hero.webp", webp(20000, 8, extended=True), "too big"),
+        ("bg.png", png()[:20], "cannot be read"),
+    ],
+)
+def test_a_picture_that_is_not_what_its_name_says(fake, name, data, where):
+    add_package(fake, files={**GOOD_FILES, name: data})
+    status, body, _ = submit("sol/dusk")
+    assert status == 400, body
+    assert any(e.startswith(name + ":") and where in e for e in body["errors"]), body["errors"]
+    assert listing()["total"] == 0
+
+
+def test_pictures_just_inside_the_caps_are_fine(fake):
+    one = png(8192, 4394)  # 8192 x 4394 is under 36 million pixels
+    big = one + b"\0" * (theme_schema.ASSET_MAX_BYTES - len(one))  # trailing bytes after the PNG end are harmless
+    assert len(big) == theme_schema.ASSET_MAX_BYTES
+    add_package(fake, files={**GOOD_FILES, "bg.png": big})
+    status, body, _ = submit("sol/dusk")
+    assert status == 201, body
+
+
+def test_a_picture_over_two_megabytes_is_refused_after_two_and_a_bit(fake):
+    one = png()
+    add_package(fake, files={**GOOD_FILES, "bg.png": one + b"\0" * (theme_schema.ASSET_MAX_BYTES - len(one) + 1)})
+    status, body, _ = submit("sol/dusk")
+    assert status == 400 and "bg.png: larger than 2 MB" in body["errors"]
+
+
+def test_a_stylesheet_over_its_cap(fake):
+    add_package(fake, files={**GOOD_FILES, "theme.css": b"/* " + b"x" * theme_schema.CSS_MAX_BYTES + b" */"})
+    status, body, _ = submit("sol/dusk")
+    assert status == 400 and "theme.css: larger than 256 KB" in body["errors"]
+    exact = CSS + b" " * (theme_schema.CSS_MAX_BYTES - len(CSS))
+    add_package(fake, files={**GOOD_FILES, "theme.css": exact})
+    assert submit("sol/dusk", ip="again")[0] == 201
+
+
+def test_pictures_over_eight_megabytes_together(fake):
+    one = png()
+    pad = one + b"\0" * (1900 * 1024 - len(one))
+    names = [f"p{i}.png" for i in range(5)]  # 5 x 1.9 MB = 9.5 MB
+    theme = make_theme(gary_theme=2, assets=names)
+    fake.add("sol/heavy", theme, files={n: pad for n in names})
+    status, body, _ = submit("sol/heavy")
+    assert status == 400 and any(e.startswith("assets:") and "at most 8 MB" in e for e in body["errors"]), body
+    assert not any("not there" in e for e in body["errors"])
+    asked = [p for p in fake.requests() if p.endswith(".png")]
+    assert len(asked) == 5  # 4 x 1.9 MB fit, the fifth crosses 8 MB
+    # one more than that is not even asked for
+    fake.repos.clear()
+    fake.log.clear()
+    names = [f"p{i}.png" for i in range(8)]
+    big = one + b"\0" * (2 * 1024 * 1024 - len(one))
+    fake.add("sol/heavy", make_theme(gary_theme=2, assets=names), files={n: big for n in names})
+    status, body, _ = submit("sol/heavy", ip="two")
+    assert status == 400 and any("at most 8 MB" in e for e in body["errors"])
+    assert len([p for p in fake.requests() if p.endswith(".png")]) == 5  # 4 x 2 MB fit, the 5th crosses, the rest are not asked
+
+
+def test_twenty_pictures_are_fine_and_twenty_one_are_refused_before_any_fetch(fake):
+    names = [f"p{i}.png" for i in range(20)]
+    fake.add("sol/twenty", make_theme(gary_theme=2, assets=names), files={n: png() for n in names})
+    assert submit("sol/twenty")[0] == 201
+    names.append("p20.png")
+    fake.log.clear()
+    fake.add("sol/twenty1", make_theme(gary_theme=2, assets=names), files={n: png() for n in names})
+    status, body, _ = submit("sol/twenty1", ip="b")
+    assert status == 400 and any("at most 20 files" in e for e in body["errors"])
+    assert len(fake.log) == 2
+
+
+@pytest.mark.parametrize(
+    "css, where",
+    [
+        ('@import url("https://evil.example/x.css");', "@import loads another stylesheet"),
+        ('@import "x.css";', "@import loads another stylesheet"),
+        ("@font-face { font-family: x; src: local(Arial); }", "@font-face downloads fonts"),
+        ('.a { background: url(https://evil.example/leak?x=1) }', "is not a picture listed in assets"),
+        ('.a { background: url("//evil.example/a.png") }', "is not a picture listed in assets"),
+        ('.a { background: url("../bg.png") }', "is not a picture listed in assets"),
+        ('.a { background: url("other.png") }', "is not a picture listed in assets"),
+        ('.a { background: u\\72l("https://evil.example/") }', "is not a picture listed in assets"),
+        ('.a { background: URL(https://evil.example/) }', "is not a picture listed in assets"),
+        ('.a { background: image-set("bg.png" 1x) }', "image-set() can load a picture"),
+        ('.a { background: -webkit-image-set(url(bg.png) 1x) }', "image-set() can load a picture"),
+        ('.a { content: src("x") }', "src() can load a picture"),
+        ('.a { background: element(#x) }', "element() can load a picture"),
+        (".a { width: expression(alert(1)) }", "expression() can load a picture or run code"),
+        (".a { behavior: url(x.htc) }", "behavior is an old script hook"),
+        (".a { -moz-binding: url(x.xml#y) }", "-moz-binding is an old script hook"),
+        (".a { background: url(data:image/svg+xml;base64,PHN2Zz4=) }", "may only be a PNG, JPEG or WebP picture"),
+        (".a { background: url(data:text/html;base64,PHNjcmlwdD4=) }", "may only be a PNG, JPEG or WebP picture"),
+        (".a { background: url(data:image/png;base64,AAAA) }", "is not the picture it says it is"),
+        (".a { background: url(data:image/png;base64," + "A" * 12000 + ") }", "larger than 8 KB"),
+        (".a { color: red; } </style><script>alert(1)</script>", "HTML tags have no place in a stylesheet"),
+        (".a { color: red", "{ is never closed"),
+        (".a { color: red }}", "} closes something that is not open"),
+        ('.a { content: "abc }', "a string is not closed"),
+        ("/* unfinished", "a comment is not closed"),
+        (".a { background: url(bg.png", "a url() is not closed"),
+        (".a { content: attr(title url) }", "attr() may not take a url"),
+    ],
+)
+def test_a_stylesheet_that_loads_from_elsewhere_is_refused(fake, css, where):
+    add_package(fake, files={**GOOD_FILES, "theme.css": css.encode()})
+    status, body, _ = submit("sol/dusk")
+    assert status == 400, body
+    assert any(e.startswith("theme.css: line 1: ") and where in e for e in body["errors"]), body["errors"]
+    assert listing()["total"] == 0
+
+
+def test_the_lines_of_the_problems_are_told_and_the_list_stops_at_eight(fake):
+    css = "\n".join(f'.a{i} {{ background: url("https://evil.example/{i}") }}' for i in range(12)).encode()
+    add_package(fake, files={**GOOD_FILES, "theme.css": css})
+    status, body, _ = submit("sol/dusk")
+    lines = [e for e in body["errors"] if e.startswith("theme.css: ")]
+    assert [e.split(":")[1] for e in lines[:3]] == [" line 1", " line 2", " line 3"]
+    assert len(lines) == 8 + 1 and "and 4 more problems" in lines[-1]
+
+
+def test_a_stylesheet_that_is_not_utf8_text(fake):
+    add_package(fake, files={**GOOD_FILES, "theme.css": b"\xff\xfe.a { color: red }"})
+    status, body, _ = submit("sol/dusk")
+    assert status == 400 and "theme.css: not text (UTF-8)" in body["errors"]
+
+
+def test_a_stylesheet_may_use_the_themes_own_pictures_and_a_small_data_picture(fake):
+    import base64
+    small = base64.b64encode(png()).decode()
+    css = f'.a {{ background: url(bg.png) }} .b {{ background: url("mark.jpg") }} .c {{ background: url(data:image/png;base64,{small}) }}'
+    add_package(fake, files={**GOOD_FILES, "theme.css": css.encode()})
+    assert submit("sol/dusk")[0] == 201
+
+
+@pytest.mark.parametrize(
+    "field, value",
+    [
+        ("css", "../theme.css"),
+        ("css", "a/theme.css"),
+        ("css", "Theme.css"),
+        ("css", "theme.css/"),
+        ("css", ".theme.css"),
+        ("css", "theme.txt"),
+        ("css", "gary-theme.json"),
+        ("css", "http://evil.example/x.css"),
+        ("css", "%2e%2e/x.css"),
+        ("css", "x" * 70 + ".css"),
+        ("assets", ["../bg.png"]),
+        ("assets", ["a/bg.png"]),
+        ("assets", ["BG.PNG"]),
+        ("assets", ["bg.svg"]),
+        ("assets", ["bg.gif"]),
+        ("assets", ["bg.png", "bg.png"]),
+        ("assets", ["https://evil.example/bg.png"]),
+        ("assets", ["bg.png\n"]),
+        ("assets", "bg.png"),
+        ("assets", [5]),
+    ],
+)
+def test_a_name_that_is_not_a_plain_file_name_is_refused_before_any_fetch(fake, field, value):
+    theme = make_theme(gary_theme=2, **{field: value})
+    fake.add("sol/names", theme, files=GOOD_FILES)
+    status, body, _ = submit("sol/names")
+    assert status == 400 and body["errors"], body
+    assert len(fake.log) == 2, fake.requests()
+
+
+def test_a_redirect_on_a_file_is_not_followed(fake):
+    add_package(fake)
+    fake.repos["sol/dusk"]["file_status"] = {"bg.png": 302}
+    status, body, _ = submit("sol/dusk")
+    assert status == 400 and "somewhere else" in body["error"]
+    assert not any("elsewhere" in p for p in fake.requests())
+    assert listing()["total"] == 0
+
+
+def test_github_trouble_on_a_file_is_a_502_and_nothing_is_kept(fake):
+    add_package(fake)
+    for code in (500, 503, 403):
+        fake.repos["sol/dusk"]["file_status"] = {"mark.jpg": code}
+        status, body, _ = submit("sol/dusk", ip=str(code))
+        assert status == 502 and body["errors"] == [], (code, body)
+    assert listing()["total"] == 0
+
+
+def test_a_slow_file_runs_into_the_time_limit(fake, monkeypatch):
+    monkeypatch.setattr(server, "PACKAGE_SECONDS", 0.6)
+    add_package(fake, files={**GOOD_FILES, "bg.png": png() + b"\0" * 200_000})
+    fake.repos["sol/dusk"]["drip"] = {"bg.png": 0.05}  # 200 kB in 1 kB pieces would take 10 s
+    status, body, _ = submit("sol/dusk")
+    assert status == 502 and "too slow" in body["error"]
+    assert listing()["total"] == 0
+
+
+def test_a_new_commit_with_a_new_picture_replaces_the_theme(fake):
+    first = add_package(fake)
+    _, body, _ = submit("sol/dusk")
+    second = add_package(fake, theme=package("Dusk 2", version="1.1"), files={**GOOD_FILES, "bg.png": png(colour=(1, 2, 3))})
+    assert first != second
+    status, body, _ = submit("sol/dusk", ip="again")
+    assert status == 200 and body["updated"] is True
+    assert body["theme"]["sha"] == second and body["theme"]["files_url"].endswith(f"/sol/dusk/{second}/")
+    # a new commit that breaks a file is refused, and the theme already listed stays as it was
+    add_package(fake, files={**GOOD_FILES, "theme.css": b'@import "x.css";'})
+    assert submit("sol/dusk", ip="third")[0] == 400
+    assert listing()["themes"][0]["sha"] == second
+
+
+def test_the_stylesheet_and_pictures_are_not_stored_or_served_by_the_site(fake):
+    add_package(fake)
+    submit("sol/dusk")
+    for path in ("/api/themes/files", "/api/themes/sol/dusk/theme.css", "/themes/theme.css", "/sol/dusk/bg.png"):
+        assert call("GET", path)[0] == 404, path
+
+
+def test_the_slots_for_reading_packages_are_given_back(fake):
+    add_package(fake)
+    fake.repos["sol/dusk"]["file_status"] = {"hero.webp": 500}
+    for i in range(6):  # more failures than there are slots
+        assert submit("sol/dusk", ip=f"slot{i}")[0] == 502
+    fake.repos["sol/dusk"]["file_status"] = {}
+    assert submit("sol/dusk", ip="slot-ok")[0] == 201

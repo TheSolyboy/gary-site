@@ -36,4 +36,4 @@ Env: `GARY_SITE_THEMES_REVIEW=1` (new themes start hidden until an admin shows t
 
 GitHub is asked for exactly two things, built only from the checked owner, repo and folder: `GET {API}/repos/{owner}/{repo}/commits/HEAD` (`Accept: application/vnd.github.sha`) and `GET {RAW}/{owner}/{repo}/{sha}/{folder/}gary-theme.json`. No redirects, 6 s timeout, at most 16 kB + 1 read, 200 only.
 
-Tests: `python -m pytest tests` (the site on port 3079 and a fake GitHub on 3089 in `tests/fakegithub.py`; `GARY_TEST_SITE_PORT` and `GARY_TEST_GITHUB_PORT` change them). `examples/<name>/gary-theme.json` are the first themes; `python3 examples/seed.py --site URL` submits their GitHub links (or any links you pass) to a running site.
+Tests: `python -m pytest tests` (the site on port 3179 and a fake GitHub on 3189 in `tests/fakegithub.py`; `GARY_TEST_SITE_PORT` and `GARY_TEST_GITHUB_PORT` change them). `examples/<name>/gary-theme.json` are the first themes; `python3 examples/seed.py --site URL` submits their GitHub links (or any links you pass) to a running site.
