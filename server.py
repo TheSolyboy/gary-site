@@ -27,10 +27,18 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-import theme_schema
-
 ROOT = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(ROOT, "static")
+
+try:
+    import theme_schema
+except ModuleNotFoundError:
+    # The image the site is deployed in holds server.py and static/ only, so build.py keeps a
+    # copy of the validator in static/ (it is public anyway: theme authors can run it).
+    import sys
+
+    sys.path.insert(0, STATIC)
+    import theme_schema
 ALIASES = {"/beta": "/ios-beta/index.html"}
 DB = os.environ.get("GARY_SITE_DB") or os.path.join(ROOT, "data", "beta.db")
 PORT = int(os.environ.get("GARY_SITE_PORT", "3077"))

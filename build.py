@@ -403,6 +403,8 @@ def guide_parts() -> dict:
 
 
 def main():
+    # the deployed image copies server.py and static/ only: the validator rides along in static/
+    (ROOT / "static" / "theme_schema.py").write_bytes((ROOT / "theme_schema.py").read_bytes())
     blob = b"".join((ROOT / "static" / f).read_bytes() for f in ASSETS)
     v = hashlib.sha1(blob).hexdigest()[:8]
     for src in sorted((ROOT / "pages").glob("**/*.html")):
