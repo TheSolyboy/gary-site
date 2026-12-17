@@ -266,7 +266,8 @@ def _check_limits():
               ok2(assets=[f"p{i}.png" for i in range(n)]), not ok2(assets=[f"p{i}.png" for i in range(n + 1)]),
               all(ok2(assets=[f"p.{e}"]) for e in ("png", "jpg", "jpeg", "webp")), not ok2(assets=["p.svg"]), not ok2(assets=["p.gif"]),
               ts.CSS_MAX_BYTES == 256 * 1024, ts.ASSET_MAX_BYTES == 2 * 1024 * 1024, ts.ASSETS_MAX_TOTAL == 8 * 1024 * 1024,
-              ts.IMAGE_MAX_SIDE == 8192, ts.IMAGE_MAX_PIXELS == 36_000_000, ts.DATA_URL_MAX_BYTES == 8 * 1024]
+              ts.IMAGE_MAX_SIDE == 8192, ts.IMAGE_MAX_PIXELS == 36_000_000, ts.DATA_URL_MAX_BYTES == 8 * 1024,
+              ts.PACKAGE_MAX_PIXELS == 36_000_000]
     if not all(checks):
         raise SystemExit("build.py: the limits quoted on /themes/ no longer match theme_schema.py")
 
@@ -359,8 +360,10 @@ def guide_parts() -> dict:
             ("The stylesheet", f"One file, name ending <code>.css</code>, UTF-8 text, at most {ts.CSS_MAX_BYTES // 1024} KB."),
             ("Pictures", f"At most {ts.ASSET_MAX_COUNT} files, PNG, JPEG or WebP (<code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.webp</code>). "
                          f"Each at most {ts.ASSET_MAX_BYTES // mb} MB, {ts.ASSETS_MAX_TOTAL // mb} MB all together."),
-            ("What a picture really is", "Decided by its first bytes, not its name: a JPEG called <code>.png</code> is refused. SVG is not allowed, and neither is an animated picture."),
-            ("How big it unpacks", f"At most {ts.IMAGE_MAX_SIDE} pixels on a side and {ts.IMAGE_MAX_PIXELS // 1_000_000} million pixels. A small file can unpack to a huge picture, and a huge picture can freeze a window."),
+            ("What a picture really is", "Decided by its first bytes, not its name: a JPEG called <code>.png</code> is refused. SVG is not allowed, and neither is an animated picture: "
+                                         "every chunk of a PNG or WebP is read, an animation chunk anywhere refuses it, and so do chunks that run past the end of the file."),
+            ("How big it unpacks", f"At most {ts.IMAGE_MAX_SIDE} pixels on a side and {ts.IMAGE_MAX_PIXELS // 1_000_000} million pixels. A small file can unpack to a huge picture, and a huge picture can freeze a window. "
+                                   f"All of a theme's pictures together, the stylesheet's own <code>data:</code> pictures included, at most {ts.PACKAGE_MAX_PIXELS // 1_000_000} million pixels in all."),
             ("File names", "Lower case <code>a-z</code>, <code>0-9</code>, <code>.</code>, <code>_</code> and <code>-</code>, at most 64 characters, no folders, nothing hidden. The files sit next to the theme file."),
         ],
         "files",
@@ -374,7 +377,7 @@ def guide_parts() -> dict:
         [
             (at, _e(CSS_WHY["at"])),
             ("<code>url()</code> of anything that is not one of your listed pictures",
-             f"A url is how a stylesheet could send out what is on screen, or pull in something else. A small picture written into the stylesheet (<code>data:</code>, PNG, JPEG or WebP, at most {ts.DATA_URL_MAX_BYTES // 1024} KB, and really that picture) is allowed."),
+             f"A url is how a stylesheet could send out what is on screen, or pull in something else. A small picture written into the stylesheet (<code>data:</code>, PNG, JPEG or WebP, at most {ts.DATA_URL_MAX_BYTES // 1024} KB, really that picture and not animated) is allowed."),
             (fns + ", and <code>attr()</code> with a url", _e(CSS_WHY["functions"])),
             (hooks, _e(CSS_WHY["hooks"])),
             ("HTML (<code>&lt;/</code>, <code>&lt;!</code>), control characters, a string, comment or <code>url(</code> that is not closed, brackets that do not match",

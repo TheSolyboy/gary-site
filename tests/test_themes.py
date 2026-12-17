@@ -702,6 +702,30 @@ def test_folio_and_blueprint_are_full_packages_that_a_card_can_show(fake):
 
 # ---------------------------------------------------------------- packages: a stylesheet and pictures
 
+
+@pytest.mark.parametrize("field", ["name", "author"])
+@pytest.mark.parametrize("value", ["Teal Ночь", "Αθήνα Night"])
+def test_a_name_or_author_in_two_alphabets_is_refused(fake, field, value):
+    fake.add("sol/mixed", make_theme(**{field: value}))
+    status, body, _ = submit("sol/mixed")
+    assert status == 400 and any(e.startswith(field + ":") and "one alphabet" in e for e in body["errors"]), body
+    assert listing()["total"] == 0
+
+
+@pytest.mark.parametrize("name", ["Москва", "Αθήνα", "서울의 밤", "रात", "हिन्दी", "Tokyo 東京", "Dusk ダスク"])
+def test_a_name_in_one_alphabet_or_latin_with_cjk_is_taken(fake, name):
+    fake.add("sol/one", make_theme(name=name))
+    status, body, _ = submit("sol/one")
+    assert status == 201, body
+    assert listing()["themes"][0]["name"] == name
+
+
+@pytest.mark.parametrize("name", ["ᏀᎪᎡᎽ", "ꓖꓮꓣꓬ", "Gẚry"])
+def test_gary_in_lookalike_letters_from_unicodes_list_is_refused(fake, name):
+    fake.add("sol/fake", make_theme(name=name))
+    status, body, _ = submit("sol/fake")
+    assert status == 400 and any(e.startswith("name:") and "Gary" in e for e in body["errors"]), body
+
 import struct  # noqa: E402
 import zlib  # noqa: E402
 
@@ -729,6 +753,30 @@ def webp(width=8, height=8, animated=False, extended=False):
         body = b"VP8L" + struct.pack("<I", 5) + b"\x2f" + bits.to_bytes(4, "little")
     return b"RIFF" + struct.pack("<I", len(body) + 4) + b"WEBP" + body
 
+
+
+def _png_chunk(kind, body):
+    return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body))
+
+
+def apng():
+    """A PNG with an animation control chunk (acTL) after its header: an animated PNG."""
+    one = png()
+    return one[:33] + _png_chunk(b"acTL", struct.pack(">II", 2, 0)) + one[33:]
+
+
+def png_chunk_past_end():
+    """A PNG whose data chunk says it is longer than the file."""
+    one = png()
+    return one[:33] + struct.pack(">I", 10_000) + one[37:]
+
+
+def webp_with_anim_chunk():
+    """A still-flagged VP8X WebP that carries an ANIM chunk all the same."""
+    vp8x = b"VP8X" + struct.pack("<I", 10) + bytes(4) + (7).to_bytes(3, "little") + (7).to_bytes(3, "little")
+    anim = b"ANIM" + struct.pack("<I", 6) + bytes(6)
+    body = vp8x + anim
+    return b"RIFF" + struct.pack("<I", len(body) + 4) + b"WEBP" + body
 
 CSS = b"""@layer theme { .composer { border-radius: 24px; background: url("bg.png") center / cover; } }
 @media (max-width: 600px) { .sidebar { display: none; } }
@@ -833,7 +881,10 @@ def test_a_file_the_theme_lists_but_the_repo_lacks(fake):
         ("bg.png", b"", "not a PNG, JPEG or WebP"),
         ("bg.png", b"GIF89a" + b"\0" * 20, "not a PNG, JPEG or WebP"),
         ("hero.webp", b"just text", "not a PNG, JPEG or WebP"),
-        ("hero.webp", webp(animated=True), "cannot be read (or it is an animation)"),
+        ("hero.webp", webp(animated=True), "an animated picture"),
+        ("hero.webp", webp_with_anim_chunk(), "an animated picture"),
+        ("bg.png", apng(), "an animated picture"),
+        ("bg.png", png_chunk_past_end(), "cannot be read"),
         ("bg.png", png(9000, 10), "too big"),
         ("bg.png", png(6500, 6500), "too big"),
         ("mark.jpg", jpeg(100, 9000), "too big"),
@@ -857,6 +908,29 @@ def test_pictures_just_inside_the_caps_are_fine(fake):
     status, body, _ = submit("sol/dusk")
     assert status == 201, body
 
+
+
+def test_a_packages_pictures_together_decode_to_at_most_36_million_pixels(fake):
+    # each picture is inside its own cap (6000 x 6000 is 36 million), two of them are not
+    names = ["a.png", "b.png"]
+    fake.add("sol/wide", make_theme(gary_theme=2, assets=names), files={n: png(6000, 6000) for n in names})
+    status, body, _ = submit("sol/wide")
+    assert status == 400, body
+    assert any(e.startswith("assets:") and "72.0 million pixels" in e for e in body["errors"]), body["errors"]
+    # one alone passes
+    fake.add("sol/one", make_theme(gary_theme=2, assets=["a.png"]), files={"a.png": png(6000, 6000)})
+    assert submit("sol/one", ip="two")[0] == 201
+
+
+def test_the_stylesheets_data_pictures_count_towards_the_36_million(fake):
+    import base64
+    small = png(5000, 5000)  # 25 million, a header that says so with a small body
+    assert len(small) < theme_schema.DATA_URL_MAX_BYTES
+    css = ('.composer { background: url("data:image/png;base64,' + base64.b64encode(small).decode() + '"); }').encode()
+    theme = make_theme(gary_theme=2, css="theme.css", assets=["bg.png"])
+    fake.add("sol/inline", theme, files={"theme.css": css, "bg.png": png(4000, 4000)})  # 25 + 16 million
+    status, body, _ = submit("sol/inline")
+    assert status == 400 and any(e.startswith("assets:") and "41.0 million pixels" in e for e in body["errors"]), body
 
 def test_a_picture_over_two_megabytes_is_refused_after_two_and_a_bit(fake):
     one = png()
@@ -1076,7 +1150,8 @@ def test_the_guide_teaches_schema_2_from_the_schema_itself():
         assert key in page
     caps = [f"{theme_schema.CSS_MAX_BYTES // 1024} KB", f"{theme_schema.ASSET_MAX_COUNT} files",
             f"{theme_schema.ASSET_MAX_BYTES // (1024 * 1024)} MB", f"{theme_schema.ASSETS_MAX_TOTAL // (1024 * 1024)} MB all together",
-            f"{theme_schema.IMAGE_MAX_SIDE} pixels", f"{theme_schema.IMAGE_MAX_PIXELS // 1_000_000} million pixels"]
+            f"{theme_schema.IMAGE_MAX_SIDE} pixels", f"{theme_schema.IMAGE_MAX_PIXELS // 1_000_000} million pixels",
+            f"{theme_schema.PACKAGE_MAX_PIXELS // 1_000_000} million pixels in all", "one alphabet", "not animated"]
     assert all(c in page for c in caps), [c for c in caps if c not in page]
     for at in ("@import", "@font-face"):
         assert at in page
